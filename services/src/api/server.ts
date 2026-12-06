@@ -9,6 +9,7 @@
 //   POST /v1/webhooks/:id/rotate            new secret for one of your webhooks, returned once
 //   GET  /v1/webhooks                       list your webhooks (subscribers only, secrets hidden)
 //   DELETE /v1/webhooks/:id                 remove one of your webhooks (subscribers only)
+//   GET  /v1/x402/ask/:circuitId?bits=      paid verdict for agents: HTTP 402 until paid (see x402.ts)
 
 import { randomBytes } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
@@ -21,6 +22,7 @@ import { revertReason, type ChainReader, type Decision } from '../shared/reader.
 import { AUTH_CHAIN_ID, AuthService, authenticate } from './auth.ts';
 import { ipv6Groups } from './webhooks.ts';
 import { validateWebhookUrl, type WebhookStore } from './webhooks.ts';
+import { x402FromEnvSafe, type X402Service } from './x402.ts';
 
 export interface ApiOptions {
   reader: ChainReader;
@@ -36,6 +38,11 @@ export interface ApiOptions {
   authDomain?: string;
   /** Honour X-Forwarded-For, but only from a loopback peer (a reverse proxy on the same host). */
   trustProxy?: boolean;
+  /**
+   * x402 pay-per-inference. undefined: built from env (X402_PAY_TO etc.; a malformed value disables it with a
+   * logged warning; process.env is only read, never changed); null: disabled (503).
+   */
+  x402?: X402Service | null;
   now?: () => number;
 }
 
@@ -95,7 +102,7 @@ function send(res: ServerResponse, code: number, body: unknown, extra: Record<st
     'cache-control': 'no-store',
     'x-content-type-options': 'nosniff',
     'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'content-type, authorization',
+    'access-control-allow-headers': 'content-type, authorization, payment-signature, x-payment',
     'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
     ...extra,
   });
@@ -124,6 +131,7 @@ export function createApi(opts: ApiOptions): Server {
   // Map order is insertion order and a key is re-inserted when its window restarts, so the oldest
   // windows come first: expiry walks from the front and stops at the first live one.
   const hits = new Map<string, { windowStart: number; count: number }>();
+  const x402 = opts.x402 === undefined ? x402FromEnvSafe(process.env) : opts.x402;
 
   function rateLimited(req: IncomingMessage): boolean {
     const key = rateKey(clientIp(req, opts.trustProxy));
@@ -165,7 +173,7 @@ export function createApi(opts: ApiOptions): Server {
 
     const route = parts[1];
     if (route === 'health' && method === 'GET') {
-      return send(res, 200, { ok: true, time: new Date(now()).toISOString(), auth: { domain: authSvc.domain, chainId: AUTH_CHAIN_ID, ...signIn }, oracle: !!opts.reader.priceOf, subscriptions: !!opts.reader.isSubscribed && opts.signalPlanId !== undefined });
+      return send(res, 200, { ok: true, time: new Date(now()).toISOString(), auth: { domain: authSvc.domain, chainId: AUTH_CHAIN_ID, ...signIn }, oracle: !!opts.reader.priceOf, subscriptions: !!opts.reader.isSubscribed && opts.signalPlanId !== undefined, x402: x402 ? { route: '/v1/x402/ask/:circuitId?bits=', schemes: x402.requirements().map((q) => q.scheme), priceUsdtBaseUnits: x402.price.toString() } : null });
     }
 
     if (route === 'auth' && parts[2] === 'nonce' && method === 'GET') {
@@ -277,7 +285,13 @@ export function createApi(opts: ApiOptions): Server {
       return send(res, 405, { error: 'method not allowed' });
     }
 
-    return send(res, 404, { error: 'not found', routes: ['/v1/health', '/v1/auth/nonce?address=', '/v1/auth', '/v1/ask/:circuitId?bits=', '/v1/models/:circuitId', '/v1/signal', '/v1/webhooks'] });
+    if (route === 'x402' && parts[2] === 'ask' && !parts[4] && method === 'GET') {
+      if (!x402) return send(res, 503, { error: 'x402 payments are not configured on this server (X402_PAY_TO unset)' });
+      const r = await x402.ask(opts.reader, { circuitId: parts[3], bits: url.searchParams.get('bits'), headers: req.headers, path: url.pathname + url.search });
+      return send(res, r.status, r.body, r.headers);
+    }
+
+    return send(res, 404, { error: 'not found', routes: ['/v1/health', '/v1/auth/nonce?address=', '/v1/auth', '/v1/ask/:circuitId?bits=', '/v1/models/:circuitId', '/v1/signal', '/v1/webhooks', '/v1/x402/ask/:circuitId?bits='] });
   }
 
   return createServer((req, res) => {

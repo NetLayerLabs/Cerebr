@@ -1,7 +1,8 @@
 # Cerebr services
 
-Two small Node services and an embeddable widget. All of them are read-only toward the chain: they make
-`eth_call` reads and never hold or ask for a private key.
+Two small Node services and an embeddable widget. By default all of them are read-only toward the chain: they
+make `eth_call` reads and never hold or ask for a private key. The one exception is opt-in: set `RELAYER_KEY` and
+the API settles x402 `exact` payments onchain (see "x402 pay-per-inference" below).
 
 | Part | Path | What it does |
 |---|---|---|
@@ -102,6 +103,7 @@ deployed CerebrSubscriptions plan. Model cards show `priceUsdtBaseUnits` and `st
 | `POST /v1/webhooks/:id/rotate` | subscriber | a new `secret` for one of your hooks (shown once; the old one stops working) |
 | `GET /v1/webhooks` | subscriber | your hooks (no secrets) |
 | `DELETE /v1/webhooks/:id` | subscriber | removes one of your hooks |
+| `GET /v1/x402/ask/:circuitId?bits=` | x402 payment | HTTP 402 `PaymentRequired` until paid, then the `/v1/ask` verdict plus `payment` (see below) |
 
 **Subscriber auth.** Sign-In with Ethereum (EIP-4361):
 
@@ -136,6 +138,63 @@ window. Put the API behind a reverse proxy with TLS in production. Behind nginx 
 `TRUST_PROXY=1` and `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`: the API then takes the
 last `X-Forwarded-For` entry, and only when the connection comes from loopback, so a remote client cannot
 spoof it. Without `TRUST_PROXY=1` the header is ignored.
+
+## x402 pay-per-inference
+
+`GET /v1/x402/ask/:circuitId?bits=11001` is the paid twin of `/v1/ask` for AI agents. Without a payment it
+answers **HTTP 402** with a standard x402 v2 `PaymentRequired` object, in the body and base64-encoded in
+the `PAYMENT-REQUIRED` header. The agent pays and repeats the request with the proof in
+`PAYMENT-SIGNATURE` (x402 v2) or `X-PAYMENT` (the v1 name; both are accepted). A paid request returns the
+same JSON as `/v1/ask` plus a `payment` object, and a `PAYMENT-RESPONSE` header (also sent as
+`X-PAYMENT-RESPONSE`) = base64 `{"success":true,"transaction","network":"eip155:196","payer"}`. The circuit,
+the bits and `eval` availability are checked before any payment is asked for, and a payment is consumed
+only once the verdict has been computed.
+
+Why two schemes: X Layer USDT (`0x1E4a5963aBFD975d8c9021ce480b42188849D41d`) has EIP-2612 `permit` but no
+EIP-3009 `transferWithAuthorization` (no `0xe3ee160e` / `0xcf092995` selector, `authorizationState` reverts),
+so the standard x402 `exact` scheme cannot settle in it. USD₮0 (`0x779Ded0c9e1022225f8E0630b35a9b54bE713736`)
+does implement EIP-3009 (EIP-712 domain `USD₮0`, version `1`, chain 196). Each `accepts` entry is labelled:
+
+| Scheme | Token | How the agent pays | Offered |
+|---|---|---|---|
+| `exact` (standard x402, EIP-3009) | USD₮0 | signs a `TransferWithAuthorization` to `payTo`; the server checks the signature, payee, amount, validity window, nonce and balance, computes the verdict, then its relayer broadcasts `transferWithAuthorization` (the server pays the gas) | only when `RELAYER_KEY` is set |
+| `cerebr-txhash` (Cerebr fallback, not an x402 standard, best-effort) | USDT | after the 402, transfers at least `amount` USDT to `payTo` from an EOA, signs `extra.sign.message` (tx hash, the 402's nonce, path, bits) with `personal_sign` using the sending key, then sends base64 JSON `{"x402Version":2,"accepted":{"scheme":"cerebr-txhash","network":"eip155:196"},"payload":{"txHash","nonce","signature"}}` in `X-PAYMENT` | always |
+
+`cerebr-txhash` is bound to the payer. Every 402 carries a fresh server nonce in `accepts[].extra.nonce`
+(an HMAC over the issue time, randomness, the path `/v1/x402/ask/<id>` and the padded bits; valid for
+`X402_NONCE_TTL_SEC`, single use) and the exact message to sign in `extra.sign.message` (build it in code
+with `txhashPaymentMessage` from `src/api/x402.ts`). The server recovers the signer and requires a
+successful USDT `Transfer` from that signer to `payTo` of at least the price, mined no earlier than the nonce
+was issued and at most `X402_MAX_TX_AGE_SEC` ago. Someone who only sees your transfer onchain cannot spend it:
+they cannot sign as its sender. Each hash and each nonce buy one verdict and are recorded in `X402_STORE`, so a
+restart does not reopen them; a payment that fails (not mined yet, eval error) is not burned and can be retried
+with the same proof. It is still best-effort: only EOA payers can sign, and a payer could present an unrelated
+transfer it made to `payTo` after the nonce was issued, so **use a dedicated `X402_PAY_TO` that receives nothing
+else**. `exact` accepts EOA signatures only; its settlements go through one queue (and viem's nonce manager),
+and a payer's in-flight amounts are counted against its balance, so parallel requests cannot overspend.
+
+```sh
+# 1. ask: HTTP 402 with the price, payTo, schemes, the nonce and the message to sign
+curl -i 'http://127.0.0.1:8790/v1/x402/ask/8?bits=11100'
+# 2. pay USDT on X Layer from an EOA, sign extra.sign.message (with <tx hash> filled in) with that key
+# 3. present the proof
+curl -H "X-PAYMENT: $(printf '{"x402Version":2,"accepted":{"scheme":"cerebr-txhash","network":"eip155:196"},"payload":{"txHash":"0x...","nonce":"...","signature":"0x..."}}' | base64 | tr -d '\n')" 'http://127.0.0.1:8790/v1/x402/ask/8?bits=11100'
+```
+
+Env: `X402_PAY_TO` (required, a dedicated address; the route answers 503 without it), `X402_PRICE` (USDT
+base units, default `10000` = 0.01 USDT), `X402_MAX_TX_AGE_SEC` (default 3600), `X402_NONCE_TTL_SEC` (default
+600), `X402_NONCE_SECRET` (hex, at least 32 bytes, keeps nonces valid across a restart; random per process when
+unset), `X402_STORE` (default `./data/x402-used.json`), `X402_PUBLIC_URL` (origin shown in `resource.url`,
+default `https://cerebr.xyz`). A malformed value disables x402 with a logged `x402.disabled` warning instead of
+stopping the API. `RELAYER_KEY` is the only private key any service reads, and only when you set it: it
+enables `exact` and must hold a little OKB for gas. `main.ts` removes it from the process environment once
+x402 is built (`createApi` itself never changes `process.env`). Leave it unset to run fully read-only.
+`/v1/health` shows the x402 route, its schemes and price.
+
+Tested end to end on a local anvil fork: an `exact` payment moved real fork USD₮0 through
+`transferWithAuthorization`, and a USDT transfer hash bought one verdict and was refused the second time. The payer signature and
+nonce for `cerebr-txhash` came after that run; `services/test/x402.test.ts` covers them, including the
+"spend someone else's transfer" attack from the adversarial review.
 
 ## Widget
 
