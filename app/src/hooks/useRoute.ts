@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Tab order (each tab has a glyph in components/NavIcons.tsx). Labels are i18n keys `nav.<id>` (core namespace). */
+/** Top-level views (hash routes). The sidebar (components/Sidebar.tsx) lists them and their sub-pages; labels are i18n keys `nav.<id>` (core namespace). */
 export const VIEWS = [
   ['processor', 'Processor'],
   ['studio', 'Circuit Studio'],

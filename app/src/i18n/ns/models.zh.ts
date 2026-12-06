@@ -10,11 +10,6 @@ export const zh: Record<keyof typeof en, string> = {
   'models.connect': '请先连接钱包。',
   'models.badAmount': '请输入有效的 USDT 金额（最多 6 位小数）。',
 
-  'models.nav.aria': '模型分区',
-  'models.nav.list': '模型',
-  'models.nav.bounties': '悬赏',
-  'models.nav.earnings': '收益',
-
   'models.nd.title': '此网络尚未部署',
   'models.nd.body': '当前版本中 {what} 在 {chain} 上没有地址。部署并完成配置后，此分区即会启用。',
   'models.nd.thisNetwork': '此网络',

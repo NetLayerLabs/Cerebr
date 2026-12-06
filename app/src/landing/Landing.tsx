@@ -24,7 +24,7 @@ import { Preferences } from '../components/Preferences.tsx'
 import { useI18n, type Key, type T } from '../i18n/index.tsx'
 import { useCircuitText } from '../i18n/circuits.ts'
 import { CountUp, useLandingMotion } from './motion.tsx'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Address } from 'viem'
 import { XLAYER_CONTRACTS } from '../config/contracts.ts'
 import './landing.css'
@@ -113,26 +113,122 @@ export function Landing() {
 
 /* ------------------------------------------------------------------------------------------------ */
 
+const SECTIONS: [string, Key][] = [
+  ['new', 'l.nav.new'],
+  ['how', 'l.nav.arch'],
+  ['xor', 'l.nav.xor'],
+  ['catalog', 'l.nav.circuits'],
+  ['issuance', 'l.nav.issuance'],
+  ['wallets', 'l.nav.wallets'],
+  ['security', 'l.nav.security'],
+  ['faq', 'l.nav.faq'],
+]
+
+/** Sticky nav: section links on wide screens; at <= 1100px a burger opens a left drawer with the links, preferences and Launch app. */
 function Nav() {
   const { t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const burger = useRef<HTMLButtonElement>(null)
+  const drawer = useRef<HTMLDivElement>(null)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    closeBtn.current?.focus()
+    const mq = window.matchMedia('(max-width: 1100px)')
+    const onWide = () => !mq.matches && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return setOpen(false)
+      if (e.key !== 'Tab' || !drawer.current) return
+      const els = [...drawer.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null)
+      const first = els[0]
+      const last = els[els.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && (document.activeElement === last || !drawer.current.contains(document.activeElement))) {
+        e.preventDefault()
+        first?.focus()
+      }
+    }
+    mq.addEventListener('change', onWide)
+    document.addEventListener('keydown', onKey)
+    const btn = burger.current
+    return () => {
+      root.style.overflow = prev
+      mq.removeEventListener('change', onWide)
+      document.removeEventListener('keydown', onKey)
+      btn?.focus({ preventScroll: true })
+    }
+  }, [open])
+
   return (
-    <header className="ds-nav">
-      <span className="ds-progress" aria-hidden />
-      <a className="ds-brand" href="/">
-        <BrandLockup height={28} />
-      </a>
-      <nav className="ds-links" aria-label={t('l.nav.aria')}>
-        <a href="#new">{t('l.nav.new')}</a>
-        <a href="#how">{t('l.nav.arch')}</a>
-        <a href="#xor">{t('l.nav.xor')}</a>
-        <a href="#catalog">{t('l.nav.circuits')}</a>
-        <a href="#issuance">{t('l.nav.issuance')}</a>
-        <a href="#wallets">{t('l.nav.wallets')}</a>
-        <a href="#security">{t('l.nav.security')}</a>
-        <a href="#faq">{t('l.nav.faq')}</a>
-      </nav>
-      <Preferences className="ds-prefs" />
-    </header>
+    <>
+      <header className="ds-nav">
+        <span className="ds-progress" aria-hidden />
+        <a className="ds-brand" href="/">
+          <BrandLockup height={28} />
+        </a>
+        <nav className="ds-links" aria-label={t('l.nav.aria')}>
+          {SECTIONS.map(([id, k]) => (
+            <a key={id} href={`#${id}`}>
+              {t(k)}
+            </a>
+          ))}
+        </nav>
+        <Preferences className="ds-prefs" />
+        <button
+          ref={burger}
+          type="button"
+          className={`ds-burger ${open ? 'open' : ''}`}
+          aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
+          aria-expanded={open}
+          aria-controls="ds-drawer"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </header>
+      {/* Outside the header: its backdrop-filter would make it the containing block of these fixed layers. */}
+      <div className={`ds-mback ${open ? 'show' : ''}`} aria-hidden onClick={() => setOpen(false)} />
+      <div
+        id="ds-drawer"
+        ref={drawer}
+        className={`ds-mnav ${open ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('nav.menu')}
+        inert={!open ? true : undefined}
+      >
+        <div className="ds-mhead">
+          <a className="ds-brand" href="/">
+            <BrandLockup height={24} />
+          </a>
+          <button ref={closeBtn} type="button" className="ds-mclose" aria-label={t('nav.closeMenu')} onClick={() => setOpen(false)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+          </button>
+        </div>
+        <nav className="ds-mlinks" aria-label={t('l.nav.aria')}>
+          {SECTIONS.map(([id, k], i) => (
+            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+              <span className="ds-mlinks-n">{String(i).padStart(2, '0')}</span>
+              {t(k)}
+            </a>
+          ))}
+        </nav>
+        <div className="ds-mfoot">
+          <Preferences className="ds-mprefs" />
+          <Launch size="lg" />
+        </div>
+      </div>
+    </>
   )
 }
 
@@ -337,8 +433,6 @@ function Characteristics() {
 /* ------------------------------------------------------------------------------------------------ */
 /* Revision B: what was built for X Layer TapeOut Accelerate (Nov to Dec 2026), on top of the October build. */
 
-/** A contract the What's new section depends on; undefined in config/contracts.ts = not deployed yet. */
-type Extra = 'arenaBounty' | 'royaltyFactory'
 interface NewItem {
   t: Key
   b: Key
@@ -346,8 +440,6 @@ interface NewItem {
   route: string
   /** Runs on a contract that is live on X Layer mainnet. */
   onchain?: boolean
-  /** Needs a contract that may not be deployed yet ("Deploying soon" until its address is set). */
-  needs?: Extra
 }
 /** cols = cards per row on wide screens (chosen so each group's last row is as full as possible). */
 const NEW_GROUPS: { n: string; t: Key; s: Key; cols: number; items: NewItem[] }[] = [
@@ -362,7 +454,7 @@ const NEW_GROUPS: { n: string; t: Key; s: Key; cols: number; items: NewItem[] }[
       { t: 'l.new.subs.t', b: 'l.new.subs.b', route: 'tools/launch', onchain: true },
       { t: 'l.new.launcher.t', b: 'l.new.launcher.b', route: 'tools/launch', onchain: true },
       { t: 'l.new.earnings.t', b: 'l.new.earnings.b', route: 'models/earnings', onchain: true },
-      { t: 'l.new.royalty.t', b: 'l.new.royalty.b', route: 'models/5', needs: 'royaltyFactory' },
+      { t: 'l.new.royalty.t', b: 'l.new.royalty.b', route: 'models/5', onchain: true },
     ],
   },
   {
@@ -407,11 +499,10 @@ const NEW_GROUPS: { n: string; t: Key; s: Key; cols: number; items: NewItem[] }[
   },
   {
     n: 'B.5',
-    cols: 2,
+    cols: 1,
     t: 'l.new.g.arena',
     s: 'l.new.g.arena.s',
     items: [
-      { t: 'l.new.beat.t', b: 'l.new.beat.b', route: 'arena/bounty', needs: 'arenaBounty' },
       { t: 'l.new.duels.t', b: 'l.new.duels.b', route: 'arena/duels' },
     ],
   },
@@ -420,17 +511,16 @@ const NEW_GROUPS: { n: string; t: Key; s: Key; cols: number; items: NewItem[] }[
 /** The guard policy circuit taped out with the Accelerate deploy (3-input AND, 2 REFs on #1, 0 NAND). */
 const GUARD_POLICY_TX = '0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f'
 const TREASURY: Address = '0xc742AdA2872a042dD36D2E706907b4036968960C'
-/** Every Accelerate contract, read from config/contracts.ts: setting an address there flips "Deploying soon" to a link. */
-const NEW_CONTRACTS: { name: string; d: Key; addr: Address | undefined }[] = [
+/** Every Accelerate contract live on mainnet, read from config/contracts.ts (one without an address is left out). */
+const NEW_CONTRACTS = [
   { name: 'CerebrOracle', d: 'l.new.oracle.t', addr: XLAYER_CONTRACTS.oracle },
   { name: 'ModelBounty', d: 'l.new.bounty.t', addr: XLAYER_CONTRACTS.bounty },
   { name: 'CerebrSubscriptions', d: 'l.new.subs.t', addr: XLAYER_CONTRACTS.subscriptions },
   { name: 'AgentLauncher', d: 'l.new.launcher.t', addr: XLAYER_CONTRACTS.launcher },
   { name: 'GuardFactory', d: 'l.new.guard.t', addr: XLAYER_CONTRACTS.guardFactory },
-  { name: 'ArenaBounty', d: 'l.new.beat.t', addr: XLAYER_CONTRACTS.arenaBounty },
   { name: 'RoyaltySplitterFactory', d: 'l.new.royalty.t', addr: XLAYER_CONTRACTS.royaltyFactory },
-]
-const liveCount = NEW_CONTRACTS.filter((c) => c.addr).length
+].filter((c): c is { name: string; d: Key; addr: Address } => c.addr !== undefined)
+const liveCount = NEW_CONTRACTS.length
 
 /** Hero link to the What's new section (styled like the Genesis Drop link above it). */
 function WhatsNewCta() {
@@ -463,25 +553,18 @@ function WhatsNew() {
               <p>{t(g.s)}</p>
             </div>
             <ul className="ds-new-grid" data-rv="stagger" style={{ '--cols': g.cols } as React.CSSProperties}>
-              {g.items.map((it, i) => {
-                const soon = it.needs !== undefined && !XLAYER_CONTRACTS[it.needs]
-                return (
-                  <li key={it.t} style={{ '--i': i } as React.CSSProperties}>
-                    <a className="ds-new-card" href={`${APP_HREF}/#${it.route}`}>
-                      <span className="ds-new-top">
-                        <span className="ds-new-t">{t(it.t)}</span>
-                        {soon ? (
-                          <span className="ds-new-tag ds-new-tag-soon">{t('l.new.soon')}</span>
-                        ) : it.onchain || it.needs ? (
-                          <span className="ds-new-tag">{t('l.new.mainnet')}</span>
-                        ) : null}
-                      </span>
-                      <span className="ds-new-b">{t(it.b)}</span>
-                      <span className="ds-new-r">#{it.route} →</span>
-                    </a>
-                  </li>
-                )
-              })}
+              {g.items.map((it, i) => (
+                <li key={it.t} style={{ '--i': i } as React.CSSProperties}>
+                  <a className="ds-new-card" href={`${APP_HREF}/#${it.route}`}>
+                    <span className="ds-new-top">
+                      <span className="ds-new-t">{t(it.t)}</span>
+                      {it.onchain && <span className="ds-new-tag">{t('l.new.mainnet')}</span>}
+                    </span>
+                    <span className="ds-new-b">{t(it.b)}</span>
+                    <span className="ds-new-r">#{it.route} →</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
@@ -499,13 +582,9 @@ function WhatsNew() {
               {/* zero-width space: RoyaltySplitterFactory may break before "Factory" on a phone */}
               <span className="ds-new-cn">{c.name.replace(/(?=Factory$)/, '\u200b')}</span>
               <span className="ds-new-cd">{t(c.d)}</span>
-              {c.addr ? (
-                <a className="ds-new-ca" href={`${EXPLORER}/address/${c.addr}`} target="_blank" rel="noreferrer">
-                  {short(c.addr)} ↗
-                </a>
-              ) : (
-                <span className="ds-new-tag ds-new-tag-soon">{t('l.new.soon')}</span>
-              )}
+              <a className="ds-new-ca" href={`${EXPLORER}/address/${c.addr}`} target="_blank" rel="noreferrer">
+                {short(c.addr)} ↗
+              </a>
             </li>
           ))}
           {policy !== undefined && (

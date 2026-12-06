@@ -27,8 +27,8 @@ const GLYPH: Record<ToolPage, string> = {
 }
 
 /**
- * Tools tab: #tools is the hub, #tools/<page> one tool. Sub-navigation is a compact pill row, so
- * the top-level tab bar stays as it is.
+ * Tools tab: #tools is the hub, #tools/<page> one tool. Every tool has its own sidebar entry
+ * (components/Sidebar.tsx); a tool page links back to the hub.
  */
 export function ToolsView({ arg }: { arg?: string }) {
   const { t, rich } = useI18n()
@@ -41,16 +41,11 @@ export function ToolsView({ arg }: { arg?: string }) {
         <p className="muted">{rich(page ? `tools.${page}.lede1` : 'tools.lede')}</p>
       </section>
 
-      <nav className="tools-pills" aria-label={t('tools.navAria')}>
-        <a href={toolHref()} className={!page ? 'on' : ''} aria-current={!page ? 'page' : undefined}>
-          {t('tools.nav.all')}
-        </a>
-        {TOOL_PAGES.map((p) => (
-          <a key={p} href={toolHref(p)} className={page === p ? 'on' : ''} aria-current={page === p ? 'page' : undefined}>
-            {t(`tools.nav.${p}`)}
-          </a>
-        ))}
-      </nav>
+      {page && (
+        <p className="tools-back">
+          <a href={toolHref()}>← {t('tools.nav.all')}</a>
+        </p>
+      )}
 
       {page === 'verify' ? (
         <VerifyTool arg={arg} />

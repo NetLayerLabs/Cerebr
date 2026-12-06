@@ -81,6 +81,40 @@ body:has(.ds) { background: var(--bg); }
 .ds-links a { font: 400 13.5px/1 var(--sans); color: var(--dim); transition: color 0.15s; }
 .ds-links a:hover { color: var(--text); }
 
+/* ---------- phone menu (<= 1100px, where the section links are hidden): burger in the nav, left drawer with the section links, preferences and Launch app ---------- */
+.ds-burger, .ds-mback { display: none; }
+.ds-mnav { display: none; }
+@media (max-width: 1100px) {
+  .ds-nav > .ds-prefs { display: none; }
+  .ds-burger {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5px; flex: none;
+    width: 40px; height: 38px; margin-left: auto; padding: 0; border: 1px solid var(--rule-2); border-radius: 2px; background: transparent; color: var(--text); cursor: pointer;
+  }
+  .ds-burger span { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform 0.22s, opacity 0.2s; }
+  .ds-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .ds-burger.open span:nth-child(2) { opacity: 0; }
+  .ds-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .ds-burger:focus-visible, .ds-mclose:focus-visible, .ds-mlinks a:focus-visible { outline: 1px solid var(--acc); outline-offset: 2px; }
+  .ds-mback { display: block; position: fixed; inset: 0; z-index: 44; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .ds-mback.show { opacity: 1; pointer-events: auto; }
+  .ds-mnav {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 45; display: flex; flex-direction: column;
+    width: min(88vw, 320px); height: 100dvh; background: var(--ink-2); border-right: 1px solid var(--rule-2);
+    transform: translateX(-100%); visibility: hidden; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.25s;
+  }
+  .ds-mnav.open { transform: none; visibility: visible; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); box-shadow: 20px 0 60px rgba(0, 0, 0, 0.45); }
+  .ds-mhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--rule); flex: none; }
+  .ds-mclose { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--rule-2); border-radius: 2px; background: transparent; color: var(--text); cursor: pointer; }
+  .ds-mlinks { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; padding: 8px 0; }
+  .ds-mlinks a { display: flex; align-items: baseline; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--rule); font: 500 16px/1.2 var(--sans); color: var(--text); transition: background 0.15s; }
+  .ds-mlinks a:hover { background: var(--ink-3); }
+  .ds-mlinks-n { font: 500 11px/1 var(--mono); color: var(--faint); letter-spacing: 0.08em; }
+  .ds-mfoot { flex: none; display: grid; gap: 12px; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+  .ds-mprefs { justify-content: space-between; }
+  .ds-mprefs .pref-menu { top: auto; bottom: calc(100% + 6px); }
+  .ds-mfoot .ds-btn { justify-content: center; width: 100%; }
+}
+
 /* ---------- hero ---------- */
 .ds-hero {
   display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
@@ -330,7 +364,6 @@ html:lang(zh) .ds-partner-sub { letter-spacing: 0.04em; }
 .ds-new-b { color: var(--dim); font-size: 13.5px; line-height: 1.55; }
 .ds-new-r { margin-top: auto; padding-top: 6px; font: 400 11.5px/1.3 var(--mono); color: var(--faint); overflow-wrap: anywhere; transition: color 0.15s; }
 .ds-new-tag { flex: none; display: inline-block; margin-top: 1px; font: 500 9.5px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 5px; border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent); border-radius: 2px; color: var(--acc); white-space: nowrap; }
-.ds-new-tag-soon { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
 html:lang(zh) .ds-new-tag { letter-spacing: 0.04em; }
 
 /* the "Live on X Layer" strip: every Accelerate contract with its explorer link */

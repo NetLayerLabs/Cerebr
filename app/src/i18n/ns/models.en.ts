@@ -11,11 +11,6 @@ export const en = {
   'models.connect': 'Connect a wallet to continue.',
   'models.badAmount': 'Enter a valid USDT amount (up to 6 decimals).',
 
-  'models.nav.aria': 'Models sections',
-  'models.nav.list': 'Models',
-  'models.nav.bounties': 'Bounties',
-  'models.nav.earnings': 'Earnings',
-
   'models.nd.title': 'Not deployed on this network yet',
   'models.nd.body': '{what} has no address on {chain} in this build. This section turns on once it is deployed and configured.',
   'models.nd.thisNetwork': 'this network',

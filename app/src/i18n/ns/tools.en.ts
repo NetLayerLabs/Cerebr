@@ -6,7 +6,6 @@ export const en = {
   'tools.title': 'Tools that put <em>a neuron to work.</em>',
   'tools.lede':
     'Verify any decision, watch the whole network light up, score a token, screen a message, compose a network from circuits already onchain, write a wallet policy in plain words, guard an agent wallet or launch your own agent. Every answer comes from the same NAND circuits that <code>eval()</code> runs onchain.',
-  'tools.navAria': 'Tools',
   'tools.open': 'Open',
 
   'tools.nav.all': 'All tools',

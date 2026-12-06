@@ -5,7 +5,6 @@ export const zh: Record<keyof typeof en, string> = {
   'tools.title': '让<em>神经元干活</em>的工具。',
   'tools.lede':
     '验证任意决策、观看整个网络实时点亮、给代币打分、筛查消息、用链上已有的电路组合网络、用自然语言写钱包策略、为智能体钱包设护栏，或发布你自己的智能体。每个答案都来自链上 <code>eval()</code> 运行的同一批 NAND 电路。',
-  'tools.navAria': '工具',
   'tools.open': '打开',
 
   'tools.nav.all': '全部工具',

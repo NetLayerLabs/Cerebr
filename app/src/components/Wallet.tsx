@@ -5,10 +5,8 @@ import { useNet } from '../hooks/useCpu.ts'
 import { fmt, shortAddr } from '../lib/format.ts'
 import { useToasts } from '../hooks/useToasts.tsx'
 import { errorMessage } from '../lib/errors.ts'
-import { BrandLockup } from './BrandLockup.tsx'
 import { XLAYER_ADD_CHAIN } from '../config/chains.ts'
 import { hasInjectedProvider, isMobile, metamaskDeepLink, okxDeepLink } from '../lib/wallets.ts'
-import { Preferences } from './Preferences.tsx'
 import { useT, type T } from '../i18n/index.tsx'
 
 const isOkx = (c: Connector) => /okx/i.test(c.name) || c.id === 'okxWallet' || c.id === 'com.okex.wallet'
@@ -95,7 +93,25 @@ function WalletMenu({ t, netName, live, rows }: { t: T; netName: string; live: b
   )
 }
 
-export function Header() {
+/** Network chip: live dot + chain name. `compact` keeps only the dot (sidebar rail); the name moves to the tooltip. */
+export function NetworkChip({ compact = false }: { compact?: boolean }) {
+  const { chain, blockNumber } = useNet()
+  const t = useT()
+  const label = `${t('hdr.network')}: ${chain?.name ?? ''}`
+  return (
+    <span className={`chain-select ${compact ? 'compact' : ''}`} title={label} aria-label={compact ? label : undefined} role={compact ? 'img' : undefined}>
+      <span className={`dot ${blockNumber !== undefined ? 'live' : ''}`} />
+      {!compact && <span>{chain?.name}</span>}
+    </span>
+  )
+}
+
+/**
+ * Wallet control: connect button + wallet picker, or (connected) balance, network switch and the address
+ * button that disconnects. One implementation for the sidebar footer and the phone top bar.
+ * `compact` renders a single square button for the collapsed sidebar rail; `showBalance` adds the OKB balance.
+ */
+export function WalletControl({ compact = false, showBalance = true }: { compact?: boolean; showBalance?: boolean }) {
   const { chainId, chain, blockNumber } = useNet()
   const t = useT()
   const { address, chainId: walletChainId, isConnected } = useConnection()
@@ -107,7 +123,7 @@ export function Header() {
     switchChain({ chainId: id, addEthereumChainParameter: XLAYER_ADD_CHAIN }, { onError: (e) => push({ kind: 'error', title: t('hdr.notSwitched'), body: errorMessage(e) }) })
   const { mutate: connect, error: connectError, isPending } = useConnect()
   const { mutate: disconnect } = useDisconnect()
-  const { data: bal } = useBalance({ address, chainId, query: { refetchInterval: 6_000 } })
+  const { data: bal } = useBalance({ address, chainId, query: { refetchInterval: 6_000, enabled: showBalance && !!address } })
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const options = useWalletOptions(t)
@@ -117,8 +133,15 @@ export function Header() {
     const onDoc = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false)
     }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
     document.addEventListener('mousedown', onDoc)
-    return () => document.removeEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   const wrongNetwork = isConnected && walletChainId !== chainId
@@ -133,71 +156,95 @@ export function Header() {
       ]
     : []
 
-  return (
-    <header className="header">
-      <a className="brand" href="/" title={t('hdr.home')}>
-        <BrandLockup height={28} />
-      </a>
-
-      <Preferences className="header-prefs" />
-
-      <div className="header-right">
-        <label className="chain-select" title={t('hdr.network')}>
-          <span className={`dot ${blockNumber !== undefined ? 'live' : ''}`} />
-          <span>{chain?.name}</span>
-        </label>
-
-        {isConnected && address ? (
-          <div className="wallet">
-            {wrongNetwork ? (
-              <button className="btn warn" onClick={() => switchTo(chainId)}>
-                {t('hdr.switchTo', { chain: chain?.name ?? '' })}
-              </button>
-            ) : (
-              <span className="mono small muted">{bal ? `${fmt(bal.value, 4)} OKB` : ''}</span>
-            )}
-            <button className="btn ghost mono" onClick={() => disconnect()} title={t('hdr.disconnect')}>
-              {shortAddr(address)}
-            </button>
-          </div>
-        ) : (
-          <div className="connect" ref={menuRef}>
-            <button className="btn primary" onClick={() => setOpen((o) => !o)} disabled={isPending}>
-              {isPending ? t('hdr.connecting') : t('hdr.connect')}
-            </button>
-            {open && (
-              <WalletMenu
-                t={t}
-                netName={chain?.name ?? ''}
-                live={blockNumber !== undefined}
-                rows={[
-                  ...(noWallet && mobile ? [] : options.filter((o) => !(noWallet && o.connector.id === 'injected'))).map(
-                    (o): MenuRow =>
-                      o.unavailable
-                        ? { key: o.connector.uid, label: t('hdr.installOkx'), glyph: 'OKX', tag: t('hdr.tagInstall'), href: 'https://www.okx.com/web3' }
-                        : {
-                            key: o.connector.uid,
-                            label: o.label,
-                            icon: o.connector.icon,
-                            glyph: o.connector.id === 'injected' ? '◇' : o.label.slice(0, 2).toUpperCase(),
-                            tag: o.okx ? t('hdr.recommended') : o.connector.id === 'injected' ? t('hdr.tagInjected') : t('hdr.tagDetected'),
-                            accent: o.okx,
-                            onClick: () => {
-                              setOpen(false)
-                              connect({ connector: o.connector, chainId })
-                            },
-                          },
-                  ),
-                  ...(noWallet
-                    ? deepLinks.map((d, i): MenuRow => ({ section: i === 0 ? t(mobile ? 'hdr.noWalletMobile' : 'hdr.noWalletDesktop') : undefined, key: d.key, label: d.label, glyph: d.key === 'okx' ? 'OKX' : 'MM', tag: t('hdr.tagApp'), href: d.href, accent: d.key === 'okx' && mobile, sameTab: mobile }))
-                    : []),
-                ]}
-              />
-            )}
-            {connectError && <div className="error small">{errorMessage(connectError)}</div>}
-          </div>
-        )}
+  if (isConnected && address) {
+    if (compact) {
+      const label = wrongNetwork ? t('hdr.switchTo', { chain: chain?.name ?? '' }) : `${shortAddr(address)} · ${t('hdr.disconnect')}`
+      return (
+        <button
+          className={`wallet-tile ${wrongNetwork ? 'warn' : 'on'}`}
+          onClick={() => (wrongNetwork ? switchTo(chainId) : disconnect())}
+          title={label}
+          aria-label={label}
+        >
+          <WalletGlyph />
+        </button>
+      )
+    }
+    return (
+      <div className="wallet">
+        {wrongNetwork ? (
+          <button className="btn warn" onClick={() => switchTo(chainId)}>
+            {t('hdr.switchTo', { chain: chain?.name ?? '' })}
+          </button>
+        ) : showBalance ? (
+          <span className="mono small muted wallet-bal">{bal ? `${fmt(bal.value, 4)} OKB` : ''}</span>
+        ) : null}
+        <button className="btn ghost mono" onClick={() => disconnect()} title={t('hdr.disconnect')}>
+          {shortAddr(address)}
+        </button>
       </div>
-    </header>
+    )
+  }
+
+  return (
+    <div className="connect" ref={menuRef}>
+      {compact ? (
+        <button
+          className="wallet-tile"
+          onClick={() => setOpen((o) => !o)}
+          disabled={isPending}
+          title={isPending ? t('hdr.connecting') : t('hdr.connect')}
+          aria-label={isPending ? t('hdr.connecting') : t('hdr.connect')}
+          aria-haspopup="menu"
+          aria-expanded={open}
+        >
+          <WalletGlyph />
+        </button>
+      ) : (
+        <button className="btn primary" onClick={() => setOpen((o) => !o)} disabled={isPending} aria-haspopup="menu" aria-expanded={open}>
+          {isPending ? t('hdr.connecting') : t('hdr.connect')}
+        </button>
+      )}
+      {open && (
+        <WalletMenu
+          t={t}
+          netName={chain?.name ?? ''}
+          live={blockNumber !== undefined}
+          rows={[
+            ...(noWallet && mobile ? [] : options.filter((o) => !(noWallet && o.connector.id === 'injected'))).map(
+              (o): MenuRow =>
+                o.unavailable
+                  ? { key: o.connector.uid, label: t('hdr.installOkx'), glyph: 'OKX', tag: t('hdr.tagInstall'), href: 'https://www.okx.com/web3' }
+                  : {
+                      key: o.connector.uid,
+                      label: o.label,
+                      icon: o.connector.icon,
+                      glyph: o.connector.id === 'injected' ? '◇' : o.label.slice(0, 2).toUpperCase(),
+                      tag: o.okx ? t('hdr.recommended') : o.connector.id === 'injected' ? t('hdr.tagInjected') : t('hdr.tagDetected'),
+                      accent: o.okx,
+                      onClick: () => {
+                        setOpen(false)
+                        connect({ connector: o.connector, chainId })
+                      },
+                    },
+            ),
+            ...(noWallet
+              ? deepLinks.map((d, i): MenuRow => ({ section: i === 0 ? t(mobile ? 'hdr.noWalletMobile' : 'hdr.noWalletDesktop') : undefined, key: d.key, label: d.label, glyph: d.key === 'okx' ? 'OKX' : 'MM', tag: t('hdr.tagApp'), href: d.href, accent: d.key === 'okx' && mobile, sameTab: mobile }))
+              : []),
+          ]}
+        />
+      )}
+      {connectError && !compact && <div className="error small">{errorMessage(connectError)}</div>}
+    </div>
+  )
+}
+
+/** A wallet card with its clasp, in the NavIcons line style. */
+function WalletGlyph() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden focusable="false" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
+      <path d="M1.5 4.5h11v9h-11zM3 4.5V2.5h8v2" />
+      <path d="M9.5 7.5h5v3h-5z" />
+    </svg>
   )
 }

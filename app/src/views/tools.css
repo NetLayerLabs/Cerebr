@@ -5,12 +5,8 @@
 .tools-hero.sub h1 { font-size: clamp(26px, 3.4vw, 42px); }
 .tools-hero.sub p { font-size: 15px; margin-top: 12px; }
 
-/* Sub-navigation: one compact pill row, scrolls sideways on narrow screens. */
-.tools-pills { display: flex; gap: 6px; margin: 0 0 18px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-.tools-pills::-webkit-scrollbar { display: none; }
-.tools-pills a { flex: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; font: 500 12px/1 var(--mono); color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s, border-color 0.15s, background 0.15s; }
-.tools-pills a:hover { color: var(--text); border-color: var(--text); }
-.tools-pills a.on { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 50%, transparent); background: var(--acc-dim); }
+/* Tool page: link back to the hub (the sidebar lists every tool). */
+.tools-back { margin: 0 0 16px; font-size: 13.5px; }
 
 /* Hub */
 .tools-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }

@@ -3,11 +3,7 @@
 
 .models-wrap { min-width: 0; }
 
-/* ---------- sub-navigation: a small pill row, not more top-level tabs ---------- */
-.models-subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
-.shell main .models-subnav a.btn { font-family: var(--mono); color: var(--muted); }
-.shell main .models-subnav a.btn:hover { color: var(--text); border-color: var(--text); }
-.shell main .models-subnav a.btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+/* ---------- toolbar ---------- */
 
 .models-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .models-toolbar .seg { margin: 0; flex-wrap: wrap; }

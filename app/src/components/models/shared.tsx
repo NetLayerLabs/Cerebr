@@ -22,25 +22,6 @@ export function useAccel() {
   return accelOf(contracts)
 }
 
-/** Small pill row under the hero: Models · Bounties · Earnings (not more top-level tabs). */
-export function SubNav({ on }: { on: SubPage | 'model' }) {
-  const { t } = useI18n()
-  const items: [SubPage, string, string][] = [
-    ['list', t('models.nav.list'), mhref()],
-    ['bounties', t('models.nav.bounties'), mhref('bounties')],
-    ['earnings', t('models.nav.earnings'), mhref('earnings')],
-  ]
-  return (
-    <nav className="models-subnav" aria-label={t('models.nav.aria')}>
-      {items.map(([id, label, h]) => (
-        <a key={id} href={h} className={`btn small ${on === id || (on === 'model' && id === 'list') ? 'on' : ''}`} aria-current={on === id ? 'page' : undefined}>
-          {label}
-        </a>
-      ))}
-    </nav>
-  )
-}
-
 /** Shown in place of a sub-page whose contract has no address on this network. */
 export function NotDeployed({ what }: { what: string }) {
   const { t } = useI18n()
