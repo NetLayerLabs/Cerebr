@@ -89,6 +89,19 @@ TELEGRAM_BOT_TOKEN=... npm run bot
 deployed CerebrSubscriptions plan. Model cards show `priceUsdtBaseUnits` and `stats` once
 `ORACLE_ADDRESS` is set.
 
+## Hosted: cerebr.xyz/v1
+
+The API runs at `https://cerebr.xyz/v1` (for example [`/v1/health`](https://cerebr.xyz/v1/health)) as the
+`cerebr-api` container on the same VPS as the site, behind the host nginx (`location /v1/`). It reads X Layer
+mainnet with the Accelerate contracts configured (CerebrOracle, CerebrSubscriptions plan 0 as the signal feed)
+and offers both x402 schemes: `exact` in USD₮0 through a relayer key that lives only on the VPS, and
+`cerebr-txhash` in legacy USDT. Payments go to a dedicated `X402_PAY_TO` that receives nothing else.
+
+Install or update from a bundle on the VPS (repo root): `X402_PAY_TO=0x... bash deploy/api/install.sh`. The
+script writes `/opt/cerebr-api/api.env` once (mode 600, secrets generated on the machine, never printed),
+builds `deploy/api/Dockerfile`, starts the container on `127.0.0.1:8141` with host networking (so the
+rate limit sees real client addresses through `TRUST_PROXY=1`) and adds the nginx block after `nginx -t`.
+
 ## API reference
 
 | Route | Auth | Response |

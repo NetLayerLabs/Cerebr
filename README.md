@@ -71,7 +71,7 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 - **`cerebr` CLI** (`sdk/src/cli/cerebr.ts`, `#tools/dev`): `compile`, `quote`, `ask`, `tapeout`, `bnn`.
 - **BNN import** (`sdk/src/neuro/bnn.ts`, `sdk/tools/export_bnn.py`): compile a binarized network exported from PyTorch to NAND, checked on every case.
 - **Signal and inference API** (`services/api`): free `ask` and model cards, the paid `/v1/signal` feed for subscribers with wallet sign-in (EIP-4361) and signed webhooks.
-- **x402 pay per inference** (`GET /v1/x402/ask/:circuitId?bits=`): HTTP 402 with a standard x402 v2 `PaymentRequired` until paid in USDT, then the verdict. The payer transfers from an EOA and signs the transfer hash with a single-use nonce from the 402 reply.
+- **x402 pay per inference** (`GET /v1/x402/ask/:circuitId?bits=`, live at [cerebr.xyz/v1](https://cerebr.xyz/v1/health)): HTTP 402 with a standard x402 v2 `PaymentRequired` until paid, then the verdict. Two ways to pay 0.01: the standard x402 `exact` scheme in USD₮0 (the agent signs an EIP-3009 authorization and our relayer settles it and pays the gas), or a Cerebr fallback in legacy USDT (the payer transfers from an EOA and signs the transfer hash with a single-use nonce from the 402 reply). Try it: `curl -i 'https://cerebr.xyz/v1/x402/ask/8?bits=11100'`.
 
 **Arena**
 
@@ -96,6 +96,16 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 1. 10% of every paid ask through CerebrOracle goes to the treasury; the creator keeps 90%.
 2. The two USDT subscription plans (signal feed 5 USDT, hosted keeper 10 USDT per 30 days) pay the treasury.
 3. x402 per-verdict payments on the Cerebr API go to its `payTo`. Bounties and royalties carry no Cerebr fee.
+
+**Which USDT (known limit).** X Layer has two dollar tokens named USDT. **USD₮0** ([`0x779D…3736`](https://www.okx.com/web3/explorer/xlayer/address/0x779Ded0c9e1022225f8E0630b35a9b54bE713736), about 158.6M supply on 2026-12-06) is by far the most used, and it is what OKX Wallet shows as "USDT". **Legacy USDT** ([`0x1E4a…D41d`](https://www.okx.com/web3/explorer/xlayer/address/0x1E4a5963aBFD975d8c9021ce480b42188849D41d), about 3.0M) is the older token. Where each part of Cerebr stands:
+
+| Part | Token |
+|---|---|
+| x402 API on cerebr.xyz/v1 | **USD₮0** (standard `exact`) and legacy USDT (fallback) |
+| GuardedWallet | any ERC-20, set per wallet (`GuardFactory.create`, more tokens with `setCaps`), so USD₮0 works today |
+| CerebrOracle, CerebrSubscriptions, ModelBounty, RoyaltySplitter | legacy USDT only: the token is `immutable` and the contracts have no admin, so it cannot be switched |
+
+To pay the oracle, a subscription or a bounty from OKX Wallet today, swap into legacy USDT by pasting `0x1E4a5963aBFD975d8c9021ce480b42188849D41d` as the token (choosing "USDT" in the list gives USD₮0). Next step: deploy USD₮0 instances of those four contracts and point the app at them, so the token most people hold works everywhere.
 
 **Tests at time of writing:** 162 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 163 SDK tests and 73 services tests, all passing. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 is owned by our team test wallet, #19 to #38 by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
 

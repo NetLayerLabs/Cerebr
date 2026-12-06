@@ -1,0 +1,25 @@
+# Cerebr API (cerebr.xyz/v1). Host networking so the API sees the host nginx as a loopback peer and can
+# rate-limit by the real client address (TRUST_PROXY=1). It listens on 127.0.0.1:8141 only.
+# Secrets live in /opt/cerebr-api/api.env on the VPS (created by deploy/api/install.sh), never in git.
+name: cerebr-api
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/api/Dockerfile
+    image: cerebr-api:latest
+    container_name: cerebr-api
+    restart: unless-stopped
+    network_mode: host
+    env_file: [/opt/cerebr-api/api.env]
+    volumes:
+      - /opt/cerebr-api/data:/app/services/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
