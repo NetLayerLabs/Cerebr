@@ -21,3 +21,13 @@ depth = 50
 [rpc_endpoints]
 xlayer = "https://rpc.xlayer.tech"
 xlayer_testnet = "https://testrpc.xlayer.tech"
+
+[fmt]
+# These contracts are deployed on X Layer mainnet and verified on Sourcify (exact match). Their source stays
+# byte for byte as deployed, so the formatter skips them; a newer forge fmt would only rewrap long lines.
+ignore = [
+  "src/agent/CerebrAgent.sol",
+  "src/bounty/ModelBounty.sol",
+  "src/guard/GuardedWallet.sol",
+  "src/subs/CerebrSubscriptions.sol",
+]

@@ -480,9 +480,7 @@ contract CerebrAgentTest is Test {
 
     // ------------------------------------------------------------ fuzz: observe == act == reference neuron
 
-    function testFuzz_actMatchesObserveAndReference(uint64 bf, uint32 hourSec, uint16 sinceGo, bool wentBefore)
-        public
-    {
+    function testFuzz_actMatchesObserveAndReference(uint64 bf, uint32 hourSec, uint16 sinceGo, bool wentBefore) public {
         vm.warp(DAY0 + 1 days + uint256(hourSec) % 1 days);
         if (wentBefore) {
             agent.act(); // a Go at the start (calm, active-or-rested)

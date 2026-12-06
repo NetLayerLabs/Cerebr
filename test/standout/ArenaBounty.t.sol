@@ -163,10 +163,7 @@ contract ArenaBountyTest is Test {
         _fund(team, 50e6);
         uint256 g = arena.start(alice);
         INeuralArena.Status[4] memory bad = [
-            INeuralArena.Status.Active,
-            INeuralArena.Status.BotWon,
-            INeuralArena.Status.Draw,
-            INeuralArena.Status.None
+            INeuralArena.Status.Active, INeuralArena.Status.BotWon, INeuralArena.Status.Draw, INeuralArena.Status.None
         ];
         for (uint256 i; i < bad.length; ++i) {
             arena.setStatus(g, bad[i]);

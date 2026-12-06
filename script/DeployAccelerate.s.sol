@@ -70,7 +70,9 @@ contract DeployAccelerate is Script {
             usdt = vm.envOr("ACCEL_USDT", XLAYER_USDT);
             require(circuits == CEREBR_CIRCUITS, "DeployAccelerate: mainnet mode uses the Cerebr processor only");
             require(usdt == XLAYER_USDT, "DeployAccelerate: mainnet mode uses the real X Layer USDT only");
-            require(circuits.code.length != 0 && usdt.code.length != 0, "DeployAccelerate: circuits or USDT has no code");
+            require(
+                circuits.code.length != 0 && usdt.code.length != 0, "DeployAccelerate: circuits or USDT has no code"
+            );
             require(vm.envOr("TREASURY", address(0)) != address(0), "DeployAccelerate: mainnet mode requires TREASURY");
             console2.log("DeployAccelerate: MAINNET mode (real USDT, real OKB gas)");
         } else {

@@ -73,12 +73,18 @@ contract DeployExtras is Script {
                 "DeployExtras: local forks only. Set LOCAL_FORK=1 and point --rpc-url at a local anvil fork."
             );
             bytes memory client = vm.rpc("web3_clientVersion", "[]");
-            require(_startsWith(string(abi.decode(client, (string))), "anvil"), "DeployExtras: RPC is not an anvil node");
+            require(
+                _startsWith(string(abi.decode(client, (string))), "anvil"), "DeployExtras: RPC is not an anvil node"
+            );
             mock = vm.envOr("MOCK_USDT", uint256(0)) == 1 || usdt.code.length == 0;
         }
-        if (!skipBounty) require(arena.code.length != 0, "DeployExtras: arena has no code (start anvil with --fork-url)");
+        if (!skipBounty) {
+            require(arena.code.length != 0, "DeployExtras: arena has no code (start anvil with --fork-url)");
+        }
         if (!skipRoyalty) {
-            require(oracle != address(0) && oracle.code.length != 0, "DeployExtras: ORACLE (a CerebrOracle) is required");
+            require(
+                oracle != address(0) && oracle.code.length != 0, "DeployExtras: ORACLE (a CerebrOracle) is required"
+            );
             if (mainnet) {
                 require(
                     address(IRoyaltyOracle(oracle).circuits()) == CEREBR_CIRCUITS,
