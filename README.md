@@ -23,7 +23,7 @@ In October, Cerebr was a neural compiler, a processor and a 7-tab dApp: you coul
 | | Genesis (2026-10-08) | Accelerate (2026-12-06) | Added during the event |
 |---|---|---|---|
 | Contracts live on X Layer mainnet | 3 (CerebrScope, NeuralArena, CerebrAgent) | 9 | **6 new contracts** (CerebrOracle, ModelBounty, CerebrSubscriptions, AgentLauncher, GuardFactory, RoyaltySplitterFactory), plus 3 contracts users deploy through them (PolicyAgent, GuardedWallet, RoyaltySplitter) |
-| Circuits on the processor | 17 | 39 | 22, including guard policy #39 taped out by us and #18 to #38 by other wallets |
+| Circuits on the processor | 17 | 39 | 22: guard policy #39 and #18 (our team test wallet) are ours; #19 to #38 are owned by 16 other wallets |
 | Ways to earn | none | 5 | paid inference with a creator dashboard, model bounties, subscriptions, royalties, x402 pay per call |
 | Code | baseline | +26,972 lines in 157 files | 128 new files: 1,661 lines of Solidity, 2,349 lines of SDK, 4,738 lines of services, 12,082 lines of app |
 | Tests | 43 Foundry, 90 SDK, 0 services | 162 Foundry, 163 SDK, 73 services | **+265 tests**, all passing |
@@ -93,7 +93,7 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 2. The two USDT subscription plans (signal feed 5 USDT, hosted keeper 10 USDT per 30 days) pay the treasury.
 3. x402 per-verdict payments on the Cerebr API go to its `payTo`. Bounties and royalties carry no Cerebr fee.
 
-**Tests at time of writing:** 162 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 163 SDK tests and 73 services tests, all passing. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 to #38 are owned by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
+**Tests at time of writing:** 162 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 163 SDK tests and 73 services tests, all passing. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 is owned by our team test wallet, #19 to #38 by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
 
 ## At a glance
 
