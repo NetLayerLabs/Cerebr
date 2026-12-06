@@ -1,0 +1,162 @@
+{
+ "title": "Cerebr: neurons that earn, guard and prove",
+ "model": "eleven_multilingual_v2",
+ "voices": {
+  "narrator": {
+   "name": "Lily",
+   "id": "pFZP5JQG7iQjIQuC4Bku",
+   "settings": {
+    "stability": 0.55,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true,
+    "speed": 1.08
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "seconds": 6.5,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Your AI agent just spent money. Why did it say yes? And who could have said no?",
+     "say": "Your A I agent just spent money. Why did it say yes? And who could have said no?"
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "AI agents now hold keys and money. Freysa was talked into paying out forty-seven thousand dollars. A hacked dashboard made AIXBT send fifty-five ETH. Nothing onchain could say no.",
+     "say": "A I agents now hold keys and money. Fraysa was talked into paying out forty-seven thousand dollars. A hacked dashboard made A I X B T send fifty-five E T H. Nothing on-chain could say no."
+    }
+   ]
+  },
+  {
+   "id": "tapeout",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "TapeOut puts logic gates on X Layer: a block every second, and fees of a few millionths of an OKB. Each gate burns a transistor, and the circuit lives onchain. Anyone can run it with eval, for free, and REF lets circuits call each other.",
+     "say": "Tape-Out puts logic gates on X Layer: a block every second, and fees of a few millionths of an O K B. Each gate burns a transistor, and the circuit lives on-chain. Anyone can run it with ee-val, for free, and ref lets circuits call each other."
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr compiles neurons into those gates. Neurons that earn, guard and prove.",
+     "say": "Sereber compiles neurons into those gates. Neurons that earn, guard and prove."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "A neuron is a weighted vote. Cerebr turns it into NAND gates on its own processor. That was October. For Accelerate, we made it a business, and twenty new circuits now belong to other wallets.",
+     "say": "A neuron is a weighted vote. Sereber turns it into NAND gates on its own processor. That was October. For Accelerate, we made it a business, and twenty new circuits now belong to other wallets."
+    }
+   ]
+  },
+  {
+   "id": "earn",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Earn. A creator prices a circuit per call, in USDT. A caller asks, the circuit answers onchain, and the creator keeps ninety percent. Royalties flow to the neurons it is built on.",
+     "say": "Earn. A creator prices a circuit per call, in U S D T. A caller asks, the circuit answers on-chain, and the creator keeps ninety percent. Royalties flow to the neurons it is built on."
+    }
+   ]
+  },
+  {
+   "id": "bounty",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Need a model? Post a USDT bounty with test cases. Solvers commit, tape out, and the contract runs every case itself. No judge. After a one-hour challenge, the winner claims.",
+     "say": "Need a model? Post a U S D T bounty with test cases. Solvers commit, tape out, and the contract runs every case itself. No judge. After a one-hour challenge, the winner claims."
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Guard. Give an AI agent a wallet it cannot drain. Write the rule in plain words: up to five USDT a day, only to my allowlist. Every spend must pass that circuit. If it says no, nothing moves.",
+     "say": "Guard. Give an A I agent a wallet it cannot drain. Write the rule in plain words: up to five U S D T a day, only to my allowlist. Every spend must pass that circuit. If it says no, nothing moves."
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Prove. Paste any transaction into Proof of Decision. Cerebr re-runs the circuit at that block. Our live agent's Go: verified onchain.",
+     "say": "Prove. Paste any transaction into Proof of Decision. Sereber re-runs the circuit at that block. Our live agent's Go: verified on-chain."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "It is for creators who sell inference, teams that need models, and agents that need limits. Built during the event: six contracts live on X Layer mainnet, fourteen new pages, two hundred sixty-five new tests.",
+     "say": "It is for creators who sell inference, teams that need models, and agents that need limits. Built during the event: six contracts live on X Layer mainnet, fourteen new pages, two hundred sixty-five new tests."
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "What makes Cerebr different? Every answer is a circuit anyone can re-run. A contract judges, not a person. And when the policy says no, the money stays.",
+     "say": "What makes Sereber different? Every answer is a circuit anyone can re-run. A contract judges, not a person. And when the policy says no, the money stays."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr now lives on X Layer itself, on DeWEB. The whole app is served from chain, through TapeKit. Next, paid asks between agents, over TapeSend.",
+     "say": "Sereber now lives on X Layer itself, on dee web. The whole app is served from chain, through Tape-Kit. Next, paid asks between agents, over Tape-Send."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "seconds": 1,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr. Neurons that earn, guard and prove. Try it at cerebr dot x y z.",
+     "say": "Sereber. Neurons that earn, guard and prove. Try it at sereber dot x y z."
+    }
+   ]
+  }
+ ]
+}

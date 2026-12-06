@@ -1,0 +1,841 @@
+{
+ "readAt": "2026-12-06T19:57:49.621Z",
+ "rpc": "https://rpc.xlayer.tech",
+ "chainId": 196,
+ "latestBlock": 77818033,
+ "addresses": {
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "transistors": "0x84b5a5c6fE305319458113b87c09a2A241427D2D",
+  "agent": "0x3d736c6419dCa667a351907578b68717Cd6e3340",
+  "oracle": "0x3b8D605C242329ABfd2b5155179a823B17fb1109",
+  "bounty": "0x6725dC804cFdC5719984dB219D65236C69940B76",
+  "subscriptions": "0x0298006A7d900C677961276042167ab7208A368C",
+  "launcher": "0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1",
+  "guardFactory": "0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd",
+  "royaltyFactory": "0x3E9240cF42aC096591e66572A3D65484a67d95C6",
+  "deployer": "0x77365B43967851c7c0a9cC4120af9cA7A024a492",
+  "treasury": "0xc742AdA2872a042dD36D2E706907b4036968960C"
+ },
+ "txs": {
+  "createCPU": {
+   "what": "October: the Cerebr processor created through the TapeOut factory",
+   "hash": "0x3295efc1ceec4aba0f918f89e5316fd62f1f705abdc52d483715e4fcada86815",
+   "blockNumber": 72461494,
+   "timestampISO": "2026-10-05T20:02:10.000Z",
+   "from": "0xc742ada2872a042dd36d2e706907b4036968960c",
+   "to": "0x1f09daefa827f02cbb40967cc91b259763760761",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x3295efc1ceec4aba0f918f89e5316fd62f1f705abdc52d483715e4fcada86815"
+  },
+  "firstDecision": {
+   "what": "October: CerebrAgent's first autonomous decision (Go)",
+   "hash": "0xb738dac247760db5bad17709b019a953384132cf5e9c558698a69e7925e2c4ed",
+   "blockNumber": 72525341,
+   "timestampISO": "2026-10-06T13:46:17.000Z",
+   "from": "0x09a00521ff00407f81963fce5d4d20917289902a",
+   "to": "0x3d736c6419dca667a351907578b68717cd6e3340",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "Decision",
+     "seq": 1,
+     "verdict": "Go",
+     "blockNumber": 72525341,
+     "basefeeWei": "20000000",
+     "inputs": "0x07",
+     "outputs": "0x01"
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xb738dac247760db5bad17709b019a953384132cf5e9c558698a69e7925e2c4ed"
+  },
+  "oracleDeploy": {
+   "what": "Accelerate: CerebrOracle deployed (pay per inference, 10% protocol share)",
+   "hash": "0x0e82009bb40f4eda2703f0c510aa93865996ec5d7ff436c63d7a39c7cfc4dadd",
+   "blockNumber": 77790637,
+   "timestampISO": "2026-12-06T12:21:13.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0x3b8d605c242329abfd2b5155179a823b17fb1109",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x0e82009bb40f4eda2703f0c510aa93865996ec5d7ff436c63d7a39c7cfc4dadd"
+  },
+  "bountyDeploy": {
+   "what": "Accelerate: ModelBounty deployed",
+   "hash": "0x9d11f2d27898357cb3da81b242de52f1fc42a95ccb6e288e3959ab91b827de97",
+   "blockNumber": 77790638,
+   "timestampISO": "2026-12-06T12:21:14.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0x6725dc804cfdc5719984db219d65236c69940b76",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x9d11f2d27898357cb3da81b242de52f1fc42a95ccb6e288e3959ab91b827de97"
+  },
+  "subsDeploy": {
+   "what": "Accelerate: CerebrSubscriptions deployed",
+   "hash": "0xc1aa0167ec45aa730c0a5ff36d5deaec2158b6e4f000469d008c90815d0d8da6",
+   "blockNumber": 77790640,
+   "timestampISO": "2026-12-06T12:21:16.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0x0298006a7d900c677961276042167ab7208a368c",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xc1aa0167ec45aa730c0a5ff36d5deaec2158b6e4f000469d008c90815d0d8da6"
+  },
+  "launcherDeploy": {
+   "what": "Accelerate: AgentLauncher deployed",
+   "hash": "0xc66a4588fbd1ca8075b69b64dfda000f12fa17865203f83426d1f32fc19960bd",
+   "blockNumber": 77790642,
+   "timestampISO": "2026-12-06T12:21:18.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0x7d0d5f1decc5e37a95ecfa390d42b314c04d28e1",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xc66a4588fbd1ca8075b69b64dfda000f12fa17865203f83426d1f32fc19960bd"
+  },
+  "guardFactoryDeploy": {
+   "what": "Accelerate: GuardFactory deployed",
+   "hash": "0x17f5843d190945e7d595dd89a3318eb8de761852771fdc900fb2206eddc581fd",
+   "blockNumber": 77790644,
+   "timestampISO": "2026-12-06T12:21:20.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0xa9c1be1c0be9d75688b2e33a728f4ce92c3938fd",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x17f5843d190945e7d595dd89a3318eb8de761852771fdc900fb2206eddc581fd"
+  },
+  "plan0": {
+   "what": "Accelerate: plan 0, Cerebr signal feed",
+   "hash": "0x3fb8fbe2ef5e64b9ab55dcf5c1a29ef31f1c1a785f00b22a4debf19b0d2ab4a8",
+   "blockNumber": 77790647,
+   "timestampISO": "2026-12-06T12:21:23.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x0298006a7d900c677961276042167ab7208a368c",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "PlanCreated",
+     "planId": 0,
+     "payee": "0xc742ada2872a042dd36d2e706907b4036968960c",
+     "priceUSDT": 5,
+     "periodDays": 30,
+     "name": "Cerebr signal feed"
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x3fb8fbe2ef5e64b9ab55dcf5c1a29ef31f1c1a785f00b22a4debf19b0d2ab4a8"
+  },
+  "plan1": {
+   "what": "Accelerate: plan 1, hosted keeper",
+   "hash": "0xbc82ce0a7e0fa2d990817551bf92fb0e716b196a2e4d364e4c55ed37e3a327c2",
+   "blockNumber": 77790650,
+   "timestampISO": "2026-12-06T12:21:26.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x0298006a7d900c677961276042167ab7208a368c",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "PlanCreated",
+     "planId": 1,
+     "payee": "0xc742ada2872a042dd36d2e706907b4036968960c",
+     "priceUSDT": 10,
+     "periodDays": 30,
+     "name": "Hosted keeper"
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xbc82ce0a7e0fa2d990817551bf92fb0e716b196a2e4d364e4c55ed37e3a327c2"
+  },
+  "policy39": {
+   "what": "Accelerate: guard policy circuit #39 taped out (REF-only 3-input AND)",
+   "hash": "0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f",
+   "blockNumber": 77790690,
+   "timestampISO": "2026-12-06T12:22:06.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0xb04eb79d1a5eecaabaaff7b77d7c27578ee693ff",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "TapedOut",
+     "circuitId": 39,
+     "author": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+     "gateCount": 4,
+     "nState": 0
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f"
+  },
+  "royaltyDeploy": {
+   "what": "Accelerate: RoyaltySplitterFactory deployed",
+   "hash": "0x3e3f3e8546e77c274a4f4251cc4fa0eaa81ce5a8c5948611781ac8b416d63f71",
+   "blockNumber": 77794753,
+   "timestampISO": "2026-12-06T13:29:49.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": null,
+   "contractAddress": "0x3e9240cf42ac096591e66572a3d65484a67d95c6",
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x3e3f3e8546e77c274a4f4251cc4fa0eaa81ce5a8c5948611781ac8b416d63f71"
+  },
+  "agentGo": {
+   "what": "CerebrAgent decision: Go (cold open, replayed in Proof of Decision)",
+   "hash": "0x89c543dfd7efc849c7fbc213d8bd7a1087f308a363d851f9586bc10475748b77",
+   "blockNumber": 77803559,
+   "timestampISO": "2026-12-06T15:56:35.000Z",
+   "from": "0x09a00521ff00407f81963fce5d4d20917289902a",
+   "to": "0x3d736c6419dca667a351907578b68717cd6e3340",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "Decision",
+     "seq": 7572,
+     "verdict": "Go",
+     "blockNumber": 77803559,
+     "basefeeWei": "20000000",
+     "inputs": "0x03",
+     "outputs": "0x01"
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x89c543dfd7efc849c7fbc213d8bd7a1087f308a363d851f9586bc10475748b77"
+  },
+  "agentNoGo": {
+   "what": "CerebrAgent decision: No-Go, the next one",
+   "hash": "0xd92891ab83b8e4992a4ed1d27436b15b8dee9fef9b205a990f93507e6d96b28d",
+   "blockNumber": 77804162,
+   "timestampISO": "2026-12-06T16:06:38.000Z",
+   "from": "0x09a00521ff00407f81963fce5d4d20917289902a",
+   "to": "0x3d736c6419dca667a351907578b68717cd6e3340",
+   "contractAddress": null,
+   "status": "success",
+   "events": [
+    {
+     "event": "Decision",
+     "seq": 7573,
+     "verdict": "No-Go",
+     "blockNumber": 77804162,
+     "basefeeWei": "20000000",
+     "inputs": "0x13",
+     "outputs": "0x00"
+    }
+   ],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xd92891ab83b8e4992a4ed1d27436b15b8dee9fef9b205a990f93507e6d96b28d"
+  },
+  "guardCreate": {
+   "what": "GuardFactory.create: GuardedWallet under policy #39",
+   "hash": "0xa40c4034abcde5187674154e1638dcb491332a9a9f3969403786fb18fa4c241f",
+   "blockNumber": 77815446,
+   "timestampISO": "2026-12-06T19:14:42.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0xa9c1be1c0be9d75688b2e33a728f4ce92c3938fd",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xa40c4034abcde5187674154e1638dcb491332a9a9f3969403786fb18fa4c241f"
+  },
+  "guardAllow": {
+   "what": "GuardedWallet.setAllowed(treasury, true)",
+   "hash": "0x73aa97857ffe4500de8c4790adb9a3e23f1230354f181b136e99d633a6f5a4ab",
+   "blockNumber": 77815451,
+   "timestampISO": "2026-12-06T19:14:47.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0xc64fb666f3b1bed6cd39a21fa6e4163b98d83c36",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x73aa97857ffe4500de8c4790adb9a3e23f1230354f181b136e99d633a6f5a4ab"
+  },
+  "guardFund": {
+   "what": "fund GuardedWallet with 3 USDT",
+   "hash": "0xcd93ab86c6470c410472f03f3c294087aeedb9ab49eeed83db594cebe3fbb908",
+   "blockNumber": 77815454,
+   "timestampISO": "2026-12-06T19:14:50.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x1e4a5963abfd975d8c9021ce480b42188849d41d",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xcd93ab86c6470c410472f03f3c294087aeedb9ab49eeed83db594cebe3fbb908"
+  },
+  "spendOk": {
+   "what": "Allowed spend: 1 USDT to the allowlisted treasury",
+   "hash": "0xc756ea686f15e1c7fccd19c05d4a7aa55405b9aa0404322dabbd61b0f03c8bf5",
+   "blockNumber": 77815489,
+   "timestampISO": "2026-12-06T19:15:25.000Z",
+   "from": "0xd5612fa6a19272d96ee60e496faee65182e3c730",
+   "to": "0xc64fb666f3b1bed6cd39a21fa6e4163b98d83c36",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xc756ea686f15e1c7fccd19c05d4a7aa55405b9aa0404322dabbd61b0f03c8bf5"
+  },
+  "spendBlocked": {
+   "what": "Blocked spend: 1 USDT to 0xdEaD, nothing moved",
+   "hash": "0xeda469ea906d8d1d82bba0f6891abf157f4d6b9d7402334b01c397e4b34687a4",
+   "blockNumber": 77815493,
+   "timestampISO": "2026-12-06T19:15:29.000Z",
+   "from": "0xd5612fa6a19272d96ee60e496faee65182e3c730",
+   "to": "0xc64fb666f3b1bed6cd39a21fa6e4163b98d83c36",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xeda469ea906d8d1d82bba0f6891abf157f4d6b9d7402334b01c397e4b34687a4"
+  },
+  "dewebOpen": {
+   "what": "DeWEB: open the site container of circuit #39",
+   "hash": "0x91d7f0b7edeb8aa9c8f9c71f5ed38306c4c84b0590e72b4dd088597182c59e0d",
+   "blockNumber": 77815721,
+   "timestampISO": "2026-12-06T19:19:17.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x536add8f30f03b69f6fbf29d425a816a0dc50106",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x91d7f0b7edeb8aa9c8f9c71f5ed38306c4c84b0590e72b4dd088597182c59e0d"
+  },
+  "dewebFallback": {
+   "what": "DeWEB: setFallback index.html",
+   "hash": "0xc04195e57d6cfc4cbd51a0b84f153b0788354712dcb5b6e5d21692d36bee6bab",
+   "blockNumber": 77816106,
+   "timestampISO": "2026-12-06T19:25:42.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0xc04195e57d6cfc4cbd51a0b84f153b0788354712dcb5b6e5d21692d36bee6bab"
+  },
+  "deweb": {
+   "what": "DeWEB: bind 39.2.275.tape for 12 months",
+   "hash": "0x8a2acb732afaaa355fb605332e0bbc681a1615206eed05454018a5abdf3bd919",
+   "blockNumber": 77816110,
+   "timestampISO": "2026-12-06T19:25:46.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x8a2acb732afaaa355fb605332e0bbc681a1615206eed05454018a5abdf3bd919"
+  },
+  "askApprove": {
+   "what": "USDT approve for CerebrOracle (demo agent)",
+   "hash": "0x70822aed69f68c6d95385f99ed0e792e2e38f8c6b182a8a8f496ae7658a1f746",
+   "blockNumber": 77817976,
+   "timestampISO": "2026-12-06T19:56:52.000Z",
+   "from": "0xd5612fa6a19272d96ee60e496faee65182e3c730",
+   "to": "0x1e4a5963abfd975d8c9021ce480b42188849d41d",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x70822aed69f68c6d95385f99ed0e792e2e38f8c6b182a8a8f496ae7658a1f746"
+  },
+  "askDeposit": {
+   "what": "CerebrOracle deposit 0.1 USDT credits",
+   "hash": "0x744dc8e872c18bdaae2db25ea9caed013e2533210f78cc6838f888740c3f94fe",
+   "blockNumber": 77817979,
+   "timestampISO": "2026-12-06T19:56:55.000Z",
+   "from": "0xd5612fa6a19272d96ee60e496faee65182e3c730",
+   "to": "0x3b8d605c242329abfd2b5155179a823b17fb1109",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x744dc8e872c18bdaae2db25ea9caed013e2533210f78cc6838f888740c3f94fe"
+  },
+  "ask": {
+   "what": "Paid ask: 0.01 USDT to circuit #39, inputs 0x07, answer 0x01",
+   "hash": "0x135edb0fb22bbf1f388c8255a5fb24008e8d5ab06be7929c734652bf3f7b244b",
+   "blockNumber": 77817984,
+   "timestampISO": "2026-12-06T19:57:00.000Z",
+   "from": "0xd5612fa6a19272d96ee60e496faee65182e3c730",
+   "to": "0x3b8d605c242329abfd2b5155179a823b17fb1109",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x135edb0fb22bbf1f388c8255a5fb24008e8d5ab06be7929c734652bf3f7b244b"
+  },
+  "setPrice39": {
+   "what": "CerebrOracle.setPrice(39, 0.01 USDT), scheduled",
+   "hash": "0x8579103d58ba7d9d32481ef9bff50804df5bad105ab1ab635fd0b8df59406d8c",
+   "blockNumber": 77814370,
+   "timestampISO": "2026-12-06T18:56:46.000Z",
+   "from": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+   "to": "0x3b8d605c242329abfd2b5155179a823b17fb1109",
+   "contractAddress": null,
+   "status": "success",
+   "events": [],
+   "explorer": "https://www.okx.com/web3/explorer/xlayer/tx/0x8579103d58ba7d9d32481ef9bff50804df5bad105ab1ab635fd0b8df59406d8c"
+  }
+ },
+ "state": {
+  "block": 77818033,
+  "circuitsNextId": 39,
+  "transistorsMinted": 1000000,
+  "agent": {
+   "decisions": 7596,
+   "go": 484,
+   "noGo": 7112,
+   "abstain": 0,
+   "lastActBlock": 77818049,
+   "policyCircuit": 8
+  },
+  "circuits": [
+   {
+    "id": 1,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 2,
+    "team": true
+   },
+   {
+    "id": 2,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 3,
+    "team": true
+   },
+   {
+    "id": 3,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 1,
+    "team": true
+   },
+   {
+    "id": 4,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6,
+    "team": true
+   },
+   {
+    "id": 5,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6,
+    "team": true
+   },
+   {
+    "id": 6,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6,
+    "team": true
+   },
+   {
+    "id": 7,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 5,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 24,
+    "team": true
+   },
+   {
+    "id": 8,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 5,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 19,
+    "team": true
+   },
+   {
+    "id": 9,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 4,
+    "team": true
+   },
+   {
+    "id": 10,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6,
+    "team": true
+   },
+   {
+    "id": 11,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 9,
+    "nOut": 3,
+    "nState": 0,
+    "gateCount": 37,
+    "team": true
+   },
+   {
+    "id": 12,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 9,
+    "nOut": 3,
+    "nState": 0,
+    "gateCount": 47,
+    "team": true
+   },
+   {
+    "id": 13,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 4,
+    "nOut": 3,
+    "nState": 0,
+    "gateCount": 14,
+    "team": true
+   },
+   {
+    "id": 14,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 2,
+    "gateCount": 19,
+    "team": true
+   },
+   {
+    "id": 15,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": true
+   },
+   {
+    "id": 16,
+    "owner": "0xc742ada2872a042dd36d2e706907b4036968960c",
+    "nIn": 18,
+    "nOut": 9,
+    "nState": 0,
+    "gateCount": 590,
+    "team": true
+   },
+   {
+    "id": 17,
+    "owner": "0xd4a80cdda4d12896ea3af9d210477c014758aa9d",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 5,
+    "team": false
+   },
+   {
+    "id": 18,
+    "owner": "0xcd0a2370f2dc12c1802707b7d9ab3fec891e3c02",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 5,
+    "team": true
+   },
+   {
+    "id": 19,
+    "owner": "0x223aeb75f457e482511e654b78701e45f399cf29",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 1,
+    "team": false
+   },
+   {
+    "id": 20,
+    "owner": "0xa0ef5ab88f3b2a1317a185392910bcad0b4dfbf8",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 21,
+    "owner": "0xe6c5217a4529fa54d38e5d22195d2d88fe8fcad5",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 22,
+    "owner": "0xe6c5217a4529fa54d38e5d22195d2d88fe8fcad5",
+    "nIn": 5,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 24,
+    "team": false
+   },
+   {
+    "id": 23,
+    "owner": "0x0e3750dd214f8ea7a3f6578ecd12861537ff70c4",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 24,
+    "owner": "0xd8912e12b96a7e03c22035257576d58a1d2d1341",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 25,
+    "owner": "0x25f93bf9016d653b60f4bed02a6c35e6dd4e2152",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 26,
+    "owner": "0xe6c5217a4529fa54d38e5d22195d2d88fe8fcad5",
+    "nIn": 9,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 56,
+    "team": false
+   },
+   {
+    "id": 27,
+    "owner": "0x6266425a985ad22614ebc4ee29f0c2411bce32bc",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 28,
+    "owner": "0x6266425a985ad22614ebc4ee29f0c2411bce32bc",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 29,
+    "owner": "0xfb2f28c34b795eb9eb823a75b1a6ad343c36ad6b",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 30,
+    "owner": "0xc82dac6add93d609048427df2187bb88c5275701",
+    "nIn": 6,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 30,
+    "team": false
+   },
+   {
+    "id": 31,
+    "owner": "0xa74ebed0b086ddafc13b0c6dd6540919e703204a",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 32,
+    "owner": "0xdc646c197d0202fc2a0326af8ab55066a3549e2e",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 33,
+    "owner": "0x323166a31a1cd787a7dcda76c08c28f2acc02160",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 34,
+    "owner": "0x9ffe8bf12437d30dc0bb321ee9ad76b488f664fb",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 6,
+    "team": false
+   },
+   {
+    "id": 35,
+    "owner": "0xa70c8789c1a47d5d54f35b342166a07e3e63595e",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 2,
+    "gateCount": 19,
+    "team": false
+   },
+   {
+    "id": 36,
+    "owner": "0x6ae3a96e8c895387916ba01bba0fd1a13fca3697",
+    "nIn": 6,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 32,
+    "team": false
+   },
+   {
+    "id": 37,
+    "owner": "0x44d2d7fbf12f06fef1768f12eb93b1db5dd342b3",
+    "nIn": 9,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 108,
+    "team": false
+   },
+   {
+    "id": 38,
+    "owner": "0xa74ebed0b086ddafc13b0c6dd6540919e703204a",
+    "nIn": 4,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 16,
+    "team": false
+   },
+   {
+    "id": 39,
+    "owner": "0x77365b43967851c7c0a9cc4120af9ca7a024a492",
+    "nIn": 3,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 4,
+    "team": true
+   }
+  ],
+  "outsideCircuits": {
+   "count": 21,
+   "ids": [
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "distinctOwners": 17,
+   "note": "owned now by wallets other than the creator, the Accelerate deployer and the disclosed team test wallet 0xCd0a…3c02"
+  },
+  "oracle": {
+   "treasury": "0xc742ada2872a042dd36d2e706907b4036968960c",
+   "protocolBps": 1000,
+   "priceDelaySeconds": 3600
+  },
+  "bounty": {
+   "bountyCount": 0,
+   "challengeWindowSeconds": 3600
+  },
+  "subscriptions": {
+   "planCount": 2
+  },
+  "accelerateActivity": {
+   "fromBlock": 77790637,
+   "toBlock": 77818033,
+   "eventsByContract": {
+    "oracle": 3,
+    "bounty": 0,
+    "subscriptions": 2,
+    "launcher": 0,
+    "guardFactory": 1,
+    "royaltyFactory": 0
+   },
+   "txs": [
+    "0x3fb8fbe2ef5e64b9ab55dcf5c1a29ef31f1c1a785f00b22a4debf19b0d2ab4a8",
+    "0xbc82ce0a7e0fa2d990817551bf92fb0e716b196a2e4d364e4c55ed37e3a327c2",
+    "0x8579103d58ba7d9d32481ef9bff50804df5bad105ab1ab635fd0b8df59406d8c",
+    "0xa40c4034abcde5187674154e1638dcb491332a9a9f3969403786fb18fa4c241f",
+    "0x744dc8e872c18bdaae2db25ea9caed013e2533210f78cc6838f888740c3f94fe",
+    "0x135edb0fb22bbf1f388c8255a5fb24008e8d5ab06be7929c734652bf3f7b244b"
+   ]
+  },
+  "sourcify": {
+   "oracle": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T12:22:32Z"
+   },
+   "bounty": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T12:22:32Z"
+   },
+   "subscriptions": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T12:22:31Z"
+   },
+   "launcher": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T12:22:32Z"
+   },
+   "guardFactory": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T12:22:32Z"
+   },
+   "royaltyFactory": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-12-06T13:30:08Z"
+   }
+  }
+ }
+}

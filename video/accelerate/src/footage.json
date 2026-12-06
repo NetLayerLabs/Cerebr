@@ -1,0 +1,324 @@
+{
+ "agent": {
+  "file": "footage/agent.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 390,
+  "marks": {
+   "agent.feed": 149
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#agent",
+  "rects": {}
+ },
+ "bounties": {
+  "file": "footage/bounties.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 389,
+  "marks": {
+   "bounties.post": 174
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#models/bounties",
+  "rects": {}
+ },
+ "brain": {
+  "file": "footage/brain.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 375,
+  "marks": {
+   "brain.replay": 87
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/brain",
+  "rects": {}
+ },
+ "dev": {
+  "file": "footage/dev.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 300,
+  "marks": {
+   "dev.x402": 153
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/dev",
+  "rects": {}
+ },
+ "guard": {
+  "file": "footage/guard.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 347,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/guard",
+  "rects": {}
+ },
+ "landing": {
+  "file": "footage/landing.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 543,
+  "marks": {
+   "landing.new": 134
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz",
+  "rects": {}
+ },
+ "model8": {
+  "file": "footage/model8.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 443,
+  "marks": {
+   "model8.toggle": 186,
+   "model8.answer": 307
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#models/8",
+  "rects": {}
+ },
+ "models": {
+  "file": "footage/models.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 300,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#models",
+  "rects": {}
+ },
+ "policy": {
+  "file": "footage/policy.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 660,
+  "marks": {
+   "policy.type": 71,
+   "policy.typed": 176,
+   "policy.bits": 324,
+   "policy.circuit": 502
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/policy",
+  "rects": {}
+ },
+ "studio": {
+  "file": "footage/studio.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 345,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#studio",
+  "rects": {}
+ },
+ "verify_go": {
+  "file": "footage/verify_go.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 425,
+  "marks": {
+   "verify_go.paste": 81,
+   "verify_go.click": 108,
+   "verify_go.result": 174
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/verify",
+  "hash": "0x89c543dfd7efc849c7fbc213d8bd7a1087f308a363d851f9586bc10475748b77",
+  "rects": {
+   "verdict": {
+    "x": 300,
+    "y": 367,
+    "w": 1256,
+    "h": 1270
+   }
+  }
+ },
+ "verify_spendBlocked": {
+  "file": "footage/verify_spendBlocked.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 479,
+  "marks": {
+   "verify_spendBlocked.paste": 81,
+   "verify_spendBlocked.click": 108,
+   "verify_spendBlocked.result": 224
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/verify",
+  "hash": "0xeda469ea906d8d1d82bba0f6891abf157f4d6b9d7402334b01c397e4b34687a4",
+  "rects": {
+   "verdict": {
+    "x": 300,
+    "y": 367,
+    "w": 1256,
+    "h": 1240
+   }
+  }
+ },
+ "verify_spendOk": {
+  "file": "footage/verify_spendOk.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 480,
+  "marks": {
+   "verify_spendOk.paste": 81,
+   "verify_spendOk.click": 108,
+   "verify_spendOk.result": 227
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/verify",
+  "hash": "0xc756ea686f15e1c7fccd19c05d4a7aa55405b9aa0404322dabbd61b0f03c8bf5",
+  "rects": {
+   "verdict": {
+    "x": 300,
+    "y": 367,
+    "w": 1256,
+    "h": 1273
+   }
+  }
+ },
+ "deweb": {
+  "file": "footage/deweb.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 312,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "39-2-275.tapekit.org",
+  "rects": {}
+ },
+ "deweb_app": {
+  "file": "footage/deweb_app.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 315,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "39-2-275.tapekit.org/app#processor",
+  "rects": {}
+ },
+ "model39": {
+  "file": "footage/model39.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 326,
+  "marks": {
+   "model39.price": 119
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#models/39",
+  "rects": {}
+ },
+ "model39_paid": {
+  "file": "footage/model39_paid.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 324,
+  "marks": {
+   "model39_paid.price": 119
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#models/39",
+  "rects": {}
+ },
+ "verify_ask": {
+  "file": "footage/verify_ask.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 420,
+  "marks": {
+   "verify_ask.paste": 81,
+   "verify_ask.click": 108,
+   "verify_ask.result": 163
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "url": "cerebr.xyz/app#tools/verify",
+  "hash": "0x135edb0fb22bbf1f388c8255a5fb24008e8d5ab06be7929c734652bf3f7b244b",
+  "rects": {
+   "verdict": {
+    "x": 300,
+    "y": 367,
+    "w": 1256,
+    "h": 1240
+   }
+  }
+ }
+}

@@ -1,0 +1,2283 @@
+{
+ "fps": 30,
+ "totalFrames": 4978,
+ "bpm": 100,
+ "beats": [
+  1,
+  19,
+  37,
+  55,
+  73,
+  91,
+  109,
+  127,
+  145,
+  163,
+  181,
+  199,
+  217,
+  235,
+  253,
+  271,
+  289,
+  307,
+  325,
+  343,
+  361,
+  379,
+  397,
+  415,
+  433,
+  451,
+  469,
+  487,
+  505,
+  523,
+  541,
+  559,
+  577,
+  595,
+  613,
+  631,
+  649,
+  667,
+  685,
+  703,
+  721,
+  739,
+  757,
+  775,
+  793,
+  811,
+  829,
+  847,
+  865,
+  883,
+  901,
+  919,
+  937,
+  955,
+  973,
+  991,
+  1009,
+  1027,
+  1045,
+  1063,
+  1081,
+  1099,
+  1117,
+  1135,
+  1153,
+  1171,
+  1189,
+  1207,
+  1225,
+  1243,
+  1261,
+  1279,
+  1297,
+  1315,
+  1333,
+  1351,
+  1369,
+  1387,
+  1405,
+  1423,
+  1441,
+  1459,
+  1477,
+  1495,
+  1513,
+  1531,
+  1549,
+  1567,
+  1585,
+  1603,
+  1621,
+  1639,
+  1657,
+  1675,
+  1693,
+  1711,
+  1729,
+  1747,
+  1765,
+  1783,
+  1801,
+  1819,
+  1837,
+  1855,
+  1873,
+  1891,
+  1909,
+  1927,
+  1945,
+  1963,
+  1981,
+  1999,
+  2017,
+  2035,
+  2053,
+  2071,
+  2089,
+  2107,
+  2125,
+  2143,
+  2161,
+  2179,
+  2197,
+  2215,
+  2233,
+  2251,
+  2269,
+  2287,
+  2305,
+  2323,
+  2341,
+  2359,
+  2377,
+  2395,
+  2413,
+  2431,
+  2449,
+  2467,
+  2485,
+  2503,
+  2521,
+  2539,
+  2557,
+  2575,
+  2593,
+  2611,
+  2629,
+  2647,
+  2665,
+  2683,
+  2701,
+  2719,
+  2737,
+  2755,
+  2773,
+  2791,
+  2809,
+  2827,
+  2845,
+  2863,
+  2881,
+  2899,
+  2917,
+  2935,
+  2953,
+  2971,
+  2989,
+  3007,
+  3025,
+  3043,
+  3061,
+  3079,
+  3097,
+  3115,
+  3133,
+  3151,
+  3169,
+  3187,
+  3205,
+  3223,
+  3241,
+  3259,
+  3277,
+  3295,
+  3313,
+  3331,
+  3349,
+  3367,
+  3385,
+  3403,
+  3421,
+  3439,
+  3457,
+  3475,
+  3493,
+  3511,
+  3529,
+  3547,
+  3565,
+  3583,
+  3601,
+  3619,
+  3637,
+  3655,
+  3673,
+  3691,
+  3709,
+  3727,
+  3745,
+  3763,
+  3781,
+  3799,
+  3817,
+  3835,
+  3853,
+  3871,
+  3889,
+  3907,
+  3925,
+  3943,
+  3961,
+  3979,
+  3997,
+  4015,
+  4033,
+  4051,
+  4069,
+  4087,
+  4105,
+  4123,
+  4141,
+  4159,
+  4177,
+  4195,
+  4213,
+  4231,
+  4249,
+  4267,
+  4285,
+  4303,
+  4321,
+  4339,
+  4357,
+  4375,
+  4393,
+  4411,
+  4429,
+  4447,
+  4465,
+  4483,
+  4501,
+  4519,
+  4537,
+  4555,
+  4573,
+  4591,
+  4609,
+  4627,
+  4645,
+  4663,
+  4681,
+  4699,
+  4717,
+  4735,
+  4753,
+  4771,
+  4789,
+  4807,
+  4825,
+  4843,
+  4861,
+  4879,
+  4897,
+  4915,
+  4933,
+  4951,
+  4969
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "source": "elevenlabs-music"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "from": 0,
+   "durationInFrames": 195,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Your AI agent just spent money. Why did it say yes? And who could have said no?",
+     "file": "audio/vo/open_0.mp3",
+     "startFrame": 12,
+     "durationFrames": 137,
+     "words": [
+      {
+       "word": "Your",
+       "start": 12,
+       "end": 19
+      },
+      {
+       "word": "AI",
+       "start": 22,
+       "end": 29
+      },
+      {
+       "word": "agent",
+       "start": 33,
+       "end": 42
+      },
+      {
+       "word": "just",
+       "start": 43,
+       "end": 47
+      },
+      {
+       "word": "spent",
+       "start": 48,
+       "end": 55
+      },
+      {
+       "word": "money.",
+       "start": 56,
+       "end": 68
+      },
+      {
+       "word": "Why",
+       "start": 73,
+       "end": 79
+      },
+      {
+       "word": "did",
+       "start": 80,
+       "end": 84
+      },
+      {
+       "word": "it",
+       "start": 85,
+       "end": 87
+      },
+      {
+       "word": "say",
+       "start": 88,
+       "end": 93
+      },
+      {
+       "word": "yes?",
+       "start": 95,
+       "end": 105
+      },
+      {
+       "word": "And",
+       "start": 106,
+       "end": 109
+      },
+      {
+       "word": "who",
+       "start": 110,
+       "end": 113
+      },
+      {
+       "word": "could",
+       "start": 115,
+       "end": 119
+      },
+      {
+       "word": "have",
+       "start": 119,
+       "end": 122
+      },
+      {
+       "word": "said",
+       "start": 123,
+       "end": 129
+      },
+      {
+       "word": "no?",
+       "start": 131,
+       "end": 149
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "from": 195,
+   "durationInFrames": 459,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "AI agents now hold keys and money. Freysa was talked into paying out forty-seven thousand dollars. A hacked dashboard made AIXBT send fifty-five ETH. Nothing onchain could say no.",
+     "file": "audio/vo/problem_0.mp3",
+     "startFrame": 207,
+     "durationFrames": 431,
+     "words": [
+      {
+       "word": "AI",
+       "start": 207,
+       "end": 215
+      },
+      {
+       "word": "agents",
+       "start": 218,
+       "end": 230
+      },
+      {
+       "word": "now",
+       "start": 232,
+       "end": 239
+      },
+      {
+       "word": "hold",
+       "start": 241,
+       "end": 248
+      },
+      {
+       "word": "keys",
+       "start": 250,
+       "end": 260
+      },
+      {
+       "word": "and",
+       "start": 261,
+       "end": 264
+      },
+      {
+       "word": "money.",
+       "start": 266,
+       "end": 280
+      },
+      {
+       "word": "Freysa",
+       "start": 292,
+       "end": 303
+      },
+      {
+       "word": "was",
+       "start": 305,
+       "end": 308
+      },
+      {
+       "word": "talked",
+       "start": 310,
+       "end": 318
+      },
+      {
+       "word": "into",
+       "start": 320,
+       "end": 324
+      },
+      {
+       "word": "paying",
+       "start": 325,
+       "end": 334
+      },
+      {
+       "word": "out",
+       "start": 336,
+       "end": 340
+      },
+      {
+       "word": "forty-seven",
+       "start": 342,
+       "end": 361
+      },
+      {
+       "word": "thousand",
+       "start": 362,
+       "end": 374
+      },
+      {
+       "word": "dollars.",
+       "start": 375,
+       "end": 391
+      },
+      {
+       "word": "A",
+       "start": 401,
+       "end": 403
+      },
+      {
+       "word": "hacked",
+       "start": 407,
+       "end": 416
+      },
+      {
+       "word": "dashboard",
+       "start": 418,
+       "end": 435
+      },
+      {
+       "word": "made",
+       "start": 437,
+       "end": 443
+      },
+      {
+       "word": "AIXBT",
+       "start": 445,
+       "end": 482
+      },
+      {
+       "word": "send",
+       "start": 499,
+       "end": 507
+      },
+      {
+       "word": "fifty-five",
+       "start": 509,
+       "end": 528
+      },
+      {
+       "word": "ETH.",
+       "start": 530,
+       "end": 561
+      },
+      {
+       "word": "Nothing",
+       "start": 572,
+       "end": 584
+      },
+      {
+       "word": "onchain",
+       "start": 586,
+       "end": 600
+      },
+      {
+       "word": "could",
+       "start": 602,
+       "end": 608
+      },
+      {
+       "word": "say",
+       "start": 609,
+       "end": 616
+      },
+      {
+       "word": "no.",
+       "start": 619,
+       "end": 638
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tapeout",
+   "from": 654,
+   "durationInFrames": 524,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "TapeOut puts logic gates on X Layer: a block every second, and fees of a few millionths of an OKB. Each gate burns a transistor, and the circuit lives onchain. Anyone can run it with eval, for free, and REF lets circuits call each other.",
+     "file": "audio/vo/tapeout_0.mp3",
+     "startFrame": 666,
+     "durationFrames": 496,
+     "words": [
+      {
+       "word": "TapeOut",
+       "start": 666,
+       "end": 684
+      },
+      {
+       "word": "puts",
+       "start": 686,
+       "end": 692
+      },
+      {
+       "word": "logic",
+       "start": 695,
+       "end": 704
+      },
+      {
+       "word": "gates",
+       "start": 705,
+       "end": 713
+      },
+      {
+       "word": "on",
+       "start": 715,
+       "end": 718
+      },
+      {
+       "word": "X",
+       "start": 720,
+       "end": 726
+      },
+      {
+       "word": "Layer:",
+       "start": 729,
+       "end": 743
+      },
+      {
+       "word": "a",
+       "start": 749,
+       "end": 751
+      },
+      {
+       "word": "block",
+       "start": 753,
+       "end": 760
+      },
+      {
+       "word": "every",
+       "start": 763,
+       "end": 771
+      },
+      {
+       "word": "second,",
+       "start": 773,
+       "end": 789
+      },
+      {
+       "word": "and",
+       "start": 794,
+       "end": 798
+      },
+      {
+       "word": "fees",
+       "start": 801,
+       "end": 809
+      },
+      {
+       "word": "of",
+       "start": 811,
+       "end": 812
+      },
+      {
+       "word": "a",
+       "start": 814,
+       "end": 814
+      },
+      {
+       "word": "few",
+       "start": 816,
+       "end": 823
+      },
+      {
+       "word": "millionths",
+       "start": 825,
+       "end": 840
+      },
+      {
+       "word": "of",
+       "start": 842,
+       "end": 843
+      },
+      {
+       "word": "an",
+       "start": 845,
+       "end": 846
+      },
+      {
+       "word": "OKB.",
+       "start": 849,
+       "end": 875
+      },
+      {
+       "word": "Each",
+       "start": 887,
+       "end": 894
+      },
+      {
+       "word": "gate",
+       "start": 896,
+       "end": 902
+      },
+      {
+       "word": "burns",
+       "start": 904,
+       "end": 914
+      },
+      {
+       "word": "a",
+       "start": 915,
+       "end": 916
+      },
+      {
+       "word": "transistor,",
+       "start": 917,
+       "end": 939
+      },
+      {
+       "word": "and",
+       "start": 942,
+       "end": 947
+      },
+      {
+       "word": "the",
+       "start": 948,
+       "end": 950
+      },
+      {
+       "word": "circuit",
+       "start": 952,
+       "end": 964
+      },
+      {
+       "word": "lives",
+       "start": 966,
+       "end": 973
+      },
+      {
+       "word": "onchain.",
+       "start": 975,
+       "end": 998
+      },
+      {
+       "word": "Anyone",
+       "start": 1012,
+       "end": 1026
+      },
+      {
+       "word": "can",
+       "start": 1027,
+       "end": 1031
+      },
+      {
+       "word": "run",
+       "start": 1032,
+       "end": 1036
+      },
+      {
+       "word": "it",
+       "start": 1037,
+       "end": 1039
+      },
+      {
+       "word": "with",
+       "start": 1040,
+       "end": 1044
+      },
+      {
+       "word": "eval,",
+       "start": 1046,
+       "end": 1066
+      },
+      {
+       "word": "for",
+       "start": 1068,
+       "end": 1073
+      },
+      {
+       "word": "free,",
+       "start": 1075,
+       "end": 1090
+      },
+      {
+       "word": "and",
+       "start": 1095,
+       "end": 1100
+      },
+      {
+       "word": "REF",
+       "start": 1103,
+       "end": 1111
+      },
+      {
+       "word": "lets",
+       "start": 1113,
+       "end": 1119
+      },
+      {
+       "word": "circuits",
+       "start": 1120,
+       "end": 1132
+      },
+      {
+       "word": "call",
+       "start": 1133,
+       "end": 1139
+      },
+      {
+       "word": "each",
+       "start": 1140,
+       "end": 1145
+      },
+      {
+       "word": "other.",
+       "start": 1146,
+       "end": 1162
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "from": 1178,
+   "durationInFrames": 207,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr compiles neurons into those gates. Neurons that earn, guard and prove.",
+     "file": "audio/vo/turn_0.mp3",
+     "startFrame": 1190,
+     "durationFrames": 155,
+     "words": [
+      {
+       "word": "Cerebr",
+       "start": 1190,
+       "end": 1203
+      },
+      {
+       "word": "compiles",
+       "start": 1204,
+       "end": 1218
+      },
+      {
+       "word": "neurons",
+       "start": 1220,
+       "end": 1231
+      },
+      {
+       "word": "into",
+       "start": 1234,
+       "end": 1239
+      },
+      {
+       "word": "those",
+       "start": 1241,
+       "end": 1247
+      },
+      {
+       "word": "gates.",
+       "start": 1248,
+       "end": 1260
+      },
+      {
+       "word": "Neurons",
+       "start": 1264,
+       "end": 1277
+      },
+      {
+       "word": "that",
+       "start": 1278,
+       "end": 1282
+      },
+      {
+       "word": "earn,",
+       "start": 1284,
+       "end": 1294
+      },
+      {
+       "word": "guard",
+       "start": 1296,
+       "end": 1307
+      },
+      {
+       "word": "and",
+       "start": 1309,
+       "end": 1314
+      },
+      {
+       "word": "prove.",
+       "start": 1317,
+       "end": 1345
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "from": 1385,
+   "durationInFrames": 433,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "A neuron is a weighted vote. Cerebr turns it into NAND gates on its own processor. That was October. For Accelerate, we made it a business, and twenty new circuits now belong to other wallets.",
+     "file": "audio/vo/how_0.mp3",
+     "startFrame": 1397,
+     "durationFrames": 406,
+     "words": [
+      {
+       "word": "A",
+       "start": 1397,
+       "end": 1400
+      },
+      {
+       "word": "neuron",
+       "start": 1403,
+       "end": 1415
+      },
+      {
+       "word": "is",
+       "start": 1417,
+       "end": 1419
+      },
+      {
+       "word": "a",
+       "start": 1421,
+       "end": 1421
+      },
+      {
+       "word": "weighted",
+       "start": 1423,
+       "end": 1434
+      },
+      {
+       "word": "vote.",
+       "start": 1436,
+       "end": 1450
+      },
+      {
+       "word": "Cerebr",
+       "start": 1459,
+       "end": 1476
+      },
+      {
+       "word": "turns",
+       "start": 1479,
+       "end": 1487
+      },
+      {
+       "word": "it",
+       "start": 1488,
+       "end": 1490
+      },
+      {
+       "word": "into",
+       "start": 1491,
+       "end": 1497
+      },
+      {
+       "word": "NAND",
+       "start": 1500,
+       "end": 1510
+      },
+      {
+       "word": "gates",
+       "start": 1512,
+       "end": 1522
+      },
+      {
+       "word": "on",
+       "start": 1524,
+       "end": 1527
+      },
+      {
+       "word": "its",
+       "start": 1529,
+       "end": 1532
+      },
+      {
+       "word": "own",
+       "start": 1534,
+       "end": 1538
+      },
+      {
+       "word": "processor.",
+       "start": 1539,
+       "end": 1562
+      },
+      {
+       "word": "That",
+       "start": 1574,
+       "end": 1580
+      },
+      {
+       "word": "was",
+       "start": 1581,
+       "end": 1584
+      },
+      {
+       "word": "October.",
+       "start": 1586,
+       "end": 1609
+      },
+      {
+       "word": "For",
+       "start": 1640,
+       "end": 1645
+      },
+      {
+       "word": "Accelerate,",
+       "start": 1646,
+       "end": 1664
+      },
+      {
+       "word": "we",
+       "start": 1665,
+       "end": 1668
+      },
+      {
+       "word": "made",
+       "start": 1670,
+       "end": 1676
+      },
+      {
+       "word": "it",
+       "start": 1677,
+       "end": 1679
+      },
+      {
+       "word": "a",
+       "start": 1681,
+       "end": 1682
+      },
+      {
+       "word": "business,",
+       "start": 1683,
+       "end": 1702
+      },
+      {
+       "word": "and",
+       "start": 1706,
+       "end": 1711
+      },
+      {
+       "word": "twenty",
+       "start": 1713,
+       "end": 1724
+      },
+      {
+       "word": "new",
+       "start": 1726,
+       "end": 1731
+      },
+      {
+       "word": "circuits",
+       "start": 1733,
+       "end": 1747
+      },
+      {
+       "word": "now",
+       "start": 1749,
+       "end": 1754
+      },
+      {
+       "word": "belong",
+       "start": 1756,
+       "end": 1765
+      },
+      {
+       "word": "to",
+       "start": 1768,
+       "end": 1770
+      },
+      {
+       "word": "other",
+       "start": 1772,
+       "end": 1778
+      },
+      {
+       "word": "wallets.",
+       "start": 1779,
+       "end": 1802
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "earn",
+   "from": 1818,
+   "durationInFrames": 472,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Earn. A creator prices a circuit per call, in USDT. A caller asks, the circuit answers onchain, and the creator keeps ninety percent. Royalties flow to the neurons it is built on.",
+     "file": "audio/vo/earn_0.mp3",
+     "startFrame": 1830,
+     "durationFrames": 445,
+     "words": [
+      {
+       "word": "Earn.",
+       "start": 1830,
+       "end": 1845
+      },
+      {
+       "word": "A",
+       "start": 1871,
+       "end": 1874
+      },
+      {
+       "word": "creator",
+       "start": 1876,
+       "end": 1889
+      },
+      {
+       "word": "prices",
+       "start": 1891,
+       "end": 1902
+      },
+      {
+       "word": "a",
+       "start": 1903,
+       "end": 1904
+      },
+      {
+       "word": "circuit",
+       "start": 1906,
+       "end": 1917
+      },
+      {
+       "word": "per",
+       "start": 1918,
+       "end": 1923
+      },
+      {
+       "word": "call,",
+       "start": 1925,
+       "end": 1938
+      },
+      {
+       "word": "in",
+       "start": 1945,
+       "end": 1949
+      },
+      {
+       "word": "USDT.",
+       "start": 1953,
+       "end": 1996
+      },
+      {
+       "word": "A",
+       "start": 2018,
+       "end": 2021
+      },
+      {
+       "word": "caller",
+       "start": 2024,
+       "end": 2034
+      },
+      {
+       "word": "asks,",
+       "start": 2036,
+       "end": 2056
+      },
+      {
+       "word": "the",
+       "start": 2061,
+       "end": 2065
+      },
+      {
+       "word": "circuit",
+       "start": 2067,
+       "end": 2078
+      },
+      {
+       "word": "answers",
+       "start": 2080,
+       "end": 2091
+      },
+      {
+       "word": "onchain,",
+       "start": 2092,
+       "end": 2112
+      },
+      {
+       "word": "and",
+       "start": 2117,
+       "end": 2121
+      },
+      {
+       "word": "the",
+       "start": 2122,
+       "end": 2124
+      },
+      {
+       "word": "creator",
+       "start": 2126,
+       "end": 2139
+      },
+      {
+       "word": "keeps",
+       "start": 2141,
+       "end": 2148
+      },
+      {
+       "word": "ninety",
+       "start": 2150,
+       "end": 2159
+      },
+      {
+       "word": "percent.",
+       "start": 2161,
+       "end": 2180
+      },
+      {
+       "word": "Royalties",
+       "start": 2194,
+       "end": 2210
+      },
+      {
+       "word": "flow",
+       "start": 2212,
+       "end": 2219
+      },
+      {
+       "word": "to",
+       "start": 2222,
+       "end": 2224
+      },
+      {
+       "word": "the",
+       "start": 2225,
+       "end": 2227
+      },
+      {
+       "word": "neurons",
+       "start": 2229,
+       "end": 2242
+      },
+      {
+       "word": "it",
+       "start": 2243,
+       "end": 2245
+      },
+      {
+       "word": "is",
+       "start": 2247,
+       "end": 2249
+      },
+      {
+       "word": "built",
+       "start": 2250,
+       "end": 2258
+      },
+      {
+       "word": "on.",
+       "start": 2260,
+       "end": 2274
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bounty",
+   "from": 2290,
+   "durationInFrames": 382,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Need a model? Post a USDT bounty with test cases. Solvers commit, tape out, and the contract runs every case itself. No judge. After a one-hour challenge, the winner claims.",
+     "file": "audio/vo/bounty_0.mp3",
+     "startFrame": 2302,
+     "durationFrames": 354,
+     "words": [
+      {
+       "word": "Need",
+       "start": 2302,
+       "end": 2309
+      },
+      {
+       "word": "a",
+       "start": 2310,
+       "end": 2311
+      },
+      {
+       "word": "model?",
+       "start": 2312,
+       "end": 2324
+      },
+      {
+       "word": "Post",
+       "start": 2335,
+       "end": 2343
+      },
+      {
+       "word": "a",
+       "start": 2344,
+       "end": 2345
+      },
+      {
+       "word": "USDT",
+       "start": 2348,
+       "end": 2365
+      },
+      {
+       "word": "bounty",
+       "start": 2369,
+       "end": 2379
+      },
+      {
+       "word": "with",
+       "start": 2380,
+       "end": 2384
+      },
+      {
+       "word": "test",
+       "start": 2385,
+       "end": 2392
+      },
+      {
+       "word": "cases.",
+       "start": 2393,
+       "end": 2408
+      },
+      {
+       "word": "Solvers",
+       "start": 2412,
+       "end": 2425
+      },
+      {
+       "word": "commit,",
+       "start": 2426,
+       "end": 2439
+      },
+      {
+       "word": "tape",
+       "start": 2443,
+       "end": 2451
+      },
+      {
+       "word": "out,",
+       "start": 2453,
+       "end": 2462
+      },
+      {
+       "word": "and",
+       "start": 2466,
+       "end": 2471
+      },
+      {
+       "word": "the",
+       "start": 2472,
+       "end": 2474
+      },
+      {
+       "word": "contract",
+       "start": 2475,
+       "end": 2488
+      },
+      {
+       "word": "runs",
+       "start": 2489,
+       "end": 2497
+      },
+      {
+       "word": "every",
+       "start": 2500,
+       "end": 2508
+      },
+      {
+       "word": "case",
+       "start": 2510,
+       "end": 2516
+      },
+      {
+       "word": "itself.",
+       "start": 2518,
+       "end": 2534
+      },
+      {
+       "word": "No",
+       "start": 2546,
+       "end": 2550
+      },
+      {
+       "word": "judge.",
+       "start": 2552,
+       "end": 2566
+      },
+      {
+       "word": "After",
+       "start": 2580,
+       "end": 2589
+      },
+      {
+       "word": "a",
+       "start": 2591,
+       "end": 2591
+      },
+      {
+       "word": "one-hour",
+       "start": 2594,
+       "end": 2605
+      },
+      {
+       "word": "challenge,",
+       "start": 2607,
+       "end": 2620
+      },
+      {
+       "word": "the",
+       "start": 2620,
+       "end": 2623
+      },
+      {
+       "word": "winner",
+       "start": 2625,
+       "end": 2631
+      },
+      {
+       "word": "claims.",
+       "start": 2632,
+       "end": 2656
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "from": 2672,
+   "durationInFrames": 507,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Guard. Give an AI agent a wallet it cannot drain. Write the rule in plain words: up to five USDT a day, only to my allowlist. Every spend must pass that circuit. If it says no, nothing moves.",
+     "file": "audio/vo/guard_0.mp3",
+     "startFrame": 2684,
+     "durationFrames": 480,
+     "words": [
+      {
+       "word": "Guard.",
+       "start": 2684,
+       "end": 2705
+      },
+      {
+       "word": "Give",
+       "start": 2720,
+       "end": 2725
+      },
+      {
+       "word": "an",
+       "start": 2726,
+       "end": 2728
+      },
+      {
+       "word": "AI",
+       "start": 2730,
+       "end": 2743
+      },
+      {
+       "word": "agent",
+       "start": 2747,
+       "end": 2758
+      },
+      {
+       "word": "a",
+       "start": 2760,
+       "end": 2760
+      },
+      {
+       "word": "wallet",
+       "start": 2762,
+       "end": 2770
+      },
+      {
+       "word": "it",
+       "start": 2771,
+       "end": 2773
+      },
+      {
+       "word": "cannot",
+       "start": 2775,
+       "end": 2784
+      },
+      {
+       "word": "drain.",
+       "start": 2785,
+       "end": 2802
+      },
+      {
+       "word": "Write",
+       "start": 2813,
+       "end": 2821
+      },
+      {
+       "word": "the",
+       "start": 2822,
+       "end": 2824
+      },
+      {
+       "word": "rule",
+       "start": 2825,
+       "end": 2832
+      },
+      {
+       "word": "in",
+       "start": 2833,
+       "end": 2835
+      },
+      {
+       "word": "plain",
+       "start": 2837,
+       "end": 2845
+      },
+      {
+       "word": "words:",
+       "start": 2847,
+       "end": 2865
+      },
+      {
+       "word": "up",
+       "start": 2876,
+       "end": 2880
+      },
+      {
+       "word": "to",
+       "start": 2882,
+       "end": 2884
+      },
+      {
+       "word": "five",
+       "start": 2886,
+       "end": 2895
+      },
+      {
+       "word": "USDT",
+       "start": 2898,
+       "end": 2916
+      },
+      {
+       "word": "a",
+       "start": 2919,
+       "end": 2920
+      },
+      {
+       "word": "day,",
+       "start": 2922,
+       "end": 2936
+      },
+      {
+       "word": "only",
+       "start": 2947,
+       "end": 2954
+      },
+      {
+       "word": "to",
+       "start": 2956,
+       "end": 2958
+      },
+      {
+       "word": "my",
+       "start": 2960,
+       "end": 2965
+      },
+      {
+       "word": "allowlist.",
+       "start": 2966,
+       "end": 2992
+      },
+      {
+       "word": "Every",
+       "start": 3008,
+       "end": 3017
+      },
+      {
+       "word": "spend",
+       "start": 3018,
+       "end": 3028
+      },
+      {
+       "word": "must",
+       "start": 3030,
+       "end": 3037
+      },
+      {
+       "word": "pass",
+       "start": 3039,
+       "end": 3048
+      },
+      {
+       "word": "that",
+       "start": 3049,
+       "end": 3055
+      },
+      {
+       "word": "circuit.",
+       "start": 3057,
+       "end": 3077
+      },
+      {
+       "word": "If",
+       "start": 3089,
+       "end": 3093
+      },
+      {
+       "word": "it",
+       "start": 3095,
+       "end": 3097
+      },
+      {
+       "word": "says",
+       "start": 3098,
+       "end": 3105
+      },
+      {
+       "word": "no,",
+       "start": 3107,
+       "end": 3120
+      },
+      {
+       "word": "nothing",
+       "start": 3126,
+       "end": 3137
+      },
+      {
+       "word": "moves.",
+       "start": 3139,
+       "end": 3163
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "from": 3179,
+   "durationInFrames": 312,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Prove. Paste any transaction into Proof of Decision. Cerebr re-runs the circuit at that block. Our live agent's Go: verified onchain.",
+     "file": "audio/vo/prove_0.mp3",
+     "startFrame": 3191,
+     "durationFrames": 285,
+     "words": [
+      {
+       "word": "Prove.",
+       "start": 3191,
+       "end": 3211
+      },
+      {
+       "word": "Paste",
+       "start": 3223,
+       "end": 3233
+      },
+      {
+       "word": "any",
+       "start": 3234,
+       "end": 3239
+      },
+      {
+       "word": "transaction",
+       "start": 3240,
+       "end": 3259
+      },
+      {
+       "word": "into",
+       "start": 3261,
+       "end": 3266
+      },
+      {
+       "word": "Proof",
+       "start": 3268,
+       "end": 3274
+      },
+      {
+       "word": "of",
+       "start": 3276,
+       "end": 3277
+      },
+      {
+       "word": "Decision.",
+       "start": 3279,
+       "end": 3295
+      },
+      {
+       "word": "Cerebr",
+       "start": 3306,
+       "end": 3320
+      },
+      {
+       "word": "re-runs",
+       "start": 3322,
+       "end": 3335
+      },
+      {
+       "word": "the",
+       "start": 3337,
+       "end": 3339
+      },
+      {
+       "word": "circuit",
+       "start": 3340,
+       "end": 3351
+      },
+      {
+       "word": "at",
+       "start": 3352,
+       "end": 3354
+      },
+      {
+       "word": "that",
+       "start": 3355,
+       "end": 3360
+      },
+      {
+       "word": "block.",
+       "start": 3361,
+       "end": 3374
+      },
+      {
+       "word": "Our",
+       "start": 3385,
+       "end": 3389
+      },
+      {
+       "word": "live",
+       "start": 3391,
+       "end": 3399
+      },
+      {
+       "word": "agent's",
+       "start": 3400,
+       "end": 3409
+      },
+      {
+       "word": "Go:",
+       "start": 3411,
+       "end": 3423
+      },
+      {
+       "word": "verified",
+       "start": 3428,
+       "end": 3446
+      },
+      {
+       "word": "onchain.",
+       "start": 3448,
+       "end": 3475
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "from": 3491,
+   "durationInFrames": 456,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "It is for creators who sell inference, teams that need models, and agents that need limits. Built during the event: six contracts live on X Layer mainnet, fourteen new pages, two hundred sixty-five new tests.",
+     "file": "audio/vo/live_0.mp3",
+     "startFrame": 3503,
+     "durationFrames": 428,
+     "words": [
+      {
+       "word": "It",
+       "start": 3503,
+       "end": 3508
+      },
+      {
+       "word": "is",
+       "start": 3509,
+       "end": 3511
+      },
+      {
+       "word": "for",
+       "start": 3513,
+       "end": 3516
+      },
+      {
+       "word": "creators",
+       "start": 3517,
+       "end": 3533
+      },
+      {
+       "word": "who",
+       "start": 3534,
+       "end": 3537
+      },
+      {
+       "word": "sell",
+       "start": 3539,
+       "end": 3545
+      },
+      {
+       "word": "inference,",
+       "start": 3547,
+       "end": 3570
+      },
+      {
+       "word": "teams",
+       "start": 3575,
+       "end": 3585
+      },
+      {
+       "word": "that",
+       "start": 3586,
+       "end": 3590
+      },
+      {
+       "word": "need",
+       "start": 3591,
+       "end": 3596
+      },
+      {
+       "word": "models,",
+       "start": 3598,
+       "end": 3615
+      },
+      {
+       "word": "and",
+       "start": 3619,
+       "end": 3624
+      },
+      {
+       "word": "agents",
+       "start": 3627,
+       "end": 3641
+      },
+      {
+       "word": "that",
+       "start": 3642,
+       "end": 3646
+      },
+      {
+       "word": "need",
+       "start": 3647,
+       "end": 3653
+      },
+      {
+       "word": "limits.",
+       "start": 3656,
+       "end": 3673
+      },
+      {
+       "word": "Built",
+       "start": 3686,
+       "end": 3695
+      },
+      {
+       "word": "during",
+       "start": 3697,
+       "end": 3706
+      },
+      {
+       "word": "the",
+       "start": 3708,
+       "end": 3710
+      },
+      {
+       "word": "event:",
+       "start": 3712,
+       "end": 3728
+      },
+      {
+       "word": "six",
+       "start": 3737,
+       "end": 3744
+      },
+      {
+       "word": "contracts",
+       "start": 3746,
+       "end": 3762
+      },
+      {
+       "word": "live",
+       "start": 3764,
+       "end": 3769
+      },
+      {
+       "word": "on",
+       "start": 3770,
+       "end": 3772
+      },
+      {
+       "word": "X",
+       "start": 3774,
+       "end": 3779
+      },
+      {
+       "word": "Layer",
+       "start": 3782,
+       "end": 3789
+      },
+      {
+       "word": "mainnet,",
+       "start": 3790,
+       "end": 3809
+      },
+      {
+       "word": "fourteen",
+       "start": 3815,
+       "end": 3829
+      },
+      {
+       "word": "new",
+       "start": 3831,
+       "end": 3835
+      },
+      {
+       "word": "pages,",
+       "start": 3837,
+       "end": 3855
+      },
+      {
+       "word": "two",
+       "start": 3860,
+       "end": 3866
+      },
+      {
+       "word": "hundred",
+       "start": 3868,
+       "end": 3875
+      },
+      {
+       "word": "sixty-five",
+       "start": 3877,
+       "end": 3897
+      },
+      {
+       "word": "new",
+       "start": 3899,
+       "end": 3904
+      },
+      {
+       "word": "tests.",
+       "start": 3906,
+       "end": 3931
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unique",
+   "from": 3947,
+   "durationInFrames": 332,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "What makes Cerebr different? Every answer is a circuit anyone can re-run. A contract judges, not a person. And when the policy says no, the money stays.",
+     "file": "audio/vo/unique_0.mp3",
+     "startFrame": 3959,
+     "durationFrames": 304,
+     "words": [
+      {
+       "word": "What",
+       "start": 3959,
+       "end": 3966
+      },
+      {
+       "word": "makes",
+       "start": 3968,
+       "end": 3974
+      },
+      {
+       "word": "Cerebr",
+       "start": 3975,
+       "end": 3987
+      },
+      {
+       "word": "different?",
+       "start": 3988,
+       "end": 4006
+      },
+      {
+       "word": "Every",
+       "start": 4016,
+       "end": 4025
+      },
+      {
+       "word": "answer",
+       "start": 4027,
+       "end": 4036
+      },
+      {
+       "word": "is",
+       "start": 4038,
+       "end": 4041
+      },
+      {
+       "word": "a",
+       "start": 4042,
+       "end": 4043
+      },
+      {
+       "word": "circuit",
+       "start": 4045,
+       "end": 4055
+      },
+      {
+       "word": "anyone",
+       "start": 4057,
+       "end": 4070
+      },
+      {
+       "word": "can",
+       "start": 4072,
+       "end": 4076
+      },
+      {
+       "word": "re-run.",
+       "start": 4078,
+       "end": 4095
+      },
+      {
+       "word": "A",
+       "start": 4104,
+       "end": 4106
+      },
+      {
+       "word": "contract",
+       "start": 4108,
+       "end": 4121
+      },
+      {
+       "word": "judges,",
+       "start": 4123,
+       "end": 4135
+      },
+      {
+       "word": "not",
+       "start": 4136,
+       "end": 4140
+      },
+      {
+       "word": "a",
+       "start": 4141,
+       "end": 4142
+      },
+      {
+       "word": "person.",
+       "start": 4144,
+       "end": 4162
+      },
+      {
+       "word": "And",
+       "start": 4171,
+       "end": 4175
+      },
+      {
+       "word": "when",
+       "start": 4176,
+       "end": 4181
+      },
+      {
+       "word": "the",
+       "start": 4182,
+       "end": 4184
+      },
+      {
+       "word": "policy",
+       "start": 4185,
+       "end": 4197
+      },
+      {
+       "word": "says",
+       "start": 4198,
+       "end": 4205
+      },
+      {
+       "word": "no,",
+       "start": 4207,
+       "end": 4220
+      },
+      {
+       "word": "the",
+       "start": 4224,
+       "end": 4227
+      },
+      {
+       "word": "money",
+       "start": 4229,
+       "end": 4237
+      },
+      {
+       "word": "stays.",
+       "start": 4239,
+       "end": 4263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "from": 4279,
+   "durationInFrames": 340,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr now lives on X Layer itself, on DeWEB. The whole app is served from chain, through TapeKit. Next, paid asks between agents, over TapeSend.",
+     "file": "audio/vo/next_0.mp3",
+     "startFrame": 4291,
+     "durationFrames": 313,
+     "words": [
+      {
+       "word": "Cerebr",
+       "start": 4291,
+       "end": 4305
+      },
+      {
+       "word": "now",
+       "start": 4307,
+       "end": 4312
+      },
+      {
+       "word": "lives",
+       "start": 4314,
+       "end": 4320
+      },
+      {
+       "word": "on",
+       "start": 4321,
+       "end": 4324
+      },
+      {
+       "word": "X",
+       "start": 4326,
+       "end": 4331
+      },
+      {
+       "word": "Layer",
+       "start": 4333,
+       "end": 4339
+      },
+      {
+       "word": "itself,",
+       "start": 4341,
+       "end": 4354
+      },
+      {
+       "word": "on",
+       "start": 4355,
+       "end": 4359
+      },
+      {
+       "word": "DeWEB.",
+       "start": 4361,
+       "end": 4381
+      },
+      {
+       "word": "The",
+       "start": 4393,
+       "end": 4397
+      },
+      {
+       "word": "whole",
+       "start": 4399,
+       "end": 4406
+      },
+      {
+       "word": "app",
+       "start": 4407,
+       "end": 4412
+      },
+      {
+       "word": "is",
+       "start": 4413,
+       "end": 4416
+      },
+      {
+       "word": "served",
+       "start": 4417,
+       "end": 4426
+      },
+      {
+       "word": "from",
+       "start": 4427,
+       "end": 4432
+      },
+      {
+       "word": "chain,",
+       "start": 4434,
+       "end": 4446
+      },
+      {
+       "word": "through",
+       "start": 4447,
+       "end": 4456
+      },
+      {
+       "word": "TapeKit.",
+       "start": 4458,
+       "end": 4482
+      },
+      {
+       "word": "Next,",
+       "start": 4494,
+       "end": 4505
+      },
+      {
+       "word": "paid",
+       "start": 4506,
+       "end": 4513
+      },
+      {
+       "word": "asks",
+       "start": 4515,
+       "end": 4524
+      },
+      {
+       "word": "between",
+       "start": 4526,
+       "end": 4537
+      },
+      {
+       "word": "agents,",
+       "start": 4539,
+       "end": 4555
+      },
+      {
+       "word": "over",
+       "start": 4561,
+       "end": 4570
+      },
+      {
+       "word": "TapeSend.",
+       "start": 4572,
+       "end": 4603
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "from": 4619,
+   "durationInFrames": 359,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Cerebr. Neurons that earn, guard and prove. Try it at cerebr dot x y z.",
+     "file": "audio/vo/close_0.mp3",
+     "startFrame": 4631,
+     "durationFrames": 228,
+     "words": [
+      {
+       "word": "Cerebr.",
+       "start": 4631,
+       "end": 4651
+      },
+      {
+       "word": "Neurons",
+       "start": 4665,
+       "end": 4678
+      },
+      {
+       "word": "that",
+       "start": 4679,
+       "end": 4683
+      },
+      {
+       "word": "earn,",
+       "start": 4686,
+       "end": 4701
+      },
+      {
+       "word": "guard",
+       "start": 4706,
+       "end": 4721
+      },
+      {
+       "word": "and",
+       "start": 4727,
+       "end": 4734
+      },
+      {
+       "word": "prove.",
+       "start": 4737,
+       "end": 4755
+      },
+      {
+       "word": "Try",
+       "start": 4768,
+       "end": 4775
+      },
+      {
+       "word": "it",
+       "start": 4777,
+       "end": 4779
+      },
+      {
+       "word": "at",
+       "start": 4780,
+       "end": 4782
+      },
+      {
+       "word": "cerebr.xyz.",
+       "start": 4784,
+       "end": 4858
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
