@@ -22,6 +22,7 @@ broadcast/
 # dApp build output and dependencies
 app/node_modules/
 app/dist/
+app/dist-deweb/
 
 # SDK dependencies
 sdk/node_modules/

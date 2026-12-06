@@ -12,21 +12,88 @@ Cerebr is a TapeOut processor on X Layer mainnet, plus a compiler that turns neu
 
 Built by NetLayer Labs for the IGNIX X Layer **TapeOut Genesis Transistor** hackathon.
 
+## What's new: X Layer TapeOut Accelerate (Nov to Dec 2026)
+
+**Read this first.** Most of this README (from [At a glance](#at-a-glance) down) describes the build we submitted to the IGNIX TapeOut Genesis hackathon on 2026-10-08, and it is kept as that record. For X Layer TapeOut Accelerate (deadline 2026-12-07) we built a USDT economy, everyday tools and developer tooling on top of the live processor. Five new contracts went live on X Layer mainnet on 2026-12-06. Full interfaces, security notes and a test guide per feature: [ACCELERATE.md](ACCELERATE.md). How Cerebr uses DeWEB, TapeSend, TapeKit, TapeCode and FabX: [ECOSYSTEM.md](ECOSYSTEM.md).
+
+Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app/`](https://cerebr.xyz/app/)):
+
+**Make money**
+
+- **Pay per inference** (`CerebrOracle`, `#models/<id>`): a creator sets a USDT price per circuit; callers deposit credits and call `ask(circuitId, inputs, maxPrice)`. The creator earns 90%, the treasury 10%. Price increases wait one hour, and `askView` is a free preview.
+- **Model bounties** (`ModelBounty`, `#models/bounties`): post a USDT reward with test cases and a gate budget. Solvers commit to a netlist hash before tape-out, then reveal; the contract runs `eval()` on every case and pays after a one-hour challenge window. No judge, and the poster cannot solve its own bounty.
+- **Subscriptions and the signal feed** (`CerebrSubscriptions`, `#tools/launch`, `services/api`): plan 0 is the paid signal feed (5 USDT per 30 days, with signed webhooks), plan 1 the hosted keeper (10 USDT per 30 days).
+- **Agent launcher** (`AgentLauncher`, `#tools/launch`): deploy your own `PolicyAgent` driven by any latch-free circuit, with your own keeper.
+- **Creator dashboard** (`#models/earnings`): claimable USDT with a Claim button, calls and revenue per circuit, a chart over time, top callers.
+- **Royalty tree** (`RoyaltySplitterFactory`, Royalty tree panel on `#models/<id>`): a model's owner can opt in to share up to 50% of its oracle earnings with the circuits its netlist REFs, and splitters chain further up the tree. Royalties are voluntary: the owner can take the circuit back at any time, and only earnings already credited stay shared. CerebrOracle is unchanged. *Live on mainnet.*
+
+**Real problems**
+
+- **Token risk scorer** (`#tools/risk`): six onchain features into a threshold neuron; features the chain cannot prove stay "unknown" and are never guessed.
+- **Wallet guardrail** (`GuardFactory`, `#tools/guard`): a wallet whose operator (an AI agent key) can only spend what a 3-input policy circuit approves: allowlisted recipient, per-transaction cap and a rolling 24-hour cap, per token. It fails closed. The default policy is circuit #39 (REF-only, 0 NAND).
+- **Policy in plain words** (`#tools/policy`): type "allow spends up to 5 USDT a day, only to my allowlist" in English or Chinese (templates, no LLM) and get the REF-only circuit, its truth table and a prefilled guarded wallet. A rule whose OR weakens the allowlist is flagged and needs a confirm before tape-out or wallet creation.
+- **Spam neuron** (`#tools/spam`, Telegram bot): six text features into one neuron that answers spam or ok.
+- **Proof of Decision** (`#tools/verify`): paste any transaction hash; the page decodes every Cerebr decision in it (agent, arena, oracle, policy agent, guarded wallet), re-runs `eval()` on the Cerebr processor at that block and shows "Verified onchain" or a mismatch, with a share card. A claim counts only from known Cerebr contracts (NeuralArena, CerebrAgent, CerebrOracle, a PolicyAgent in the AgentLauncher registry, a GuardedWallet in the GuardFactory registry); anything else shows "Unverified source" with no share card, and a replay that reverts is "Not verifiable", never a match.
+
+**Lower the barrier**
+
+- **Models and Tools tabs**: every circuit as a model card (gates, pins, creator, price, calls, revenue, truth table, Ask panel), and every tool one tap away. The dApp now has 9 tabs.
+- **"Why this answer?"** (`#playground/<id>`): which inputs were 1, which inputs decided the answer and which gates fired, with the gate animation.
+- **Cost quote** (Studio and Train): NAND, LATCH and REF counts, fee, gas and the OKB total before any tape-out.
+- **Visual composer** (`#tools/compose`): wire existing circuits together with REF, simulate, see the cost.
+- **Brain scan** (`#tools/brain`): the whole processor as one animated chip; blocks pulse when the agent, the arena or the oracle calls them.
+- **Embeddable widget** (`#tools/embed`, `app/public/embed/`): one `<script>` tag shows a circuit's live verdict on any website.
+- **Telegram bot** (`services/bot`): `/ask`, `/risk`, `/spam`, `/train`, `/help` and optional group moderation.
+
+**Developers**
+
+- **`cerebr` CLI** (`sdk/src/cli/cerebr.ts`, `#tools/dev`): `compile`, `quote`, `ask`, `tapeout`, `bnn`.
+- **BNN import** (`sdk/src/neuro/bnn.ts`, `sdk/tools/export_bnn.py`): compile a binarized network exported from PyTorch to NAND, checked on every case.
+- **Signal and inference API** (`services/api`): free `ask` and model cards, the paid `/v1/signal` feed for subscribers with wallet sign-in (EIP-4361) and signed webhooks.
+- **x402 pay per inference** (`GET /v1/x402/ask/:circuitId?bits=`): HTTP 402 with a standard x402 v2 `PaymentRequired` until paid in USDT, then the verdict. The payer transfers from an EOA and signs the transfer hash with a single-use nonce from the 402 reply.
+
+**Arena**
+
+- **Beat the Bot bounty** (`ArenaBounty`, `#arena/bounty`): a USDT pot for the first human win against the 590-gate bot #16, counting only games started after the deploy; paid to the game's player, funded and disclosed by the team. *Deploying soon.*
+- **Model duels** (`#arena/duels`): two tic-tac-toe circuits play two games, one per colour; every move is a free `eval()` read, with an Elo leaderboard and round robin.
+
+**Live on X Layer mainnet** (deployed 2026-12-06 from [`0x7736…a492`](https://www.okx.com/web3/explorer/xlayer/address/0x77365B43967851c7c0a9cC4120af9cA7A024a492), a fresh deployer with no powers; all Sourcify exact match; no admin, no upgrade path; treasury [`0xc742…960C`](https://www.okx.com/web3/explorer/xlayer/address/0xc742AdA2872a042dD36D2E706907b4036968960C))
+
+| Contract | Address |
+|---|---|
+| CerebrOracle (pay per inference, 10% protocol share) | [`0x3b8D605C242329ABfd2b5155179a823B17fb1109`](https://www.okx.com/web3/explorer/xlayer/address/0x3b8D605C242329ABfd2b5155179a823B17fb1109) |
+| ModelBounty | [`0x6725dC804cFdC5719984dB219D65236C69940B76`](https://www.okx.com/web3/explorer/xlayer/address/0x6725dC804cFdC5719984dB219D65236C69940B76) |
+| CerebrSubscriptions (plan 0 signal feed 5 USDT / 30 days, plan 1 hosted keeper 10 USDT / 30 days) | [`0x0298006A7d900C677961276042167ab7208A368C`](https://www.okx.com/web3/explorer/xlayer/address/0x0298006A7d900C677961276042167ab7208A368C) |
+| AgentLauncher | [`0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1`](https://www.okx.com/web3/explorer/xlayer/address/0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1) |
+| GuardFactory | [`0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd`](https://www.okx.com/web3/explorer/xlayer/address/0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd) |
+| Guard policy circuit **#39** (3-input AND, 2 REFs on #1, no transistors) | tape-out [0x9dd0…fd7f](https://www.okx.com/web3/explorer/xlayer/tx/0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f) |
+| ArenaBounty (Beat the Bot) | *Deploying soon* (address: TBD) |
+| RoyaltySplitterFactory | [`0x3E9240cF42aC096591e66572A3D65484a67d95C6`](https://www.okx.com/web3/explorer/xlayer/address/0x3E9240cF42aC096591e66572A3D65484a67d95C6) |
+
+**Revenue model**
+
+1. 10% of every paid ask through CerebrOracle goes to the treasury; the creator keeps 90%.
+2. The two USDT subscription plans (signal feed 5 USDT, hosted keeper 10 USDT per 30 days) pay the treasury.
+3. x402 per-verdict payments on the Cerebr API go to its `payTo`. Bounties and royalties carry no Cerebr fee.
+
+**Tests at time of writing:** 161 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 152 SDK tests and 69 services tests. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 to #38 are owned by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
+
 ## At a glance
 
 | | |
 |---|---|
 | **Network** | X Layer mainnet (chain 196), live since 2026-10-05 |
 | **Processor** | Cerebr (CRBR), created through the TapeOut factory: 1,000,000 transistors at 0.00001 OKB |
-| **Circuits taped out** | **17**, from a 1-NAND inhibitory neuron to a 590-NAND, 7-layer tic-tac-toe network. #17 is the first taped out by a wallet outside the Cerebr team |
-| **Our contracts on mainnet** | CerebrScope (lens and onchain names), NeuralArena (game), CerebrAgent (autonomous agent). All three have verified source (Sourcify exact match), no admin and no payable functions |
+| **Circuits taped out** | **39** at time of writing (17 at the October submission), from a 1-NAND inhibitory neuron to a 590-NAND, 7-layer tic-tac-toe network. #17 is the first taped out by a wallet outside the Cerebr team |
+| **Our contracts on mainnet** | October: CerebrScope (lens and onchain names), NeuralArena (game), CerebrAgent (autonomous agent), all with verified source (Sourcify exact match), no admin and no payable functions. December (Accelerate): CerebrOracle, ModelBounty, CerebrSubscriptions, AgentLauncher and GuardFactory, Sourcify exact match, no admin ([What's new](#whats-new-x-layer-tapeout-accelerate-nov-to-dec-2026)) |
 | **TapeOut features used** | factory, transistors (NAND and LATCH), circuits, `REF`, `eval`, `step`, native brain wallets, the drops contract and the circuit marketplace |
 | **Autonomous agent** | Live. A keeper on our VPS calls the agent every 10 minutes; circuit #8 decides each time |
-| **App** | Landing page plus a 7-view dApp, all data read live from X Layer, in English and 简体中文, dark and light themes, desktop and mobile wallets |
-| **Tests** | 90 SDK tests, 43 Foundry unit and fuzz tests plus fork suites against the real TapeOut contracts, end-to-end runs of every feature on a mainnet fork |
+| **App** | Landing page plus a 7-view dApp (9 tabs since Accelerate, with Models and Tools), all data read live from X Layer, in English and 简体中文, dark and light themes, desktop and mobile wallets |
+| **Tests** | October: 90 SDK tests, 43 Foundry unit and fuzz tests plus fork suites against the real TapeOut contracts, end-to-end runs of every feature on a mainnet fork. At time of writing: 161 Foundry, 152 SDK and 69 services tests |
 
 ## Contents
 
+- [What's new: X Layer TapeOut Accelerate](#whats-new-x-layer-tapeout-accelerate-nov-to-dec-2026)
 - [The idea in one minute](#the-idea-in-one-minute)
 - [Live on X Layer mainnet](#live-on-x-layer-mainnet)
 - [Why Cerebr](#why-cerebr)
@@ -526,6 +593,8 @@ agent/               CerebrAgent keeper daemon (Docker, docker-compose, systemd)
 launch/              config.json (identity and issuance terms), out/ and state (mainnet launch records)
 app/                 landing page and dApp (Vite, React, wagmi, viem)
 deploy/              self-hosting for cerebr.xyz (Dockerfile, nginx, compose, install.sh)
+services/            Accelerate: HTTP API (signal feed, x402), Telegram bot, DeWEB / TapeSend adapter
+src/oracle/ src/bounty/ src/subs/ src/launcher/ src/guard/ src/royalty/   Accelerate contracts (+ src/arena/ArenaBounty.sol)
 media/               screenshots used in this README
 ```
 
@@ -533,7 +602,10 @@ media/               screenshots used in this README
 
 | Document | Contents |
 |---|---|
-| [SUBMISSION.md](SUBMISSION.md) | The hackathon submission and demo script |
+| [ACCELERATE.md](ACCELERATE.md) | X Layer TapeOut Accelerate: every new feature, contract interfaces, security notes, local fork guide and per-feature checklist |
+| [ECOSYSTEM.md](ECOSYSTEM.md) | How Cerebr uses DeWEB, TapeKit, TapeSend, TapeAPI, TapeCode and FabX, with what is verified and what is not |
+| [scripts/accelerate-mainnet.md](scripts/accelerate-mainnet.md) | The owner's mainnet deploy runbook for the Accelerate contracts and extras |
+| [SUBMISSION.md](SUBMISSION.md) | The October hackathon submission and demo script |
 | [TAPEOUT.md](TAPEOUT.md) | The TapeOut integration spec as verified on a mainnet fork: addresses, fees, netlist format, REF rules, drops, market, costs and error strings |
 | [AGENT.md](AGENT.md) | CerebrAgent: design, input mapping, safety, costs, verification and its mainnet record |
 | [agent/README.md](agent/README.md) | Running the keeper on a VPS: Docker or systemd, dry run, monitoring, stopping |

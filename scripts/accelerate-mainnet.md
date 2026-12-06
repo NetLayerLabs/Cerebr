@@ -1,6 +1,21 @@
 # Accelerate: mainnet deploy runbook
 
-For the deployment wallet's owner only. Nothing here has been run on mainnet. Every mainnet step is signed by you, in your own terminal, with a hardware wallet (`--ledger`) or a key typed at a prompt (`--interactive`). Never put a private key in a file or an env var.
+For the deployment wallet's owner only.
+
+**Status (2026-12-06):** sections 1 to 4 are done and `app/src/config/contracts.ts` points at the new addresses (5.1); the services environment on the server (5.3) is the owner's to confirm. The five Accelerate contracts are live on X Layer mainnet, deployed from the fresh deployer `0x77365B43967851c7c0a9cC4120af9cA7A024a492` (no powers over them), all Sourcify exact match, treasury `0xc742AdA2872a042dD36D2E706907b4036968960C`:
+
+| Contract | Address |
+|---|---|
+| CerebrOracle | `0x3b8D605C242329ABfd2b5155179a823B17fb1109` |
+| ModelBounty | `0x6725dC804cFdC5719984dB219D65236C69940B76` |
+| CerebrSubscriptions (plan 0 signal feed 5 USDT / 30 days, plan 1 hosted keeper 10 USDT / 30 days) | `0x0298006A7d900C677961276042167ab7208A368C` |
+| AgentLauncher | `0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1` |
+| GuardFactory | `0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd` |
+| Guard policy circuit #39 (step 4) | tape-out tx `0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f` |
+
+Section 6: RoyaltySplitterFactory is deployed at `0x3E9240cF42aC096591e66572A3D65484a67d95C6` (2026-12-06, `SKIP_BOUNTY=1`, Sourcify exact match). ArenaBounty has **not** been deployed yet.
+
+Every mainnet step is signed by you, in your own terminal, with a hardware wallet (`--ledger`) or a key typed at a prompt (`--interactive`). Never put a private key in a file or an env var.
 
 What gets deployed: CerebrOracle, ModelBounty, CerebrSubscriptions, AgentLauncher and GuardFactory, plus two subscription plans (plan 0: signal feed, 5 USDT a month; plan 1: hosted keeper, 10 USDT a month). All five contracts have no admin and no upgrade path. The oracle's protocol share is 10%, paid to `TREASURY`, which is also the payee of both plans. **Pick TREASURY carefully: it cannot be changed after the deploy.**
 
@@ -123,6 +138,83 @@ for x in 0x00 0x03 0x07; do cast call 0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF
    - Never set `ALLOW_PRIVATE_WEBHOOKS=1` in production.
    - Any client still sending the old `x-cerebr-address` / `x-cerebr-signature` headers gets 401: sign-in is now `GET /v1/auth/nonce`, sign, `POST /v1/auth`, then `Authorization: Bearer <token>`.
 4. Add the five addresses, the deploy and tape-out transactions and the Sourcify links to `ACCELERATE.md` (and change its "Nothing in this document is deployed" line), then to `README.md`.
+
+## 6. Extras: ArenaBounty and RoyaltySplitterFactory (`script/DeployExtras.s.sol`)
+
+A separate script, so the Accelerate deploy above is untouched. Both contracts have no admin and no upgrade path. The script never funds the bounty; funding is step 6.4, from the team wallet, and is disclosed.
+
+Before you start: `forge test` is green, `FORK_XLAYER=1 forge test --match-path test/standout/Standout.fork.t.sol` passes (4 tests, read-only fork), and you rehearsed with `scripts/accelerate-local.sh` (it runs the same script on a fork).
+
+Decide two values:
+
+- `FIRST_ELIGIBLE_GAME_ID`: leave it unset (0) and the contract uses `arena.gameCount() + 1` at deploy time, so only games started after the deploy count. A value at or below the current game count is refused.
+- `EXPIRES_AT`: unix seconds of the claim deadline (default: now + 30 days). After it, an unclaimed pot goes back to its funders, each taking exactly what it put in. Pick a date after the judging period.
+
+### 6.1 Dry run (no transaction)
+
+```sh
+MAINNET_DEPLOY=1 \
+CONFIRM_MAINNET="I understand this spends real OKB" \
+ORACLE=0x3b8D605C242329ABfd2b5155179a823B17fb1109 \
+EXPIRES_AT=<unix seconds> \
+forge script script/DeployExtras.s.sol \
+  --rpc-url https://rpc.xlayer.tech \
+  --sender 0xYOUR_DEPLOY_WALLET
+```
+
+Check: `DeployExtras: MAINNET mode (real OKB gas)`, `SIMULATION COMPLETE`, `ACCEL_ARENA=0xD984b3D13603AB51af02ddFFaa1FD86bE8c162BD`, `ACCEL_BOUNTY_USDT=0x1E4a5963aBFD975d8c9021ce480b42188849D41d`, `ACCEL_BOUNTY_USDT_IS_MOCK=0`, `ACCEL_ORACLE` is the live CerebrOracle, and `ACCEL_ARENA_BOUNTY_FIRST_GAME` / `ACCEL_ARENA_BOUNTY_EXPIRES_AT` are what you want. In mainnet mode the script refuses any arena or USDT other than the real ones, and an `ORACLE` that is not on the Cerebr processor with X Layer USDT. `SKIP_BOUNTY=1` or `SKIP_ROYALTY=1` deploys only the other contract.
+
+### 6.2 Broadcast (you sign)
+
+The same command plus `--broadcast --slow --ledger` (or `--interactive`). Save the printed `ACCEL_ARENA_BOUNTY`, `ACCEL_ARENA_BOUNTY_FIRST_GAME`, `ACCEL_ARENA_BOUNTY_EXPIRES_AT` and `ACCEL_ROYALTY_FACTORY` lines.
+
+### 6.3 Verify on Sourcify
+
+```sh
+RPC=https://rpc.xlayer.tech
+A=0xD984b3D13603AB51af02ddFFaa1FD86bE8c162BD
+U=0x1E4a5963aBFD975d8c9021ce480b42188849D41d
+O=0x3b8D605C242329ABfd2b5155179a823B17fb1109
+
+# firstEligibleGameId as the CONSTRUCTOR saw it: the FIRST_ELIGIBLE_GAME_ID you passed (0 when unset), not the printed resolved id
+forge verify-contract --verifier sourcify --chain 196 --rpc-url $RPC <ACCEL_ARENA_BOUNTY> src/arena/ArenaBounty.sol:ArenaBounty \
+  --constructor-args $(cast abi-encode "c(address,address,uint256,uint64)" $A $U <FIRST_ELIGIBLE_GAME_ID or 0> <ACCEL_ARENA_BOUNTY_EXPIRES_AT>)
+forge verify-contract --verifier sourcify --chain 196 --rpc-url $RPC <ACCEL_ROYALTY_FACTORY> src/royalty/RoyaltySplitterFactory.sol:RoyaltySplitterFactory \
+  --constructor-args $(cast abi-encode "c(address)" $O)
+```
+
+Each should be an exact match at `https://repo.sourcify.dev/contracts/full_match/196/<address>/`. A splitter created later by the factory verifies the same way: `src/royalty/RoyaltySplitter.sol:RoyaltySplitter` with `c(address,uint256,address,uint16)` = oracle, circuit id, manager, royaltyBps.
+
+Read-only checks:
+
+```sh
+cast call <ACCEL_ARENA_BOUNTY> 'firstEligibleGameId()(uint256)' --rpc-url $RPC   # arena gameCount + 1 at deploy
+cast call <ACCEL_ARENA_BOUNTY> 'expiresAt()(uint64)' --rpc-url $RPC
+cast call <ACCEL_ARENA_BOUNTY> 'arena()(address)' --rpc-url $RPC                 # 0xD984…62BD
+cast call <ACCEL_ARENA_BOUNTY> 'usdt()(address)' --rpc-url $RPC                  # 0x1E4a…D41d
+cast call <ACCEL_ROYALTY_FACTORY> 'oracle()(address)' --rpc-url $RPC             # the CerebrOracle
+```
+
+### 6.4 Fund the bounty from the team wallet, and disclose it
+
+Approve exactly the amount, then fund (USDT has 6 decimals: 100 USDT = 100000000):
+
+```sh
+cast send 0x1E4a5963aBFD975d8c9021ce480b42188849D41d 'approve(address,uint256)' <ACCEL_ARENA_BOUNTY> 100000000 \
+  --rpc-url https://rpc.xlayer.tech --ledger --from 0xTEAM_WALLET
+cast send <ACCEL_ARENA_BOUNTY> 'fund(uint256)' 100000000 --rpc-url https://rpc.xlayer.tech --ledger --from 0xTEAM_WALLET
+cast call <ACCEL_ARENA_BOUNTY> 'pot()(uint256)' --rpc-url https://rpc.xlayer.tech
+```
+
+Always use `fund`, never a plain USDT transfer: only `fund` records the contribution, and only recorded contributions can be withdrawn after the deadline. The `Funded` event is public and the bounty page lists funders.
+
+Disclosure, in the announcement (X, Telegram) and the submission: the pot is funded by the Cerebr team wallet `0xTEAM_WALLET` (link the `fund` transaction); the contract has no owner and nobody can take the pot back before the deadline; only games #`<first eligible>` and later count; one winner takes the whole pot, paid to the game's player; the arena bot's policy was checked against every possible game offline and is not expected to lose, so this is a challenge to find a flaw onchain; if nobody wins by `<deadline>`, the team withdraws its contribution with `withdraw()`.
+
+After the deadline, if nobody won: `cast send <ACCEL_ARENA_BOUNTY> 'withdraw()' --rpc-url https://rpc.xlayer.tech --ledger --from 0xTEAM_WALLET`.
+
+### 6.5 Point the app at them
+
+In `app/src/config/contracts.ts`, `XLAYER_CONTRACTS`: `arenaBounty` = `ACCEL_ARENA_BOUNTY` and `royaltyFactory` = `ACCEL_ROYALTY_FACTORY` (the two lines marked `TODO(mainnet deploy)`). Run `scripts/accelerate-local.sh stop` if a fork was used, then `cd app && npm run build && npm run i18n:check`. Add both addresses, the deploy and funding transactions and the Sourcify links to `ACCELERATE.md`.
 
 ## Interfaces that changed after the review (for integrators)
 

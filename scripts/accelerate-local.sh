@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Cerebr Accelerate: one-command LOCAL fork setup for the Models and Tools tabs.
 #
-#   scripts/accelerate-local.sh          start (or reuse) an anvil fork of X Layer, deploy, fund, write app/.env.local
+#   scripts/accelerate-local.sh          start (or reuse) an anvil fork of X Layer, deploy the Accelerate contracts and
+#                                        the extras (ArenaBounty, RoyaltySplitterFactory), fund, write app/.env.local
 #   scripts/accelerate-local.sh stop     stop the anvil this script started and remove app/.env.local
 #
 # Safety: every write goes to http://127.0.0.1:$PORT (localhost only; PORT defaults to 8545) and is signed with anvil's PUBLIC
@@ -11,6 +12,8 @@
 # Options (env):
 #   SKIP_GUARD_POLICY=1   do not tape out the REF-only 3-input AND guard policy on the fork
 #   SKIP_DEMO=1           do not move circuit #1 (AND) to account 1 or set its oracle price
+#   SKIP_EXTRAS=1         do not deploy ArenaBounty / RoyaltySplitterFactory (script/DeployExtras.s.sol)
+#   BOUNTY_FUND=50        fork USDT that account 0 puts into the arena bounty pot (0 = leave it empty)
 #   USDT_EACH=10000       USDT given to each of anvil accounts 0, 1, 2
 #   PORT=8545             local anvil port (use another one if 8545 is taken)
 set -euo pipefail
@@ -138,7 +141,32 @@ if [[ "${SKIP_DEMO:-0}" != 1 ]]; then
   echo "  owner of #1: $(lcast call "$CIRCUITS" 'ownerOf(uint256)(address)' 1), price: $(lcast call "$ORACLE" 'priceOf(uint256)(uint256)' 1 | awk '{print $1}')"
 fi
 
-# ---------------------------------------------------------------- 7. app/.env.local
+# ---------------------------------------------------------------- 7. extras: ArenaBounty + RoyaltySplitterFactory
+ARENA="0xD984b3D13603AB51af02ddFFaa1FD86bE8c162BD"
+ARENA_BOUNTY=""; ROYALTY_FACTORY=""
+if [[ "${SKIP_EXTRAS:-0}" != 1 ]]; then
+  # Only games started after the deploy can win the prize: the first eligible game is the arena's next id.
+  NEXT_GAME=$(( $(lcast call "$ARENA" 'gameCount()(uint256)' | awk '{print $1}') + 1 ))
+  say "Deploying ArenaBounty (games #$NEXT_GAME and later) and RoyaltySplitterFactory (oracle $ORACLE) to the fork"
+  XOUT="$(LOCAL_FORK=1 ACCEL_USDT="$USDT_ADDR" FIRST_ELIGIBLE_GAME_ID="$NEXT_GAME" ORACLE="$ORACLE" \
+    forge script script/DeployExtras.s.sol --rpc-url "$RPC" --broadcast --private-key "$PK0" 2>&1)" || { echo "$XOUT"; exit 1; }
+  xget() { printf '%s\n' "$XOUT" | sed -n "s/.*$1=\([^ ]*\).*/\1/p" | tail -1; }
+  ARENA_BOUNTY="$(xget ACCEL_ARENA_BOUNTY)"; ROYALTY_FACTORY="$(xget ACCEL_ROYALTY_FACTORY)"
+  [[ -n "$ARENA_BOUNTY" && -n "$ROYALTY_FACTORY" ]] || { echo "$XOUT"; echo "extras deploy output not understood"; exit 1; }
+  echo "  ArenaBounty            $ARENA_BOUNTY (expires $(xget ACCEL_ARENA_BOUNTY_EXPIRES_AT))"
+  echo "  RoyaltySplitterFactory $ROYALTY_FACTORY"
+  BOUNTY_FUND="${BOUNTY_FUND:-50}"
+  [[ "$BOUNTY_FUND" =~ ^[0-9]+$ ]] || { echo "BOUNTY_FUND must be a whole number of USDT"; exit 1; }
+  if [[ "$BOUNTY_FUND" != 0 ]]; then
+    say "Funding the arena bounty with $BOUNTY_FUND fork USDT from account 0"
+    AMT=$((BOUNTY_FUND * 1000000))
+    lcast send "$USDT_ADDR" 'approve(address,uint256)' "$ARENA_BOUNTY" "$AMT" --private-key "$PK0" >/dev/null
+    lcast send "$ARENA_BOUNTY" 'fund(uint256)' "$AMT" --private-key "$PK0" >/dev/null
+    echo "  pot: $(lcast call "$ARENA_BOUNTY" 'pot()(uint256)' | awk '{print $1}') (6 decimals)"
+  fi
+fi
+
+# ---------------------------------------------------------------- 8. app/.env.local
 say "Writing app/.env.local"
 {
   echo "# written by scripts/accelerate-local.sh for a LOCAL anvil fork. Remove with: scripts/accelerate-local.sh stop"
@@ -153,6 +181,9 @@ say "Writing app/.env.local"
   echo "VITE_SIGNAL_PLAN_196=$SIGNAL_PLAN"
   echo "VITE_KEEPER_PLAN_196=$KEEPER_PLAN"
   [[ -n "$GUARD_POLICY" ]] && echo "VITE_GUARD_POLICY_196=$GUARD_POLICY"
+  [[ -n "$ARENA_BOUNTY" ]] && echo "VITE_ARENA_BOUNTY_196=$ARENA_BOUNTY"
+  [[ -n "$ROYALTY_FACTORY" ]] && echo "VITE_ROYALTY_FACTORY_196=$ROYALTY_FACTORY"
+  true
 } >"$ENV_OUT"
 cat "$ENV_OUT"
 

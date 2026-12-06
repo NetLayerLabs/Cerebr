@@ -25,6 +25,8 @@ import { useI18n, type Key, type T } from '../i18n/index.tsx'
 import { useCircuitText } from '../i18n/circuits.ts'
 import { CountUp, useLandingMotion } from './motion.tsx'
 import { useRef } from 'react'
+import type { Address } from 'viem'
+import { XLAYER_CONTRACTS } from '../config/contracts.ts'
 import './landing.css'
 // GENESIS DROP (drop engineer): live call-to-action under the hero buttons, styles in views/drop.css.
 import { useGenesisDrop } from '../lib/drop.ts'
@@ -91,6 +93,7 @@ export function Landing() {
       <main>
         <Hero live={live} />
         <Characteristics />
+        <WhatsNew />
         <HowItWorks />
         <XorStory live={live} />
         <Catalog live={live} />
@@ -119,6 +122,7 @@ function Nav() {
         <BrandLockup height={28} />
       </a>
       <nav className="ds-links" aria-label={t('l.nav.aria')}>
+        <a href="#new">{t('l.nav.new')}</a>
         <a href="#how">{t('l.nav.arch')}</a>
         <a href="#xor">{t('l.nav.xor')}</a>
         <a href="#catalog">{t('l.nav.circuits')}</a>
@@ -184,6 +188,7 @@ function Hero({ live }: { live: Live }) {
           </a>
         </div>
         <GenesisDropCta />
+        <WhatsNewCta />
         <HeroPulseSpec cpu={cpu} />
       </div>
       <figure className="ds-hero-fig">
@@ -330,8 +335,203 @@ function Characteristics() {
 }
 
 /* ------------------------------------------------------------------------------------------------ */
+/* Revision B: what was built for X Layer TapeOut Accelerate (Nov to Dec 2026), on top of the October build. */
 
-const STEPS: { n: string; title: Key; body: Key; fn: string }[] = [
+/** A contract the What's new section depends on; undefined in config/contracts.ts = not deployed yet. */
+type Extra = 'arenaBounty' | 'royaltyFactory'
+interface NewItem {
+  t: Key
+  b: Key
+  /** Hash route inside /app. */
+  route: string
+  /** Runs on a contract that is live on X Layer mainnet. */
+  onchain?: boolean
+  /** Needs a contract that may not be deployed yet ("Deploying soon" until its address is set). */
+  needs?: Extra
+}
+/** cols = cards per row on wide screens (chosen so each group's last row is as full as possible). */
+const NEW_GROUPS: { n: string; t: Key; s: Key; cols: number; items: NewItem[] }[] = [
+  {
+    n: 'B.1',
+    cols: 3,
+    t: 'l.new.g.money',
+    s: 'l.new.g.money.s',
+    items: [
+      { t: 'l.new.oracle.t', b: 'l.new.oracle.b', route: 'models', onchain: true },
+      { t: 'l.new.bounty.t', b: 'l.new.bounty.b', route: 'models/bounties', onchain: true },
+      { t: 'l.new.subs.t', b: 'l.new.subs.b', route: 'tools/launch', onchain: true },
+      { t: 'l.new.launcher.t', b: 'l.new.launcher.b', route: 'tools/launch', onchain: true },
+      { t: 'l.new.earnings.t', b: 'l.new.earnings.b', route: 'models/earnings', onchain: true },
+      { t: 'l.new.royalty.t', b: 'l.new.royalty.b', route: 'models/5', needs: 'royaltyFactory' },
+    ],
+  },
+  {
+    n: 'B.2',
+    cols: 3,
+    t: 'l.new.g.problems',
+    s: 'l.new.g.problems.s',
+    items: [
+      { t: 'l.new.risk.t', b: 'l.new.risk.b', route: 'tools/risk' },
+      { t: 'l.new.guard.t', b: 'l.new.guard.b', route: 'tools/guard', onchain: true },
+      { t: 'l.new.policy.t', b: 'l.new.policy.b', route: 'tools/policy' },
+      { t: 'l.new.spam.t', b: 'l.new.spam.b', route: 'tools/spam' },
+      { t: 'l.new.verify.t', b: 'l.new.verify.b', route: 'tools/verify' },
+    ],
+  },
+  {
+    n: 'B.3',
+    cols: 4,
+    t: 'l.new.g.barrier',
+    s: 'l.new.g.barrier.s',
+    items: [
+      { t: 'l.new.tabs.t', b: 'l.new.tabs.b', route: 'tools' },
+      { t: 'l.new.why.t', b: 'l.new.why.b', route: 'playground/8' },
+      { t: 'l.new.quote.t', b: 'l.new.quote.b', route: 'studio' },
+      { t: 'l.new.compose.t', b: 'l.new.compose.b', route: 'tools/compose' },
+      { t: 'l.new.brain.t', b: 'l.new.brain.b', route: 'tools/brain' },
+      { t: 'l.new.embed.t', b: 'l.new.embed.b', route: 'tools/embed' },
+      { t: 'l.new.bot.t', b: 'l.new.bot.b', route: 'tools/dev' },
+    ],
+  },
+  {
+    n: 'B.4',
+    cols: 4,
+    t: 'l.new.g.dev',
+    s: 'l.new.g.dev.s',
+    items: [
+      { t: 'l.new.cli.t', b: 'l.new.cli.b', route: 'tools/dev' },
+      { t: 'l.new.bnn.t', b: 'l.new.bnn.b', route: 'tools/dev' },
+      { t: 'l.new.api.t', b: 'l.new.api.b', route: 'tools/dev' },
+      { t: 'l.new.x402.t', b: 'l.new.x402.b', route: 'tools/dev' },
+    ],
+  },
+  {
+    n: 'B.5',
+    cols: 2,
+    t: 'l.new.g.arena',
+    s: 'l.new.g.arena.s',
+    items: [
+      { t: 'l.new.beat.t', b: 'l.new.beat.b', route: 'arena/bounty', needs: 'arenaBounty' },
+      { t: 'l.new.duels.t', b: 'l.new.duels.b', route: 'arena/duels' },
+    ],
+  },
+]
+
+/** The guard policy circuit taped out with the Accelerate deploy (3-input AND, 2 REFs on #1, 0 NAND). */
+const GUARD_POLICY_TX = '0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f'
+const TREASURY: Address = '0xc742AdA2872a042dD36D2E706907b4036968960C'
+/** Every Accelerate contract, read from config/contracts.ts: setting an address there flips "Deploying soon" to a link. */
+const NEW_CONTRACTS: { name: string; d: Key; addr: Address | undefined }[] = [
+  { name: 'CerebrOracle', d: 'l.new.oracle.t', addr: XLAYER_CONTRACTS.oracle },
+  { name: 'ModelBounty', d: 'l.new.bounty.t', addr: XLAYER_CONTRACTS.bounty },
+  { name: 'CerebrSubscriptions', d: 'l.new.subs.t', addr: XLAYER_CONTRACTS.subscriptions },
+  { name: 'AgentLauncher', d: 'l.new.launcher.t', addr: XLAYER_CONTRACTS.launcher },
+  { name: 'GuardFactory', d: 'l.new.guard.t', addr: XLAYER_CONTRACTS.guardFactory },
+  { name: 'ArenaBounty', d: 'l.new.beat.t', addr: XLAYER_CONTRACTS.arenaBounty },
+  { name: 'RoyaltySplitterFactory', d: 'l.new.royalty.t', addr: XLAYER_CONTRACTS.royaltyFactory },
+]
+const liveCount = NEW_CONTRACTS.filter((c) => c.addr).length
+
+/** Hero link to the What's new section (styled like the Genesis Drop link above it). */
+function WhatsNewCta() {
+  const { t } = useI18n()
+  return (
+    <a className="ds-drop ds-new-pill" href="#new">
+      <span className="ds-drop-tag">{t('l.new.pill.tag')}</span>
+      <span className="ds-drop-text">{t('l.new.pill.text', { n: liveCount })}</span>
+      <span className="ds-drop-go" aria-hidden>
+        {t('l.new.pill.go')} ↓
+      </span>
+    </a>
+  )
+}
+
+function WhatsNew() {
+  const { t, rich } = useI18n()
+  const policy = XLAYER_CONTRACTS.guardPolicy
+  return (
+    <section className="ds-section ds-new">
+      <Sec id="new" n="00" label={t('l.new.label')} title={rich('l.new.title')}>
+        {t('l.new.lede')}
+      </Sec>
+      <div className="ds-new-groups">
+        {NEW_GROUPS.map((g) => (
+          <div key={g.n} className="ds-new-group">
+            <div className="ds-new-gh">
+              <span className="ds-new-gn">{g.n}</span>
+              <h3>{t(g.t)}</h3>
+              <p>{t(g.s)}</p>
+            </div>
+            <ul className="ds-new-grid" data-rv="stagger" style={{ '--cols': g.cols } as React.CSSProperties}>
+              {g.items.map((it, i) => {
+                const soon = it.needs !== undefined && !XLAYER_CONTRACTS[it.needs]
+                return (
+                  <li key={it.t} style={{ '--i': i } as React.CSSProperties}>
+                    <a className="ds-new-card" href={`${APP_HREF}/#${it.route}`}>
+                      <span className="ds-new-top">
+                        <span className="ds-new-t">{t(it.t)}</span>
+                        {soon ? (
+                          <span className="ds-new-tag ds-new-tag-soon">{t('l.new.soon')}</span>
+                        ) : it.onchain || it.needs ? (
+                          <span className="ds-new-tag">{t('l.new.mainnet')}</span>
+                        ) : null}
+                      </span>
+                      <span className="ds-new-b">{t(it.b)}</span>
+                      <span className="ds-new-r">#{it.route} →</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="ds-new-live">
+        <div className="ds-new-live-h">
+          <span>
+            <span className="ds-live" aria-hidden /> {t('l.new.liveTitle', { n: liveCount })}
+          </span>
+          <span className="ds-new-live-meta">{t('l.new.liveMeta')}</span>
+        </div>
+        <ul>
+          {NEW_CONTRACTS.map((c) => (
+            <li key={c.name}>
+              {/* zero-width space: RoyaltySplitterFactory may break before "Factory" on a phone */}
+              <span className="ds-new-cn">{c.name.replace(/(?=Factory$)/, '\u200b')}</span>
+              <span className="ds-new-cd">{t(c.d)}</span>
+              {c.addr ? (
+                <a className="ds-new-ca" href={`${EXPLORER}/address/${c.addr}`} target="_blank" rel="noreferrer">
+                  {short(c.addr)} ↗
+                </a>
+              ) : (
+                <span className="ds-new-tag ds-new-tag-soon">{t('l.new.soon')}</span>
+              )}
+            </li>
+          ))}
+          {policy !== undefined && (
+            <li>
+              <span className="ds-new-cn">{t('l.new.policyCircuit', { id: String(policy) })}</span>
+              <span className="ds-new-cd">{t('l.new.policyCircuitD')}</span>
+              <a className="ds-new-ca" href={`${EXPLORER}/tx/${GUARD_POLICY_TX}`} target="_blank" rel="noreferrer">
+                {short(GUARD_POLICY_TX)} ↗
+              </a>
+            </li>
+          )}
+        </ul>
+        <p className="ds-new-live-note">
+          {t('l.new.liveNote')}{' '}
+          <a href={`${EXPLORER}/address/${TREASURY}`} target="_blank" rel="noreferrer">
+            {short(TREASURY)} ↗
+          </a>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+
+const STEPS:{ n: string; title: Key; body: Key; fn: string }[] = [
   { n: 'A', title: 'l.step.a.t', body: 'l.step.a.b', fn: 'transistors.mint(NAND, n)' },
   { n: 'B', title: 'l.step.b.t', body: 'l.step.b.b', fn: 'neuron({ weights, theta })' },
   { n: 'C', title: 'l.step.c.t', body: 'l.step.c.b', fn: 'circuits.tapeout(nl, nIn, nOut)' },
@@ -957,6 +1157,7 @@ const FAQ: [Key, Key][] = [
   ['l.faq.4.q', 'l.faq.4.a'],
   ['l.faq.5.q', 'l.faq.5.a'],
   ['l.faq.6.q', 'l.faq.6.a'],
+  ['l.faq.7.q', 'l.faq.7.a'],
 ]
 
 function Faq() {
