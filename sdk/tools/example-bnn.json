@@ -1,0 +1,22 @@
+{
+  "format": "cerebr-bnn/1",
+  "name": "example-bnn",
+  "inputs": 4,
+  "layers": [
+    {
+      "weights": [
+        [1, 1, 0, 0],
+        [0, 0, 1, 1],
+        [1, -1, 1, -1]
+      ],
+      "thresholds": [2, 1, 1]
+    },
+    {
+      "weights": [
+        [1, 1, 0],
+        [1, 0, 1]
+      ],
+      "thresholds": [2, 1]
+    }
+  ]
+}

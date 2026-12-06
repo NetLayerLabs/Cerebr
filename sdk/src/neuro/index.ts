@@ -4,3 +4,7 @@ export * from './logic.ts';
 export * from './neuron.ts';
 export * from './library.ts';
 export * from './train.ts';
+export * from './risk.ts';
+export * from './moderation.ts';
+export * from './bnn.ts';
+export * from './guardPolicy.ts';

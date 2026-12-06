@@ -8,3 +8,7 @@ export * as neuro from './neuro/index.ts';
 // `tapeout` from the root, or directly from '@cerebr/sdk/tapeout' in the app.
 export * as tapeout from './tapeout/index.ts';
 export { packBits, unpackBits } from './neuro/index.ts';
+
+// Contract ABIs and address types for the CerebrOracle / ModelBounty / subscriptions / launcher /
+// guard contracts. Namespace only; the app imports it from '@cerebr/sdk/accelerate'.
+export * as accelerate from './accelerate/index.ts';
