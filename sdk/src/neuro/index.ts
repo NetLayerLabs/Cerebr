@@ -8,3 +8,5 @@ export * from './risk.ts';
 export * from './moderation.ts';
 export * from './bnn.ts';
 export * from './guardPolicy.ts';
+export * from './policyWords.ts';
+export * from './duel.ts';
