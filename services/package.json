@@ -1,0 +1,16 @@
+{
+  "name": "@cerebr/services",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cerebr services: Telegram bot and HTTP API (paid signal feed, model cards, webhooks). Node 24+ runs the TypeScript natively",
+  "engines": { "node": ">=24.12" },
+  "scripts": {
+    "bot": "node src/bot/main.ts",
+    "api": "node src/api/main.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": { "viem": "2.57.2" },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "24.19.1" }
+}

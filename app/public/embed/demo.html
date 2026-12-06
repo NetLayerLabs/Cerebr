@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cerebr widget demo</title>
+  <style>
+    body { font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0b0d12; color: #e8eaf0; }
+    code, pre { background: #161922; border-radius: 6px; padding: 2px 6px; }
+    pre { padding: 12px; overflow-x: auto; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0 32px; }
+    .light { background: #f4f5f8; padding: 16px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Cerebr widget</h1>
+  <p>One script tag shows the live onchain verdict of a Cerebr circuit. The page calls <code>eval()</code> on X Layer with a read-only <code>eth_call</code>: no wallet, no backend.</p>
+  <pre>&lt;script src="https://cerebr.xyz/embed/cerebr-widget.js" data-circuit="8" data-inputs="11001" data-theme="dark"&gt;&lt;/script&gt;</pre>
+
+  <h2>Go/No-Go neuron (#8)</h2>
+  <div class="row">
+    <script src="cerebr-widget.js" data-circuit="8" data-inputs="11100" data-theme="dark"></script>
+    <script src="cerebr-widget.js" data-circuit="8" data-inputs="11001" data-theme="dark"></script>
+  </div>
+
+  <h2>Logic gates (#1 AND, #2 OR), light theme</h2>
+  <div class="row light">
+    <script src="cerebr-widget.js" data-circuit="1" data-inputs="11" data-theme="light" data-labels="false,true"></script>
+    <script src="cerebr-widget.js" data-circuit="2" data-inputs="01" data-theme="light" data-labels="false,true"></script>
+  </div>
+
+  <h2>Options</h2>
+  <ul>
+    <li><code>data-circuit</code>: circuit id (required)</li>
+    <li><code>data-inputs</code>: input bits in pin order, pin 0 first</li>
+    <li><code>data-theme</code>: <code>dark</code> or <code>light</code></li>
+    <li><code>data-labels</code>: names for output 0 and 1, e.g. <code>No-Go,Go</code></li>
+    <li><code>data-refresh</code>: reload every N seconds (15 or more)</li>
+    <li><code>data-rpc</code>, <code>data-circuits</code>: point at another RPC (e.g. a local fork <code>http://127.0.0.1:8545</code>) or processor</li>
+  </ul>
+</body>
+</html>
