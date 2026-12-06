@@ -32,6 +32,8 @@ In October, Cerebr was a neural compiler, a processor and a 7-tab dApp: you coul
 
 **Dates.** The Accelerate work was written between 2026-11-02 and 2026-12-06 on a local branch and published to this repository in the commits from [`94207ba`](https://github.com/NetLayerLabs/Cerebr/commit/94207ba) to [`066bb0f`](https://github.com/NetLayerLabs/Cerebr/commit/066bb0f), which is why their commit dates are all 2026-12-06. The contracts were deployed on 2026-12-06; their deploy transactions and Sourcify records carry that date.
 
+**Cerebr now also lives on DeWEB.** The whole dApp is published onchain as `39.2.275.tape`: open [39-2-275.tapekit.org/app](https://39-2-275.tapekit.org/app) (TapeKit's gateway reads every file from X Layer and checks it against its SHA-256). Published 2026-12-06 in 102 transactions, from opening circuit #39's container ([0x91d7…9e0d](https://www.okx.com/web3/explorer/xlayer/tx/0x91d7f0b7edeb8aa9c8f9c71f5ed38306c4c84b0590e72b4dd088597182c59e0d)) to binding the name ([0x8a2a…d919](https://www.okx.com/web3/explorer/xlayer/tx/0x8a2acb732afaaa355fb605332e0bbc681a1615206eed05454018a5abdf3bd919)).
+
 Full interfaces, security notes and a test guide for each feature: [ACCELERATE.md](ACCELERATE.md). How Cerebr uses DeWEB, TapeSend, TapeKit, TapeCode and FabX: [ECOSYSTEM.md](ECOSYSTEM.md).
 
 Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app/`](https://cerebr.xyz/app/)):
@@ -86,6 +88,7 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 | GuardFactory | [`0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd`](https://www.okx.com/web3/explorer/xlayer/address/0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd) |
 | Guard policy circuit **#39** (3-input AND, 2 REFs on #1, no transistors) | tape-out [0x9dd0…fd7f](https://www.okx.com/web3/explorer/xlayer/tx/0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f) |
 | RoyaltySplitterFactory | [`0x3E9240cF42aC096591e66572A3D65484a67d95C6`](https://www.okx.com/web3/explorer/xlayer/address/0x3E9240cF42aC096591e66572A3D65484a67d95C6) |
+| First guarded wallet (policy #39, 1 USDT per tx, 5 per day; its operator is a separate agent key) | [`0xC64Fb666f3B1bED6Cd39A21FA6E4163b98d83c36`](https://www.okx.com/web3/explorer/xlayer/address/0xC64Fb666f3B1bED6Cd39A21FA6E4163b98d83c36): spend to the allowlisted treasury **allowed** [0xc756…8bf5](https://www.okx.com/web3/explorer/xlayer/tx/0xc756ea686f15e1c7fccd19c05d4a7aa55405b9aa0404322dabbd61b0f03c8bf5); spend to a non-allowlisted address **blocked, nothing moved** [0xeda4…87a4](https://www.okx.com/web3/explorer/xlayer/tx/0xeda469ea906d8d1d82bba0f6891abf157f4d6b9d7402334b01c397e4b34687a4). Both verify in [Proof of Decision](https://cerebr.xyz/app#tools/verify) |
 
 **Revenue model**
 

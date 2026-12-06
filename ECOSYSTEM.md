@@ -6,7 +6,7 @@ How Cerebr uses, and could use, the TapeOut ecosystem products the X Layer TapeO
 
 | Product | What it is (source) | State on X Layer (read 2026-12-06) | Cerebr |
 |---|---|---|---|
-| **DeWEB / tape://** | Websites stored onchain under a circuit's container; names like `5.2.275.tape` ([TAP-10](https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-10.md) Part II) | Site store and payment contract deployed, implementations match TAP-10; `monthlyFee()` = 0 | **Ready to publish**: `npm run build:deweb`, a publishing plan, a fork rehearsal (93 transactions, all files verified). Not on mainnet yet: the owner signs ([scripts/deweb-deploy.md](scripts/deweb-deploy.md)) |
+| **DeWEB / tape://** | Websites stored onchain under a circuit's container; names like `5.2.275.tape` ([TAP-10](https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-10.md) Part II) | Site store and payment contract deployed, implementations match TAP-10; `monthlyFee()` = 0 | **Live on mainnet since 2026-12-06**: the whole dApp is published as `39.2.275.tape` under circuit #39's container, open it at [39-2-275.tapekit.org](https://39-2-275.tapekit.org/) or `tape://39.2.275.tape/app`. 102 transactions (open, 23 files, fallback, bind for 12 months), all successful; first: open [0x91d7…9e0d](https://www.okx.com/web3/explorer/xlayer/tx/0x91d7f0b7edeb8aa9c8f9c71f5ed38306c4c84b0590e72b4dd088597182c59e0d), last: bind [0x8a2a…d919](https://www.okx.com/web3/explorer/xlayer/tx/0x8a2acb732afaaa355fb605332e0bbc681a1615206eed05454018a5abdf3bd919). Rehearsed on a fork first ([scripts/deweb-deploy.md](scripts/deweb-deploy.md)) |
 | **TapeKit** | Open-source reader for tape://: kernel, Service Worker gateway (`tapekit.org`), extension ([TapeOutProtocol/TapeKit](https://github.com/TapeOutProtocol/TapeKit)) | Supports X Layer (area code 2) | The DeWEB build follows its site owner handbook; once published, the app opens at `https://5-2-275.tapekit.org/` |
 | **TapeSend** | Encrypted messages between circuit containers through the DeWEB hub ([TAP-10](https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-10.md) Part III, `send/` in TapeKit) | Hub proxy present but its implementation is **not** the one TAP-10 lists, so compliant clients must not send (`hub-changed`) | Endpoint IDs and hub status in `services/src/shared/tapesend.ts`; messaging designed below, not built |
 | **TapeAPI (TAP-11)** | A service manifest at `/.well-known/tapeapi.json` in a container's site, with a holder-signed signer delegation ([TAP-11](https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-11.md)) | Needs only the site store | **Built**: manifest builder, EIP-712 delegation and verifier, checked against the official TAP-11 vectors |
@@ -53,7 +53,7 @@ Fork rehearsal (local anvil fork of X Layer, 2026-12-06): the plan for circuit #
 
 ## DeWEB and TapeKit
 
-Real and usable today on X Layer. What publishing gives Cerebr:
+Real and usable today on X Layer, and **Cerebr is published**: [https://39-2-275.tapekit.org/app](https://39-2-275.tapekit.org/app) serves the full dApp from X Layer (site `39.2.275.tape`, container `0x23cc77621E2F855DC8612e09FC6aAc2C12edC79A`, holder the Accelerate deployer `0x7736…a492`, which owns circuit #39). It was published on 2026-12-06 in 102 transactions, all successful, for about 0.089 OKB (0.08 to open the container plus about 0.009 in gas); `tapesend status 39` reads `status: ok`, `activated: true`, 23 paths, fallback `index.html`. The runbook used circuit #5 as its example; we published on #39 because the deployer holds it. What publishing gives Cerebr:
 
 - The dApp served from X Layer itself, verified byte for byte by every reader, with no domain or server to take down. The circuits it runs are already onchain, so front end, logic (circuits and `eval`) and state are all onchain; only the optional services API is not.
 - The site belongs to a circuit container, so it can be sold or handed over with the NFT.
@@ -105,7 +105,7 @@ Unknown: where TapeCode netlists are stored and in which exact encoding, and whe
 
 ## Roadmap (honest)
 
-1. **Publish the DeWEB site** (owner signs, about 0.008 OKB, runbook ready). Add the TAP-11 manifest in the same run.
+1. **TAP-11 manifest** for the published DeWEB site (`/.well-known/tapeapi.json`), once the services API is public.
 2. **TAP-13 signed answers** on `services/api` with a delegated key, then list `endpoints.async`.
 3. **TapeSend asks and replies** once the X Layer hub implementation is listed by TapeOut and `@tapekit/send` is published or reviewed for reuse.
 4. **TAP-12 sealed agent decisions**, judged by the circuit's own `eval`.
