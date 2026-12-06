@@ -8,6 +8,7 @@ import { Seg } from '../ui.tsx'
 import { useI18n } from '../../i18n/index.tsx'
 import { useCircuitText } from '../../i18n/circuits.ts'
 import { mhref, sameAddr, useAccel } from './shared.tsx'
+import { useRoyaltySplitters, useRt } from './RoyaltyPanel.tsx'
 
 /** priceOf + stats for every circuit on the CPU (empty map when the oracle is not deployed). */
 export function useModelStats() {
@@ -34,6 +35,7 @@ export function ModelList() {
   const { oracle } = useAccel()
   const { address } = useConnection()
   const stats = useModelStats()
+  const splitters = useRoyaltySplitters()
   const { t } = useI18n()
   const [sort, setSort] = useState<Sort>('calls')
   const [filter, setFilter] = useState<Filter>('all')
@@ -93,7 +95,7 @@ export function ModelList() {
       ) : (
         <div className="models-grid">
           {rows.map(({ c, s }, i) => (
-            <ModelCard key={c.id.toString()} c={c} s={stats.data ? s : undefined} rank={sort === 'calls' || sort === 'revenue' ? i + 1 : undefined} mine={sameAddr(c.owner, address)} />
+            <ModelCard key={c.id.toString()} c={c} s={stats.data ? s : undefined} rank={sort === 'calls' || sort === 'revenue' ? i + 1 : undefined} mine={sameAddr(c.owner, address)} royalties={sameAddr(splitters.data?.get(c.id.toString()), c.owner)} />
           ))}
         </div>
       )}
@@ -101,8 +103,9 @@ export function ModelList() {
   )
 }
 
-function ModelCard({ c, s, rank, mine }: { c: CircuitRow; s?: ModelStats; rank?: number; mine: boolean }) {
+function ModelCard({ c, s, rank, mine, royalties }: { c: CircuitRow; s?: ModelStats; rank?: number; mine: boolean; royalties?: boolean }) {
   const { t } = useI18n()
+  const rt = useRt()
   const ct = useCircuitText()
   const { oracle } = useAccel()
   return (
@@ -112,6 +115,11 @@ function ModelCard({ c, s, rank, mine }: { c: CircuitRow; s?: ModelStats; rank?:
         <span className="mono muted">#{c.id.toString()}</span>
         <span className="models-card-name">{ct.name(c.label.name)}</span>
         {c.nState > 0 && <span className="badge latch-badge">{t('models.card.stateful')}</span>}
+        {royalties && (
+          <span className="badge" title={rt('royalty.badgeTitle')}>
+            {rt('royalty.badge')}
+          </span>
+        )}
       </div>
       {c.label.description && <p className="models-card-desc small muted">{ct.description(c.label.description)}</p>}
       <dl className="models-kv">

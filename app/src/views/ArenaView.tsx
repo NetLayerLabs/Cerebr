@@ -7,6 +7,8 @@ import { href } from '../hooks/useRoute.ts'
 import { Stat, Row } from '../components/ui.tsx'
 import { Board } from '../components/arena/Board.tsx'
 import { InferenceReceipt } from '../components/arena/InferenceReceipt.tsx'
+import { BountyPanel } from '../components/arena/BountyPanel.tsx'
+import { DuelsPanel } from '../components/arena/DuelsPanel.tsx'
 import { arenaError, useArenaTx } from '../components/arena/useArenaTx.ts'
 import {
   BOT,
@@ -32,6 +34,7 @@ import {
 import { fmt, shortAddr } from '../lib/format.ts'
 import { useI18n, type Key } from '../i18n/index.tsx'
 import './arena.css'
+import '../components/arena/duels.css'
 
 const RESULT_KEY: Record<number, Key> = {
   [STATUS.Active]: 'arena.status.active',
@@ -40,12 +43,55 @@ const RESULT_KEY: Record<number, Key> = {
   [STATUS.Draw]: 'arena.status.draw',
 }
 
+/** Arena sub-pages: the game (#arena[/<gameId>]), the Beat the Bot prize (#arena/bounty) and model duels (#arena/duels). */
+type ArenaSub = 'play' | 'bounty' | 'duels'
+
+/** Small pill row under the hero (not more top-level tabs). */
+function ArenaNav({ on }: { on: ArenaSub }) {
+  const { t } = useI18n()
+  const items: [ArenaSub, Key, string][] = [
+    ['play', 'arena.nav.play', href('arena')],
+    ['bounty', 'arena.nav.bounty', href('arena', 'bounty')],
+    ['duels', 'arena.nav.duels', href('arena', 'duels')],
+  ]
+  return (
+    <nav className="arena-subnav" aria-label={t('arena.nav.aria')}>
+      {items.map(([id, k, h]) => (
+        <a key={id} href={h} className={`btn small ${on === id ? 'on' : ''}`} aria-current={on === id ? 'page' : undefined}>
+          {t(k)}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 /**
- * §05 Arena (#arena[/<gameId>]): tic-tac-toe against the NeuralArena bot circuit (human moves first).
+ * §05 Arena. #arena/bounty and #arena/duels open the prize and duel pages; any other arg (a numeric game id
+ * or nothing) opens the game exactly as before.
+ */
+export function ArenaView({ arg }: { arg?: string }) {
+  const { t, rich } = useI18n()
+  if (arg === 'bounty' || arg === 'duels') {
+    return (
+      <>
+        <section className="hero">
+          <h1>{rich(arg === 'bounty' ? 'arena.bounty.title' : 'arena.duels.title', { em: (c) => <span className="grad">{c}</span> })}</h1>
+          <p className="muted">{t(arg === 'bounty' ? 'arena.bounty.lede' : 'arena.duels.lede')}</p>
+        </section>
+        <ArenaNav on={arg} />
+        {arg === 'bounty' ? <BountyPanel /> : <DuelsPanel />}
+      </>
+    )
+  }
+  return <ArenaPlay arg={arg} />
+}
+
+/**
+ * The game (#arena[/<gameId>]): tic-tac-toe against the NeuralArena bot circuit (human moves first).
  * Every bot move is an eval() of circuit #arenaBot inside the player's play() transaction, logged as an
  * InferenceReceipt that the page decodes and can replay with eval() as an eth_call.
  */
-export function ArenaView({ arg }: { arg?: string }) {
+function ArenaPlay({ arg }: { arg?: string }) {
   const { contracts, pc, chainId } = useNet()
   const { address } = useConnection()
   const { t, rich } = useI18n()
@@ -164,6 +210,7 @@ export function ArenaView({ arg }: { arg?: string }) {
         <h1>{rich('arena.title', { em: (c) => <span className="grad">{c}</span> })}</h1>
         <p className="muted">{t('arena.lede', { bot: contracts?.arenaBot ?? 0n })}</p>
       </section>
+      <ArenaNav on="play" />
 
       <section className="stats arena-stats">
         <Stat label={t('arena.st.games')} value={s ? s.global.games.toString() : '…'} />

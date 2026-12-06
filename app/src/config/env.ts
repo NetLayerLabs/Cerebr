@@ -23,7 +23,7 @@ const id = (v: string | undefined): bigint | undefined => (v && /^\d+$/.test(v.t
  * Drops, marketplace, NeuralArena and CerebrAgent on `chainId` (config/contracts.ts), overridden at build time by
  * VITE_DROPS_196 / VITE_MARKET_196 / VITE_ARENA_196 / VITE_AGENT_196, plus the Models / Tools contracts
  * (VITE_USDT_196, VITE_ORACLE_196, VITE_BOUNTY_196, VITE_SUBS_196, VITE_LAUNCHER_196, VITE_GUARD_FACTORY_196,
- * VITE_SIGNAL_PLAN_196, VITE_KEEPER_PLAN_196, VITE_GUARD_POLICY_196). Views read it through useNet().contracts.
+ * VITE_SIGNAL_PLAN_196, VITE_KEEPER_PLAN_196, VITE_GUARD_POLICY_196) and the extras (VITE_ARENA_BOUNTY_196, VITE_ROYALTY_FACTORY_196). Views read it through useNet().contracts.
  */
 export function contractsFor(chainId: number): ContractsConfig | undefined {
   return contractsConfigFor(chainId, {
@@ -40,6 +40,8 @@ export function contractsFor(chainId: number): ContractsConfig | undefined {
     signalPlanId: id(env.VITE_SIGNAL_PLAN_196),
     keeperPlanId: id(env.VITE_KEEPER_PLAN_196),
     guardPolicy: id(env.VITE_GUARD_POLICY_196),
+    arenaBounty: addr(env.VITE_ARENA_BOUNTY_196),
+    royaltyFactory: addr(env.VITE_ROYALTY_FACTORY_196),
   })
 }
 

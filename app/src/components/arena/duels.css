@@ -1,0 +1,60 @@
+/* Arena sub-pages (pill row, Beat the Bot prize, model duels). Owned by the arena engineer; imported by
+   views/ArenaView.tsx after arena.css. Shared tokens only (both themes); every class is prefixed .arena-*. */
+
+/* ---------- pill row ---------- */
+.arena-subnav { display: flex; gap: 6px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: none; }
+.arena-subnav::-webkit-scrollbar { display: none; }
+.shell main .arena-subnav a.btn { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.shell main .arena-subnav a.btn:hover { color: var(--text); border-color: var(--text); }
+.shell main .arena-subnav a.btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* ---------- Beat the Bot ---------- */
+.arena-bounty-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.arena-bounty-winner { margin-bottom: 16px; }
+.arena-pot-amount { font: 500 44px/1.05 var(--mono); color: var(--mint); margin: 4px 0 14px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.arena-pot-unit { font-size: 16px; color: var(--muted); letter-spacing: 0.04em; }
+.arena-pot-actions { margin: 14px 0 8px; flex-wrap: wrap; }
+.arena-pot-actions a.btn { text-decoration: none; }
+.arena-nd { padding: 12px; border-left: 2px solid var(--warn); background: var(--warn-dim); margin: 0 0 8px; }
+.arena-nd p { margin: 0 0 4px; line-height: 1.5; }
+.arena-bounty-lede { margin: 0 0 12px; line-height: 1.55; }
+.arena-bounty-list { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--line-2); }
+.arena-bounty-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.arena-bounty-list li > :last-child { margin-left: auto; }
+.arena-bounty-list li.on { background: var(--hover); box-shadow: inset 2px 0 0 var(--mint); padding-left: 8px; }
+.arena-bounty-form { display: grid; gap: 8px; justify-items: start; margin: 8px 0 12px; }
+.arena-bounty-form label { display: grid; gap: 6px; width: 100%; max-width: 320px; color: var(--muted); }
+.arena-bounty-form p { margin: 0; line-height: 1.5; }
+.arena-bounty-withdraw { display: grid; gap: 6px; justify-items: start; margin: 4px 0 14px; }
+.arena-bounty-withdraw p { margin: 0; }
+.arena-bounty-h3 { margin: 16px 0 8px; font: 500 10.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); }
+html:lang(zh) .arena-bounty-h3 { letter-spacing: 0.04em; }
+
+/* ---------- duels ---------- */
+.arena-duels-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+.arena-duel-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+.arena-duel-pick label { display: grid; gap: 6px; min-width: 0; color: var(--muted); }
+.arena-duel-pick label > span { display: inline-flex; align-items: center; gap: 6px; }
+.arena-duel-pick select { width: 100%; min-width: 0; }
+.arena-duel-setup .btn-row { flex-wrap: wrap; margin: 4px 0 8px; }
+.arena-duel-setup .banner { margin: 0 0 12px; }
+.arena-duel-vs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.arena-duel-moves { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 0; max-height: 420px; overflow: auto; border-top: 1px solid var(--line-2); }
+.arena-duel-move { display: grid; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--line); opacity: 0.38; transition: opacity 0.2s; }
+.arena-duel-move.on { opacity: 1; }
+.arena-duel-move > span:first-child { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.arena-duel-fb { color: var(--warn); }
+.arena-duel-replay { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.arena-duel-replay code { color: var(--muted); overflow-wrap: anywhere; }
+.arena-duel-replay .chip { padding: 3px 8px; font-size: 11px; }
+.arena-duel-ok { color: var(--good); }
+.arena-duel-pair { min-width: 0; overflow-wrap: anywhere; }
+.arena-duel-games { max-height: 420px; overflow: auto; }
+
+@media (max-width: 900px) {
+  .arena-bounty-grid, .arena-duels-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .arena-duel-pick { grid-template-columns: 1fr; }
+  .arena-pot-amount { font-size: 34px; }
+}

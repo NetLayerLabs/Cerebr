@@ -7,10 +7,24 @@ import { EmbedTool } from '../components/tools/EmbedTool.tsx'
 import { DevTool } from '../components/tools/DevTool.tsx'
 import { GuardPanel } from '../components/tools/GuardPanel.tsx'
 import { LaunchPanel } from '../components/tools/LaunchPanel.tsx'
+import { VerifyTool } from '../components/tools/VerifyTool.tsx'
+import { BrainTool } from '../components/tools/BrainTool.tsx'
+import { PolicyTool } from '../components/tools/PolicyTool.tsx'
 import './tools.css'
 
 /** Hub card glyphs (plain text, so they inherit the theme colours). */
-const GLYPH: Record<ToolPage, string> = { risk: '◈', spam: '⊘', compose: '⧉', embed: '</>', dev: '$_', guard: '⛨', launch: '↗' }
+const GLYPH: Record<ToolPage, string> = {
+  verify: '✓',
+  brain: '▦',
+  risk: '◈',
+  spam: '⊘',
+  compose: '⧉',
+  policy: '¶',
+  guard: '⛨',
+  launch: '↗',
+  embed: '</>',
+  dev: '$_',
+}
 
 /**
  * Tools tab: #tools is the hub, #tools/<page> one tool. Sub-navigation is a compact pill row, so
@@ -38,7 +52,13 @@ export function ToolsView({ arg }: { arg?: string }) {
         ))}
       </nav>
 
-      {page === 'risk' ? (
+      {page === 'verify' ? (
+        <VerifyTool arg={arg} />
+      ) : page === 'brain' ? (
+        <BrainTool />
+      ) : page === 'policy' ? (
+        <PolicyTool />
+      ) : page === 'risk' ? (
         <RiskTool />
       ) : page === 'spam' ? (
         <SpamTool />

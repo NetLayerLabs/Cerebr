@@ -35,6 +35,7 @@ import {
   type TokenState,
   type WalletState,
 } from '../../lib/guard.ts'
+import { clearPolicyDraft, readPolicyDraft, usePolicyI18n } from './PolicyTool.tsx'
 import './guard.css'
 
 /**
@@ -184,10 +185,16 @@ function CreateWallet({ factory, token, defaultPolicy, onCreated }: { factory: A
   const { t } = useGuardI18n()
   const { address } = useConnection()
   const { send, busy } = useTx()
+  // A draft from #tools/policy (plain-words policy), applied once: read here, cleared after mount.
+  const { t: tp } = usePolicyI18n()
+  const [draft] = useState(readPolicyDraft)
+  useEffect(() => {
+    if (draft) clearPolicyDraft()
+  }, [draft])
   const [operator, setOperator] = useState('')
-  const [policy, setPolicy] = useState(defaultPolicy?.toString() ?? '')
-  const [perTx, setPerTx] = useState('5')
-  const [daily, setDaily] = useState('5')
+  const [policy, setPolicy] = useState(draft?.policy ?? defaultPolicy?.toString() ?? '')
+  const [perTx, setPerTx] = useState(draft?.perTx ?? '5')
+  const [daily, setDaily] = useState(draft?.daily ?? '5')
   const op = asAddr(operator)
   const id = asId(policy)
   const pt = parseUsdt(perTx)
@@ -214,6 +221,7 @@ function CreateWallet({ factory, token, defaultPolicy, onCreated }: { factory: A
           void create()
         }}
       >
+        {draft && <p className="tiny policy-draft">{tp('policy.draft.applied', { text: draft.text })}</p>}
         <Field label={t('guard.f.operator')} hint={<span className="tiny muted">{opIsMe ? t('guard.f.operatorMe') : t('guard.f.operatorHint')}</span>}>
           <span className="guard-inline">
             <input className="input" value={operator} onChange={(e) => setOperator(e.target.value)} placeholder="0x…" spellCheck={false} />

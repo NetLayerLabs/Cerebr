@@ -10,12 +10,14 @@ import { href } from '../../hooks/useRoute.ts'
 import { loadProgram } from '../../lib/cerebr.ts'
 import { shortAddr } from '../../lib/format.ts'
 import { askTx, askView, exactUsdt, fmtUsdt, parseUsdt, readAsked, setPriceTx, type PendingPrice } from '../../lib/oracle.ts'
+import { splitterSetPriceTx } from '../../lib/royalty.ts'
 import { Addr, Pins, Row } from '../ui.tsx'
 import { TruthTable } from '../TruthTable.tsx'
 import { useI18n } from '../../i18n/index.tsx'
 import { useCircuitText } from '../../i18n/circuits.ts'
 import { CreditsPanel } from './CreditsPanel.tsx'
 import { useModelStats } from './ModelList.tsx'
+import { RoyaltyPanel, useRoyalty, useRt } from './RoyaltyPanel.tsx'
 import { NotDeployed, TxLink, askedOutput, mhref, sameAddr, useAccel, useUsdtWallet, useModelsTx, modelsError } from './shared.tsx'
 
 const programCache = new Map<string, Promise<Program>>()
@@ -50,6 +52,11 @@ function Model({ c }: { c: CircuitRow }) {
   const stats = useModelStats()
   const s = stats.data?.get(c.id.toString())
   const mine = sameAddr(c.owner, address)
+  const rt = useRt()
+  const royalty = useRoyalty(c.id)
+  // The circuit is held by its royalty splitter: the creator row names it, and its manager sets the price through it.
+  const splitter = royalty.data && royalty.data.holdsCircuit && sameAddr(royalty.data.address, c.owner) ? royalty.data : undefined
+  const viaSplitter = !!splitter && sameAddr(splitter.manager, address)
   const prog = useQuery({
     queryKey: ['cerebr', 'models', 'program', chainId, cfg?.circuits, c.id.toString()],
     enabled: !!pc && !!cfg && c.nState === 0 && c.nIn <= TT_MAX_IN,
@@ -74,7 +81,20 @@ function Model({ c }: { c: CircuitRow }) {
           <Row k={t('models.card.gates')} v={c.gateCount.toLocaleString('en-US')} />
           <Row k={t('models.page.inputs')} v={ct.pins(c.label.inputs).join(', ')} />
           <Row k={t('models.page.outputs')} v={ct.pins(c.label.outputs).join(', ')} />
-          <Row k={t('models.card.creator')} v={mine ? t('models.you') : <Addr a={c.owner} href={explorerAddr(c.owner)} />} />
+          <Row
+            k={t('models.card.creator')}
+            v={
+              mine ? (
+                t('models.you')
+              ) : splitter ? (
+                <>
+                  <Addr a={c.owner} href={explorerAddr(c.owner)} /> <span className="tiny muted">{rt('royalty.creatorSplitter', { who: viaSplitter ? t('models.you') : shortAddr(splitter.manager) })}</span>
+                </>
+              ) : (
+                <Addr a={c.owner} href={explorerAddr(c.owner)} />
+              )
+            }
+          />
           {oracle && <Row k={t('models.card.price')} v={!s ? '…' : s.price === 0n ? t('models.free') : `${exactUsdt(s.price)} USDT`} strong />}
           {oracle && s?.pending && <Row k={t('models.price.pendingK')} v={t('models.price.pendingV', { price: exactUsdt(s.pending.price), at: fmtWhen(s.pending.effectiveAt) })} />}
           {oracle && <Row k={t('models.card.calls')} v={s ? s.calls.toLocaleString('en-US') : '…'} />}
@@ -90,6 +110,7 @@ function Model({ c }: { c: CircuitRow }) {
       <div className="models-cols">
         <div className="models-col">
           <AskPanel c={c} price={s?.price} pending={s?.pending} />
+          <RoyaltyPanel circuitId={c.id} />
           {c.nState === 0 && c.nIn <= TT_MAX_IN && (
             <div className="card">
               <div className="card-head">
@@ -107,7 +128,7 @@ function Model({ c }: { c: CircuitRow }) {
         </div>
         <div className="models-col">
           {oracle && usdt ? <CreditsPanel oracle={oracle} usdt={usdt} /> : <NotDeployed what="CerebrOracle" />}
-          {oracle && mine && <SetPrice c={c} oracle={oracle} current={s?.price} pending={s?.pending} />}
+          {oracle && (mine || viaSplitter) && <SetPrice c={c} oracle={oracle} current={s?.price} pending={s?.pending} splitter={viaSplitter ? splitter!.address : undefined} />}
         </div>
       </div>
       {oracle && <RecentAsks c={c} oracle={oracle} />}
@@ -199,8 +220,10 @@ function AskPanel({ c, price, pending }: { c: CircuitRow; price?: bigint; pendin
   )
 }
 
-function SetPrice({ c, oracle, current, pending }: { c: CircuitRow; oracle: Address; current?: bigint; pending?: PendingPrice }) {
+/** The owner's price form. When the circuit is held by a royalty splitter, its manager sets the price through the splitter. */
+function SetPrice({ c, oracle, current, pending, splitter }: { c: CircuitRow; oracle: Address; current?: bigint; pending?: PendingPrice; splitter?: Address }) {
   const { t } = useI18n()
+  const rt = useRt()
   const { run: send, guard, busy } = useModelsTx()
   const [value, setValue] = useState('')
   const price = parseUsdt(value)
@@ -209,7 +232,7 @@ function SetPrice({ c, oracle, current, pending }: { c: CircuitRow; oracle: Addr
   return (
     <div className="card">
       <div className="card-head">
-        <h2>{t('models.price.title')}</h2>
+        <h2>{splitter ? rt('royalty.price.title') : t('models.price.title')}</h2>
         <span className="pill on">{t('models.you')}</span>
       </div>
       <form
@@ -217,7 +240,9 @@ function SetPrice({ c, oracle, current, pending }: { c: CircuitRow; oracle: Addr
         onSubmit={async (e) => {
           e.preventDefault()
           if (price === undefined) return
-          if (await guard(() => send(t('models.price.tx', { id: c.id, price: exactUsdt(price) }), setPriceTx(oracle, c.id, price)))) setValue('')
+          const tx = splitter ? splitterSetPriceTx(splitter, price) : setPriceTx(oracle, c.id, price)
+          const label = splitter ? rt('royalty.price.tx', { id: c.id, price: exactUsdt(price) }) : t('models.price.tx', { id: c.id, price: exactUsdt(price) })
+          if (await guard(() => send(label, tx))) setValue('')
         }}
       >
         <label className="models-label">
@@ -225,7 +250,7 @@ function SetPrice({ c, oracle, current, pending }: { c: CircuitRow; oracle: Addr
           <input className="input" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value.replace(',', '.'))} placeholder={current !== undefined ? exactUsdt(current) : '0.10'} spellCheck={false} />
         </label>
         {bad && <span className="tiny error">{t('models.badAmount')}</span>}
-        <p className="tiny muted">{t('models.price.note')}</p>
+        <p className="tiny muted">{splitter ? rt('royalty.price.note') : t('models.price.note')}</p>
         <p className={`tiny ${raise ? '' : 'muted'}`}>{raise ? t('models.price.raiseNote') : t('models.price.delayNote')}</p>
         {pending && <p className="tiny models-pending">{t('models.price.pendingV', { price: exactUsdt(pending.price), at: fmtWhen(pending.effectiveAt) })}</p>}
         <div className="models-actions">

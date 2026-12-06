@@ -15,7 +15,7 @@ export const RISK_CIRCUIT_ID: bigint | undefined = undefined
 export const SPAM_CIRCUIT_ID: bigint | undefined = undefined
 
 /** Sub-pages of #tools, in pill order. '' is the hub. */
-export const TOOL_PAGES = ['risk', 'spam', 'compose', 'embed', 'dev', 'guard', 'launch'] as const
+export const TOOL_PAGES = ['verify', 'brain', 'risk', 'spam', 'compose', 'policy', 'guard', 'launch', 'embed', 'dev'] as const
 export type ToolPage = (typeof TOOL_PAGES)[number]
 export const isToolPage = (s: string | undefined): s is ToolPage => !!s && (TOOL_PAGES as readonly string[]).includes(s)
 export const toolHref = (page?: ToolPage) => (page ? `#tools/${page}` : '#tools')
@@ -178,9 +178,10 @@ export const API_RUN = 'cd services && RPC_URL=http://127.0.0.1:8545 SUBSCRIPTIO
 /** Default API port (services/src/api/main.ts). */
 export const API_BASE = 'http://127.0.0.1:8790'
 
-export const API_ENDPOINTS: readonly { key: 'health' | 'ask' | 'model' | 'signal' | 'webhooks'; method: 'GET' | 'POST'; path: string }[] = [
+export const API_ENDPOINTS: readonly { key: 'health' | 'ask' | 'x402' | 'model' | 'signal' | 'webhooks'; method: 'GET' | 'POST'; path: string }[] = [
   { key: 'health', method: 'GET', path: '/v1/health' },
   { key: 'ask', method: 'GET', path: '/v1/ask/:circuitId?bits=11001' },
+  { key: 'x402', method: 'GET', path: '/v1/x402/ask/:circuitId?bits=11001' },
   { key: 'model', method: 'GET', path: '/v1/models/:circuitId' },
   { key: 'signal', method: 'GET', path: '/v1/signal' },
   { key: 'webhooks', method: 'POST', path: '/v1/webhooks' },

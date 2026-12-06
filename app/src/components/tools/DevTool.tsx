@@ -10,6 +10,16 @@ import { Code, ToolCard } from './common.tsx'
 const EXHAUSTIVE_MAX = 12
 const SAMPLES = 1024
 
+/** The cerebr-txhash flow as shell steps (the nonce and the message to sign come from the 402 reply). */
+const X402_STEPS = [
+  `curl -i ${API_BASE}/v1/x402/ask/8?bits=11100`,
+  '# pay USDT to payTo, sign accepts[].extra.sign.message (personal_sign) with the sending key',
+  `curl -H "X-PAYMENT: $(printf '{"x402Version":2,"accepted":{"scheme":"cerebr-txhash","network":"eip155:196"},"payload":{"txHash":"0x…","nonce":"…","signature":"0x…"}}' | base64 | tr -d '\\n')" ${API_BASE}/v1/x402/ask/8?bits=11100`,
+].join('\n')
+
+/** The x402 pay-per-verdict notes (services/src/api/x402.ts), in reading order. */
+const X402_LINES = ['tools.dev.x402.l1', 'tools.dev.x402.l2', 'tools.dev.x402.l3', 'tools.dev.x402.l7', 'tools.dev.x402.l4', 'tools.dev.x402.l5', 'tools.dev.x402.l6'] as const
+
 /** Deterministic pseudo-random bits (xorshift32), so a re-render checks the same cases. */
 function sampleBits(n: number, k: number): number[] {
   let s = (0x9e3779b9 ^ (k * 2654435761)) >>> 0 || 1
@@ -167,6 +177,13 @@ export function DevTool() {
             <div className="tools-sub">{t('tools.dev.apiRun')}</div>
             <Code text={API_RUN} wrap />
             <Code text={`curl ${API_BASE}/v1/ask/8?bits=11001`} />
+            <div className="tools-sub">{t('tools.dev.x402Title')}</div>
+            {X402_LINES.map((k) => (
+              <p key={k} className="tiny muted">
+                {t(k)}
+              </p>
+            ))}
+            <Code text={X402_STEPS} wrap />
             <div className="tools-sub">{t('tools.dev.apiAuth')}</div>
             <p className="tiny muted">{t('tools.dev.apiAuthBody')}</p>
             <Code text={SIGNIN_STEPS.join('\n')} wrap />

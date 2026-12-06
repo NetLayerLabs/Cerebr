@@ -48,6 +48,10 @@ export type ContractsConfig = {
   keeperPlanId?: bigint
   /** A taped-out 3-input AND policy circuit (REF-only, sdk guardPolicyNetlist) prefilled in the guard panel. */
   guardPolicy?: bigint
+  /** ArenaBounty: the "Beat the Bot" USDT prize for the first human win against the arena bot (src/arena/ArenaBounty.sol). */
+  arenaBounty?: Address
+  /** RoyaltySplitterFactory: splitters that share a model's oracle earnings with the circuits it REFs (src/royalty). */
+  royaltyFactory?: Address
 }
 
 /** USDT on X Layer (6 decimals). */
@@ -67,16 +71,19 @@ export const XLAYER_CONTRACTS: ContractsConfig = {
   agentBrain: '0x550500EF28b4Ebe39a7431E2A86A45f97F6db141',
   agentKeeper: '0x09a00521Ff00407f81963FcE5D4D20917289902A',
   usdt: XLAYER_USDT,
-  // Not deployed on mainnet yet: set them with VITE_*_196 (see app/.env.local.example) on a local fork.
-  // After the owner's mainnet deploy (scripts/accelerate-mainnet.md), paste the printed ACCEL_* values here.
-  oracle: undefined, // TODO(mainnet deploy): ACCEL_ORACLE
-  bounty: undefined, // TODO(mainnet deploy): ACCEL_BOUNTY
-  subscriptions: undefined, // TODO(mainnet deploy): ACCEL_SUBSCRIPTIONS
-  launcher: undefined, // TODO(mainnet deploy): ACCEL_LAUNCHER
-  guardFactory: undefined, // TODO(mainnet deploy): ACCEL_GUARD_FACTORY
-  signalPlanId: undefined, // TODO(mainnet deploy): ACCEL_SIGNAL_PLAN_ID as a bigint (0n on a fresh deploy)
-  keeperPlanId: undefined, // TODO(mainnet deploy): ACCEL_KEEPER_PLAN_ID as a bigint (1n on a fresh deploy)
-  guardPolicy: undefined, // TODO(mainnet deploy): the circuit id of the REF-only guard policy tape-out
+  // Accelerate contracts, deployed 2026-12-06 (Sourcify exact match, no admin). VITE_*_196 overrides them on a local fork.
+  oracle: '0x3b8D605C242329ABfd2b5155179a823B17fb1109',
+  bounty: '0x6725dC804cFdC5719984dB219D65236C69940B76',
+  subscriptions: '0x0298006A7d900C677961276042167ab7208A368C',
+  launcher: '0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1',
+  guardFactory: '0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd',
+  signalPlanId: 0n,
+  keeperPlanId: 1n,
+  guardPolicy: 39n, // 3-input AND, 2 REFs on #1, tx 0x9dd0e4f8…fd7f
+  // Standout extras: not deployed on mainnet yet. Set them with VITE_*_196 on a local fork (scripts/accelerate-local.sh).
+  // After the owner's DeployExtras run (scripts/accelerate-mainnet.md), paste the printed ACCEL_* values here.
+  arenaBounty: undefined, // TODO(mainnet deploy): ACCEL_ARENA_BOUNTY
+  royaltyFactory: '0x3E9240cF42aC096591e66572A3D65484a67d95C6',
 }
 
 /** Satellite contracts on `chainId` (X Layer mainnet only), with optional overrides. */

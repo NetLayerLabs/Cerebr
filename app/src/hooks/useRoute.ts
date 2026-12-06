@@ -17,13 +17,14 @@ export type View = (typeof VIEWS)[number][0]
 export type Route = { view: View; arg?: string }
 
 function parse(): Route {
-  const [v, arg] = window.location.hash.replace(/^#\/?/, '').split('/')
+  // A query inside the hash (#tools/verify?tx=0x…) is not part of the route; VerifyTool reads it itself.
+  const [v, arg] = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')
   const view = (VIEWS.find(([id]) => id === v)?.[0] ?? 'processor') as View
   return { view, arg: arg || undefined }
 }
 
 /** Hash routes inside /app: #processor, #studio[/<catalogId>], #train[/<arg>], #playground/<circuitId>, #arena[/<gameId>], #gallery, #agent,
- * #models[/<circuitId>|bounties|earnings], #tools[/risk|spam|compose|embed|dev|guard|launch]. */
+ * #models[/<circuitId>|bounties|earnings], #tools[/verify|brain|risk|spam|compose|policy|guard|launch|embed|dev]. */
 export function useRoute(): Route {
   const [r, setR] = useState(parse)
   useEffect(() => {

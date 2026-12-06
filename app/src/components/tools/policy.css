@@ -1,0 +1,29 @@
+/* Plain-words policy (components/tools/PolicyTool.tsx, #tools/policy). Shared tokens only (both
+   themes); every class is prefixed .policy-*. Layout reuses the tools-* grid and collapses with it. */
+
+.policy { display: grid; gap: 16px; min-width: 0; }
+.policy .tools-split { margin: 0; }
+.policy-lede { margin: 0 0 12px; line-height: 1.55; }
+.policy-text { width: 100%; min-height: 64px; font-size: 15px; }
+.policy-chips { margin: 10px 0 0; }
+.policy-chips .chip { max-width: 100%; white-space: normal; text-align: left; line-height: 1.35; }
+.policy-chips .chip.on { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 50%, transparent); background: var(--acc-dim); }
+.policy-err .small.error { margin: 0 0 6px; }
+.policy-err .tiny { margin: 0; overflow-wrap: anywhere; }
+.policy-lines { margin: 0 0 8px; }
+.policy-pin { display: inline-block; min-width: 28px; color: var(--amber); }
+.policy-bit.ignored .tools-pin-text, .policy-bit.ignored .policy-pin { color: var(--faint); text-decoration: line-through; }
+.policy-bit.relaxed .policy-pin, .policy-bit.sameAsDaily .policy-pin { color: var(--muted); }
+.policy-bit .pill { margin-left: 0; white-space: normal; text-align: right; max-width: 200px; }
+.policy-guard { display: grid; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.policy-guard .btn { justify-self: start; }
+.policy-guard .tiny { margin: 0; line-height: 1.45; }
+.policy-weak { display: grid; gap: 6px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius: 8px; }
+.policy-weak .small, .policy-weak .tiny { margin: 0; line-height: 1.45; }
+.policy-weak-check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.policy-weak-check input { margin-top: 3px; }
+.policy-draft { margin: 0; line-height: 1.45; color: var(--mint); overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .policy-bit .pill { max-width: 140px; }
+}
