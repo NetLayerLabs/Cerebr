@@ -14,7 +14,25 @@ Built by NetLayer Labs for the IGNIX X Layer **TapeOut Genesis Transistor** hack
 
 ## What's new: X Layer TapeOut Accelerate (Nov to Dec 2026)
 
-**Read this first.** Most of this README (from [At a glance](#at-a-glance) down) describes the build we submitted to the IGNIX TapeOut Genesis hackathon on 2026-10-08, and it is kept as that record. For X Layer TapeOut Accelerate (deadline 2026-12-07) we built a USDT economy, everyday tools and developer tooling on top of the live processor. Five new contracts went live on X Layer mainnet on 2026-12-06. Full interfaces, security notes and a test guide per feature: [ACCELERATE.md](ACCELERATE.md). How Cerebr uses DeWEB, TapeSend, TapeKit, TapeCode and FabX: [ECOSYSTEM.md](ECOSYSTEM.md).
+**Cerebr is an existing project, and only what we built during the event is submitted for judging.** The Accelerate rules say existing projects may enter if substantial new development is completed during the event and the additions are clearly described. This section is that description. Most of this README (from [At a glance](#at-a-glance) down) describes the build submitted to the IGNIX TapeOut Genesis hackathon on 2026-10-08 (last commit of that build: [`47f5744`](https://github.com/NetLayerLabs/Cerebr/commit/47f5744)). It is kept as the baseline, and nothing in it is claimed as new work.
+
+In October, Cerebr was a neural compiler, a processor and a 7-tab dApp: you could compile a neuron to NAND, tape it out, run it for free, play the arena bot and watch one agent decide. For Accelerate we turned it into a product people pay for: a USDT economy around every circuit, wallets an AI agent cannot drain, tools for everyday problems, a way for anyone to verify any decision, and an API that agents can pay per call.
+
+**The event build in numbers.** Measured with `git diff --shortstat 47f5744 066bb0f` and read onchain.
+
+| | Genesis (2026-10-08) | Accelerate (2026-12-06) | Added during the event |
+|---|---|---|---|
+| Contracts live on X Layer mainnet | 3 (CerebrScope, NeuralArena, CerebrAgent) | 9 | **6 new contracts** (CerebrOracle, ModelBounty, CerebrSubscriptions, AgentLauncher, GuardFactory, RoyaltySplitterFactory), plus 3 contracts users deploy through them (PolicyAgent, GuardedWallet, RoyaltySplitter) |
+| Circuits on the processor | 17 | 39 | 22, including guard policy #39 taped out by us and #18 to #38 by other wallets |
+| Ways to earn | none | 5 | paid inference with a creator dashboard, model bounties, subscriptions, royalties, x402 pay per call |
+| Code | baseline | +26,972 lines in 157 files | 128 new files: 1,661 lines of Solidity, 2,349 lines of SDK, 4,738 lines of services, 12,082 lines of app |
+| Tests | 43 Foundry, 90 SDK, 0 services | 162 Foundry, 163 SDK, 73 services | **+265 tests**, all passing |
+| App | 7 tabs | 21 pages in a grouped sidebar | 14 new pages, a new navigation, mobile drawer, English and Chinese |
+| Off-chain services | the keeper | keeper, Telegram bot, signal and inference API, x402 endpoint, embeddable widget | 4 new services |
+
+**Dates.** The Accelerate work was written between 2026-11-02 and 2026-12-06 on a local branch and published to this repository in the commits from [`94207ba`](https://github.com/NetLayerLabs/Cerebr/commit/94207ba) to [`066bb0f`](https://github.com/NetLayerLabs/Cerebr/commit/066bb0f), which is why their commit dates are all 2026-12-06. The contracts were deployed on 2026-12-06; their deploy transactions and Sourcify records carry that date.
+
+Full interfaces, security notes and a test guide for each feature: [ACCELERATE.md](ACCELERATE.md). How Cerebr uses DeWEB, TapeSend, TapeKit, TapeCode and FabX: [ECOSYSTEM.md](ECOSYSTEM.md).
 
 Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app/`](https://cerebr.xyz/app/)):
 
@@ -37,7 +55,8 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 
 **Lower the barrier**
 
-- **Models and Tools tabs**: every circuit as a model card (gates, pins, creator, price, calls, revenue, truth table, Ask panel), and every tool one tap away. The dApp now has 9 tabs.
+- **Models and Tools**: every circuit as a model card (gates, pins, creator, price, calls, revenue, truth table, Ask panel), and every tool one tap away.
+- **New navigation**: the dApp's two rows of tabs are replaced by a sidebar grouped by what you want to do (Build, Run, Prove, Earn, Developers), which collapses to an icon rail, plus a drawer on phones. All 21 pages are one click away, and every old link still works.
 - **"Why this answer?"** (`#playground/<id>`): which inputs were 1, which inputs decided the answer and which gates fired, with the gate animation.
 - **Cost quote** (Studio and Train): NAND, LATCH and REF counts, fee, gas and the OKB total before any tape-out.
 - **Visual composer** (`#tools/compose`): wire existing circuits together with REF, simulate, see the cost.
@@ -74,7 +93,7 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 2. The two USDT subscription plans (signal feed 5 USDT, hosted keeper 10 USDT per 30 days) pay the treasury.
 3. x402 per-verdict payments on the Cerebr API go to its `payTo`. Bounties and royalties carry no Cerebr fee.
 
-**Tests at time of writing:** 161 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 152 SDK tests and 69 services tests. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 to #38 are owned by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
+**Tests at time of writing:** 162 Foundry tests (contracts, plus fork suites against the real TapeOut contracts), 163 SDK tests and 73 services tests, all passing. Since the October submission the processor has grown from 17 to **39 circuits** (read live: `nextId()` = 39; #18 to #38 are owned by other wallets, #39 is the guard policy), and all 1,000,000 transistors are minted (`minted()` = 1,000,000), so new circuits that burn NAND buy it from existing holders and REF-only circuits need none.
 
 ## At a glance
 
@@ -86,7 +105,7 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 | **Our contracts on mainnet** | October: CerebrScope (lens and onchain names), NeuralArena (game), CerebrAgent (autonomous agent), all with verified source (Sourcify exact match), no admin and no payable functions. December (Accelerate): CerebrOracle, ModelBounty, CerebrSubscriptions, AgentLauncher and GuardFactory, Sourcify exact match, no admin ([What's new](#whats-new-x-layer-tapeout-accelerate-nov-to-dec-2026)) |
 | **TapeOut features used** | factory, transistors (NAND and LATCH), circuits, `REF`, `eval`, `step`, native brain wallets, the drops contract and the circuit marketplace |
 | **Autonomous agent** | Live. A keeper on our VPS calls the agent every 10 minutes; circuit #8 decides each time |
-| **App** | Landing page plus a 7-view dApp (9 tabs since Accelerate, with Models and Tools), all data read live from X Layer, in English and 简体中文, dark and light themes, desktop and mobile wallets |
+| **App** | Landing page plus a 7-view dApp (since Accelerate: 21 pages in a grouped sidebar, including Models and Tools), all data read live from X Layer, in English and 简体中文, dark and light themes, desktop and mobile wallets |
 | **Tests** | October: 90 SDK tests, 43 Foundry unit and fuzz tests plus fork suites against the real TapeOut contracts, end-to-end runs of every feature on a mainnet fork. At time of writing: 161 Foundry, 152 SDK and 69 services tests |
 
 ## Contents

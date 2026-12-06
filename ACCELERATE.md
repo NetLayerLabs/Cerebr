@@ -172,7 +172,7 @@ When you are done: `scripts/accelerate-local.sh stop` (stops anvil and deletes `
 cd app && npm run dev
 ```
 
-Open `http://localhost:5173/app/#models`. The nav now has 9 tabs; Models and Tools are the last two.
+Open `http://localhost:5173/app/#models`. Models and Tools pages are in the sidebar (Run, Earn and Developers groups).
 
 ### 3. Set up the browser wallet
 
@@ -186,7 +186,7 @@ Open `http://localhost:5173/app/#models`. The nav now has 9 tabs; Models and Too
 ### 4. Checklist per feature
 
 **Navigation (do this first)**
-- [ ] At full desktop width all 9 tabs fit on one line; the 7 original tabs keep their order.
+- [ ] At full desktop width the sidebar shows every group; below 1024px it collapses to an icon rail and at 900px and below it becomes a drawer.
 - [ ] At phone width the tab bar scrolls sideways; the sub-page pills scroll sideways too, and the page itself never scrolls sideways.
 - [ ] `?lang=zh` shows Chinese labels (模型, 工具) everywhere.
 
