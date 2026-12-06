@@ -48,8 +48,6 @@ export type ContractsConfig = {
   keeperPlanId?: bigint
   /** A taped-out 3-input AND policy circuit (REF-only, sdk guardPolicyNetlist) prefilled in the guard panel. */
   guardPolicy?: bigint
-  /** ArenaBounty: the "Beat the Bot" USDT prize for the first human win against the arena bot (src/arena/ArenaBounty.sol). */
-  arenaBounty?: Address
   /** RoyaltySplitterFactory: splitters that share a model's oracle earnings with the circuits it REFs (src/royalty). */
   royaltyFactory?: Address
 }
@@ -80,9 +78,7 @@ export const XLAYER_CONTRACTS: ContractsConfig = {
   signalPlanId: 0n,
   keeperPlanId: 1n,
   guardPolicy: 39n, // 3-input AND, 2 REFs on #1, tx 0x9dd0e4f8…fd7f
-  // Standout extras: not deployed on mainnet yet. Set them with VITE_*_196 on a local fork (scripts/accelerate-local.sh).
-  // After the owner's DeployExtras run (scripts/accelerate-mainnet.md), paste the printed ACCEL_* values here.
-  arenaBounty: undefined, // TODO(mainnet deploy): ACCEL_ARENA_BOUNTY
+  // Standout extra, deployed 2026-12-06 (Sourcify exact match). VITE_ROYALTY_FACTORY_196 overrides it on a local fork.
   royaltyFactory: '0x3E9240cF42aC096591e66572A3D65484a67d95C6',
 }
 

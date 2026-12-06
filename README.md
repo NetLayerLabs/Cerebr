@@ -54,7 +54,6 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 
 **Arena**
 
-- **Beat the Bot bounty** (`ArenaBounty`, `#arena/bounty`): a USDT pot for the first human win against the 590-gate bot #16, counting only games started after the deploy; paid to the game's player, funded and disclosed by the team. *Deploying soon.*
 - **Model duels** (`#arena/duels`): two tic-tac-toe circuits play two games, one per colour; every move is a free `eval()` read, with an Elo leaderboard and round robin.
 
 **Live on X Layer mainnet** (deployed 2026-12-06 from [`0x7736…a492`](https://www.okx.com/web3/explorer/xlayer/address/0x77365B43967851c7c0a9cC4120af9cA7A024a492), a fresh deployer with no powers; all Sourcify exact match; no admin, no upgrade path; treasury [`0xc742…960C`](https://www.okx.com/web3/explorer/xlayer/address/0xc742AdA2872a042dD36D2E706907b4036968960C))
@@ -67,7 +66,6 @@ Everything new, grouped by what it is for (app routes are under [`cerebr.xyz/app
 | AgentLauncher | [`0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1`](https://www.okx.com/web3/explorer/xlayer/address/0x7d0D5F1DecC5E37A95Ecfa390D42b314C04d28E1) |
 | GuardFactory | [`0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd`](https://www.okx.com/web3/explorer/xlayer/address/0xA9C1bE1C0bE9D75688B2E33A728f4ce92C3938Fd) |
 | Guard policy circuit **#39** (3-input AND, 2 REFs on #1, no transistors) | tape-out [0x9dd0…fd7f](https://www.okx.com/web3/explorer/xlayer/tx/0x9dd0e4f8ede3919627a67b3ba50810252c8b754cb5b2515deb8d425ca313fd7f) |
-| ArenaBounty (Beat the Bot) | *Deploying soon* (address: TBD) |
 | RoyaltySplitterFactory | [`0x3E9240cF42aC096591e66572A3D65484a67d95C6`](https://www.okx.com/web3/explorer/xlayer/address/0x3E9240cF42aC096591e66572A3D65484a67d95C6) |
 
 **Revenue model**
@@ -594,7 +592,7 @@ launch/              config.json (identity and issuance terms), out/ and state (
 app/                 landing page and dApp (Vite, React, wagmi, viem)
 deploy/              self-hosting for cerebr.xyz (Dockerfile, nginx, compose, install.sh)
 services/            Accelerate: HTTP API (signal feed, x402), Telegram bot, DeWEB / TapeSend adapter
-src/oracle/ src/bounty/ src/subs/ src/launcher/ src/guard/ src/royalty/   Accelerate contracts (+ src/arena/ArenaBounty.sol)
+src/oracle/ src/bounty/ src/subs/ src/launcher/ src/guard/ src/royalty/   Accelerate contracts
 media/               screenshots used in this README
 ```
 
