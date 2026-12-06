@@ -1,6 +1,6 @@
 # Cerebr: hackathon submission
 
-> **X Layer TapeOut Accelerate entry (Nov to Dec 2026):** this file is the October 2026 IGNIX TapeOut Genesis submission, kept unchanged as a record. Everything built during Accelerate, including the six contracts deployed on X Layer mainnet on 2026-12-06, is in the README section [What's new: X Layer TapeOut Accelerate](README.md#whats-new-x-layer-tapeout-accelerate-nov-to-dec-2026) and in [ACCELERATE.md](ACCELERATE.md).
+> **X Layer TapeOut Accelerate entry (Nov to Dec 2026):** this file is the October 2026 IGNIX TapeOut Genesis submission, kept unchanged as a record. Everything built during Accelerate, including the six contracts deployed on X Layer mainnet on 2026-12-06, is in the README section [What's new: X Layer TapeOut Accelerate](README.md#whats-new-x-layer-tapeout-accelerate-nov-to-dec-2026) and in [ACCELERATE.md](ACCELERATE.md). The Accelerate demo film (2:46, 4K) is https://www.youtube.com/watch?v=ddlFGDK2Z_c; the video row below is the October film.
 
 IGNIX X Layer "TapeOut Genesis Transistor" hackathon. Deadline: **2026-10-09 06:00 UTC+2** (confirmed).
 
