@@ -361,3 +361,98 @@ export const guardFactoryAbi = [
   { type: 'error', name: 'ZeroAddress', inputs: [] },
 ] as const;
 
+
+// Extras (script/DeployExtras.s.sol, not on mainnet yet): ArenaBounty ("Beat the Bot" prize) and the neuron
+// royalty tree (RoyaltySplitterFactory + RoyaltySplitter, built on CerebrOracle without changing it). These ABIs
+// match out/<Contract>.sol/<Contract>.json exactly (internalType dropped); regenerate after any change to
+// src/arena/ArenaBounty.sol or src/royalty.
+
+/** ArenaBounty (src/arena/ArenaBounty.sol): "Beat the Bot" USDT prize for the first eligible NeuralArena human win. */
+export const arenaBountyAbi = [
+  { type: 'constructor', inputs: [{ name: 'arena_', type: 'address' }, { name: 'usdt_', type: 'address' }, { name: 'firstEligibleGameId_', type: 'uint256' }, { name: 'expiresAt_', type: 'uint64' }], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'arena', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'canClaim', inputs: [{ name: 'gameId', type: 'uint256' }], outputs: [{ name: '', type: 'bool' }], stateMutability: 'view' },
+  { type: 'function', name: 'claim', inputs: [{ name: 'gameId', type: 'uint256' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'closed', inputs: [], outputs: [{ name: '', type: 'bool' }], stateMutability: 'view' },
+  { type: 'function', name: 'contributions', inputs: [{ name: 'funder', type: 'address' }], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'expiresAt', inputs: [], outputs: [{ name: '', type: 'uint64' }], stateMutability: 'view' },
+  { type: 'function', name: 'firstEligibleGameId', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'fund', inputs: [{ name: 'amount', type: 'uint256' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'paid', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'pot', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'sweep', inputs: [{ name: 'to', type: 'address' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'totalContributed', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'usdt', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'winner', inputs: [], outputs: [{ name: '', type: 'address' }, { name: 'gameId', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'withdraw', inputs: [], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'event', name: 'Claimed', inputs: [{ name: 'winner', type: 'address', indexed: true }, { name: 'gameId', type: 'uint256', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'event', name: 'Funded', inputs: [{ name: 'funder', type: 'address', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'event', name: 'Withdrawn', inputs: [{ name: 'funder', type: 'address', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'error', name: 'BadExpiry', inputs: [] },
+  { type: 'error', name: 'Closed', inputs: [] },
+  { type: 'error', name: 'EmptyPot', inputs: [] },
+  { type: 'error', name: 'Expired', inputs: [] },
+  { type: 'error', name: 'GameAlreadyStarted', inputs: [{ name: 'firstEligibleGameId', type: 'uint256' }, { name: 'gameCount', type: 'uint256' }] },
+  { type: 'error', name: 'IneligibleGame', inputs: [{ name: 'gameId', type: 'uint256' }, { name: 'firstEligibleGameId', type: 'uint256' }] },
+  { type: 'error', name: 'NotExpired', inputs: [] },
+  { type: 'error', name: 'NotHumanWin', inputs: [{ name: 'gameId', type: 'uint256' }, { name: 'status', type: 'uint8' }] },
+  { type: 'error', name: 'NothingToWithdraw', inputs: [] },
+  { type: 'error', name: 'ReentrancyGuardReentrantCall', inputs: [] },
+  { type: 'error', name: 'SafeERC20FailedOperation', inputs: [{ name: 'token', type: 'address' }] },
+  { type: 'error', name: 'ZeroAddress', inputs: [] },
+  { type: 'error', name: 'ZeroAmount', inputs: [] },
+] as const;
+
+/** RoyaltySplitter (src/royalty/RoyaltySplitter.sol): owns a model circuit and shares its oracle earnings with the circuits it REFs. */
+export const royaltySplitterAbi = [
+  { type: 'constructor', inputs: [{ name: 'oracle_', type: 'address' }, { name: 'circuitId_', type: 'uint256' }, { name: 'manager_', type: 'address' }, { name: 'royaltyBps_', type: 'uint16' }], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'MAX_ROYALTY_BPS', inputs: [], outputs: [{ name: '', type: 'uint16' }], stateMutability: 'view' },
+  { type: 'function', name: 'MAX_UPSTREAM', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'circuitId', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'circuits', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'distribute', inputs: [], outputs: [{ name: 'amount', type: 'uint256' }], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'manager', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'onERC721Received', inputs: [{ name: '', type: 'address' }, { name: '', type: 'address' }, { name: 'tokenId', type: 'uint256' }, { name: '', type: 'bytes' }], outputs: [{ name: '', type: 'bytes4' }], stateMutability: 'view' },
+  { type: 'function', name: 'oracle', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'owed', inputs: [{ name: 'account', type: 'address' }], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'pending', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'preview', inputs: [{ name: 'amount', type: 'uint256' }], outputs: [{ name: 'each', type: 'uint256' }, { name: 'royalties', type: 'uint256' }, { name: 'toManager', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'release', inputs: [{ name: 'account', type: 'address' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'rescueCircuit', inputs: [{ name: 'id', type: 'uint256' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'royaltyBps', inputs: [], outputs: [{ name: '', type: 'uint16' }], stateMutability: 'view' },
+  { type: 'function', name: 'setPrice', inputs: [{ name: 'price', type: 'uint256' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'totalDistributed', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'totalOwed', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'totalRoyalties', inputs: [], outputs: [{ name: '', type: 'uint256' }], stateMutability: 'view' },
+  { type: 'function', name: 'upstream', inputs: [], outputs: [{ name: '', type: 'uint256[]' }], stateMutability: 'view' },
+  { type: 'function', name: 'usdt', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'withdraw', inputs: [], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'withdrawCircuit', inputs: [{ name: 'to', type: 'address' }], outputs: [], stateMutability: 'nonpayable' },
+  { type: 'event', name: 'CircuitWithdrawn', inputs: [{ name: 'to', type: 'address', indexed: true }, { name: 'circuitId', type: 'uint256', indexed: true }], anonymous: false },
+  { type: 'event', name: 'Distributed', inputs: [{ name: 'amount', type: 'uint256', indexed: false }, { name: 'royalties', type: 'uint256', indexed: false }, { name: 'toManager', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'event', name: 'PriceForwarded', inputs: [{ name: 'price', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'event', name: 'Released', inputs: [{ name: 'account', type: 'address', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'event', name: 'RoyaltyCredited', inputs: [{ name: 'upstreamId', type: 'uint256', indexed: true }, { name: 'owner', type: 'address', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }], anonymous: false },
+  { type: 'error', name: 'BadNetlist', inputs: [] },
+  { type: 'error', name: 'BpsTooHigh', inputs: [] },
+  { type: 'error', name: 'NotManager', inputs: [] },
+  { type: 'error', name: 'NothingOwed', inputs: [] },
+  { type: 'error', name: 'ReentrancyGuardReentrantCall', inputs: [] },
+  { type: 'error', name: 'SafeERC20FailedOperation', inputs: [{ name: 'token', type: 'address' }] },
+  { type: 'error', name: 'TooManyUpstream', inputs: [] },
+  { type: 'error', name: 'WrongToken', inputs: [] },
+  { type: 'error', name: 'ZeroAddress', inputs: [] },
+] as const;
+
+/** RoyaltySplitterFactory (src/royalty/RoyaltySplitterFactory.sol). */
+export const royaltySplitterFactoryAbi = [
+  { type: 'constructor', inputs: [{ name: 'oracle_', type: 'address' }], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'circuits', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'create', inputs: [{ name: 'circuitId', type: 'uint256' }, { name: 'royaltyBps', type: 'uint16' }], outputs: [{ name: 'splitter', type: 'address' }], stateMutability: 'nonpayable' },
+  { type: 'function', name: 'isSplitter', inputs: [{ name: 'splitter', type: 'address' }], outputs: [{ name: '', type: 'bool' }], stateMutability: 'view' },
+  { type: 'function', name: 'oracle', inputs: [], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'function', name: 'splitterOf', inputs: [{ name: 'circuitId', type: 'uint256' }], outputs: [{ name: '', type: 'address' }], stateMutability: 'view' },
+  { type: 'event', name: 'Created', inputs: [{ name: 'splitter', type: 'address', indexed: true }, { name: 'circuitId', type: 'uint256', indexed: true }, { name: 'manager', type: 'address', indexed: true }], anonymous: false },
+  { type: 'error', name: 'NotCircuitOwner', inputs: [] },
+  { type: 'error', name: 'ZeroAddress', inputs: [] },
+] as const;
