@@ -203,6 +203,8 @@ function Evaluated({ c, prog, inputs }: { c: CircuitRow; prog?: Program; inputs:
   // ---- ANIMATION (owned by the Market + Animation engineer): the "Animate" toggle state.
   const [animate, setAnimate] = useState(false)
   // ---- /ANIMATION
+  const [why, setWhy] = useState(false)
+  const answered = !!q.data && !stale
   return (
     <div className="card result">
       <div className="card-head">
@@ -213,11 +215,17 @@ function Evaluated({ c, prog, inputs }: { c: CircuitRow; prog?: Program; inputs:
           {t('anim.toggle')}
         </button>
         {/* ---- /ANIMATION */}
+        {answered && prog && (
+          <button className={`chip anim-toggle ${why ? 'on' : ''}`} aria-pressed={why} aria-expanded={why} title={t('anim.why.title')} onClick={() => setWhy((w) => !w)}>
+            {t('anim.why.toggle')}
+          </button>
+        )}
       </div>
       <Outputs c={c} bits={q.data?.outputs} />
       {/* ---- ANIMATION: components/GateAnimation.tsx */}
       {animate && <GateAnimation c={c} prog={prog} inputs={inputs} outputs={stale ? undefined : q.data?.outputs} />}
       {/* ---- /ANIMATION */}
+      {why && answered && prog && <Why c={c} prog={prog} inputs={inputs} animate={animate} onAnimate={() => setAnimate(true)} />}
       <div className="compare">
         <div>
           <div className="tiny muted">{t('pg.onchainEval')}</div>
@@ -249,6 +257,162 @@ function Evaluated({ c, prog, inputs }: { c: CircuitRow; prog?: Program; inputs:
         </div>
       </dl>
       <p className="tiny muted">{t('pg.viewNote')}</p>
+    </div>
+  )
+}
+
+/** Per-gate rows up to this many elements; above it the "Why" view summarises by logic layer. */
+const WHY_GATE_ROWS = 40
+
+type WhyRow = { k: number; op: 'NAND' | 'LATCH' | 'REF'; ref?: bigint; ins: number[]; outs: number[]; level: number }
+
+/**
+ * "Why this answer?": which inputs were 1, which inputs decide the answer (flipping one alone changes
+ * an output), and which gates fired (output 1), every signal from the SDK simulator on the same
+ * netlist the onchain eval() ran. Small circuits list every gate; big ones get a per-layer summary.
+ */
+function Why({ c, prog, inputs, animate, onAnimate }: { c: CircuitRow; prog: Program; inputs: number[]; animate: boolean; onAnimate: () => void }) {
+  const { t } = useI18n()
+  const ct = useCircuitText()
+  const pins = ct.pins(c.label.inputs)
+  const res = useMemo(() => {
+    try {
+      const r0 = run(prog, [], inputs)
+      const sig = r0.signals
+      const base = Array.from(r0.outputs).join('')
+      const level = new Int32Array(prog.nSignals)
+      const owner = new Map<number, number>()
+      const rows: WhyRow[] = []
+      let p = 2 + prog.nIn
+      prog.elements.forEach((pe, k) => {
+        const el = pe.el
+        if (el.op === 0) {
+          level[p] = 1 + Math.max(level[el.a], level[el.b])
+          owner.set(p, k)
+          rows.push({ k, op: 'NAND', ins: [el.a, el.b], outs: [p], level: level[p++] })
+        } else if (el.op === 1) {
+          level[p] = 1
+          owner.set(p, k)
+          rows.push({ k, op: 'LATCH', ins: [], outs: [p], level: level[p++] })
+        } else {
+          const lv = 1 + Math.max(0, ...el.ins.map((x) => level[x]))
+          const outs: number[] = []
+          for (let i = 0; i < el.nOut; i++) (level[p] = lv, owner.set(p, k), outs.push(p++))
+          rows.push({ k, op: 'REF', ref: 'circuitId' in el.target ? el.target.circuitId : undefined, ins: el.ins, outs, level: lv })
+        }
+      })
+      // Sensitivity: flip each input alone and re-run the simulator (cheap: nIn runs of the netlist).
+      const decisive = prog.nIn <= 64 ? inputs.map((_, i) => Array.from(run(prog, [], inputs.map((v, j) => (j === i ? (v ? 0 : 1) : v))).outputs).join('') !== base) : undefined
+      const depth = Math.max(1, ...rows.map((r) => r.level))
+      const layers = Array.from({ length: depth }, (_, i) => ({ level: i + 1, n: 0, fired: 0 }))
+      for (const r of rows) {
+        const L = layers[r.level - 1]
+        L.n += r.outs.length
+        L.fired += r.outs.filter((o) => sig[o]).length
+      }
+      return { sig, rows, owner, decisive, layers, depth }
+    } catch {
+      return undefined
+    }
+  }, [prog, inputs])
+  if (!res) return <div className="banner info small">{t('anim.error')}</div>
+  const { sig, rows, owner, decisive, layers, depth } = res
+  const pin = (i: number) => pins[i] ?? `in${i}`
+  const name = (s: number) => (s < 2 ? String(s) : s < 2 + prog.nIn ? pin(s - 2) : `g${owner.get(s) ?? s}`)
+  const on = inputs.map((v, i) => (v ? i : -1)).filter((i) => i >= 0)
+  const dec = decisive ? decisive.map((d, i) => (d ? i : -1)).filter((i) => i >= 0) : undefined
+  const fired = rows.reduce((n, r) => n + r.outs.filter((o) => sig[o]).length, 0)
+  const total = rows.reduce((n, r) => n + r.outs.length, 0)
+  return (
+    <div className="why" style={{ display: 'grid', gap: 10, margin: '12px 0' }}>
+      <div>
+        <div className="tiny muted pins-head">{t('anim.why.inputsOn')}</div>
+        <div className="chips">
+          {on.length ? (
+            on.map((i) => (
+              <span key={i} className="pill on">
+                {pin(i)}
+              </span>
+            ))
+          ) : (
+            <span className="tiny muted">{t('anim.why.noneOn')}</span>
+          )}
+        </div>
+      </div>
+      {dec && (
+        <div>
+          <div className="tiny muted pins-head">{t('anim.why.decisive')}</div>
+          <div className="chips">
+            {dec.length ? (
+              dec.map((i) => (
+                <span key={i} className={`pill ${inputs[i] ? 'on' : ''}`}>
+                  {pin(i)}={inputs[i]}
+                </span>
+              ))
+            ) : (
+              <span className="tiny muted">{t('anim.why.noDecisive')}</span>
+            )}
+          </div>
+        </div>
+      )}
+      <div className="tiny muted pins-head">
+        {rows.length <= WHY_GATE_ROWS ? t('anim.why.gates', { fired, n: total }) : t('anim.why.layers', { fired, n: total, d: depth })}
+      </div>
+      <div className="tt-scroll">
+        {rows.length <= WHY_GATE_ROWS ? (
+          <table className="tt">
+            <thead>
+              <tr>
+                <th>{t('anim.why.th.gate')}</th>
+                <th>{t('anim.why.th.op')}</th>
+                <th>{t('anim.why.th.ins')}</th>
+                <th>{t('anim.why.th.layer')}</th>
+                <th className="out">{t('anim.why.th.out')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.k}>
+                  <td>g{r.k}</td>
+                  <td>{r.op === 'REF' ? t('anim.why.ref', { id: r.ref?.toString() ?? '?' }) : r.op}</td>
+                  <td>{r.ins.map((x) => `${name(x)}=${sig[x]}`).join(', ') || '-'}</td>
+                  <td>{r.level}</td>
+                  <td className={r.outs.some((o) => sig[o]) ? 'one' : ''}>{r.outs.map((o) => sig[o]).join('')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <table className="tt">
+            <thead>
+              <tr>
+                <th>{t('anim.why.th.layer')}</th>
+                <th>{t('anim.why.th.count')}</th>
+                <th className="out">{t('anim.why.th.fired')}</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              {layers.map((L) => (
+                <tr key={L.level}>
+                  <td>{L.level}</td>
+                  <td>{L.n}</td>
+                  <td className={L.fired ? 'one' : ''}>{L.fired}</td>
+                  <td>{L.n ? Math.round((100 * L.fired) / L.n) : 0}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <p className="tiny muted">
+        {t('anim.why.note')}{' '}
+        {!animate && (
+          <button className="chip" onClick={onAnimate}>
+            {t('anim.why.animate')}
+          </button>
+        )}
+      </p>
     </div>
   )
 }

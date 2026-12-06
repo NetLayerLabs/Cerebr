@@ -6,6 +6,7 @@ import { DieShot } from '../components/DieShot.tsx'
 import { TapeoutFlow } from '../components/TapeoutFlow.tsx'
 import { SequenceTrace, TruthTable } from '../components/TruthTable.tsx'
 import { Row, Seg } from '../components/ui.tsx'
+import { CopyButton } from '../components/tools/common.tsx'
 import { useI18n, type Key } from '../i18n/index.tsx'
 import { useCircuitText } from '../i18n/circuits.ts'
 import { parseNeuronArg } from '../lib/drop.ts' // GENESIS DROP
@@ -392,6 +393,11 @@ function CompiledPanel({ c, cpu, design, mode }: { c: Compiled; cpu: CpuState; d
             <Row k={t('st.flatGates')} v={flat} />
             <Row k={t('st.size')} v={c.hex ? t('st.sizeV', { n: (c.hex.length - 2) / 2 }) : t('st.afterDeps')} />
           </dl>
+          {c.hex && (
+            <div className="tiny muted">
+              {t('st.copyNetlist')} <CopyButton text={c.hex} />
+            </div>
+          )}
           {c.deps.length > 0 && (
             <div className="deps">
               <div className="tiny muted">{t('st.refDeps')}</div>

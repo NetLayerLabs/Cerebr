@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { encodeFunctionData, type Abi } from 'viem'
 import { useConnection, useGasPrice } from 'wagmi'
 import type { OutputMode } from '@cerebr/sdk'
 import { useNet, type CpuState } from '../hooks/useCpu.ts'
 import { href } from '../hooks/useRoute.ts'
 import { useTapeout, type NameJob } from '../hooks/useTapeout.ts'
-import type { CircuitLabel, Compiled, Design } from '../lib/cerebr.ts'
+import { tapeoutTx, type CircuitLabel, type Compiled, type Design, type DesignPlan } from '../lib/cerebr.ts'
 import { MAX_LABEL_NAME } from '../lib/scope.ts'
 import { fmt } from '../lib/format.ts'
 import { Row } from './ui.tsx'
@@ -22,6 +24,9 @@ export function TapeoutFlow({ c, cpu, design, mode, label, onRunning }: { c: Com
   const { t, rich } = useI18n()
   const f = useTapeout({ c, cpu, design, mode, label })
   const { plan, progress, jobs, scope } = f
+  const gas = useGasQuote(plan, cpu)
+  const refs = plan.tapeouts.reduce((n, x) => n + x.netlist.counts.ref, 0)
+  const gasCost = gasPrice ? gas.gas * gasPrice : undefined
   useEffect(() => onRunning?.(f.running), [f.running, onRunning])
   // Once the design is taped out, the quote, the "already taped out" note and the blockers describe a
   // re-plan against the new chain state (the circuit just made): hide them, the frozen steps stay.
@@ -33,19 +38,24 @@ export function TapeoutFlow({ c, cpu, design, mode, label, onRunning }: { c: Com
     <>
       {!done && (
         <dl className="quote">
+          <Row k={t('st.q.gates')} v={t('st.q.gatesV', { nand: plan.burn.nand, latch: plan.burn.latch, ref: refs })} />
           <Row k={t('st.burned')} v={`${plan.burn.nand} NAND${plan.burn.latch ? ` + ${plan.burn.latch} LATCH` : ''}`} />
           <Row k={t('st.youHold')} v={isConnected ? `${f.have.nand} NAND · ${f.have.latch} LATCH` : t('common.connectWallet')} />
           {plan.mints.map((m) => (
             <Row key={m.label} k={t('st.stepMint', { n: m.amount, label: m.label })} v={`${fmt(m.value, 6)} OKB`} />
           ))}
+          <Row k={t('st.q.fee')} v={`${fmt(cpu.tapeoutFee, 6)} OKB`} />
           <Row k={t('st.feeTimes', { n: plan.tapeouts.length })} v={`${fmt(plan.tapeoutValue, 6)} OKB`} />
           <Row k={t('st.total')} v={`${fmt(plan.total, 6)} OKB`} strong />
           <Row
             k={t('st.gas')}
-            v={gasPrice ? `~${fmt(plan.gas * gasPrice, 3)} OKB · ${t('st.gasK', { k: (Number(plan.gas) / 1000).toFixed(0) })}` : t('st.gasK', { k: (Number(plan.gas) / 1000).toFixed(0) })}
+            v={`${gasCost !== undefined ? `~${fmt(gasCost, 6)} OKB · ` : ''}${t('st.gasK', { k: (Number(gas.gas) / 1000).toFixed(0) })} · ${t(gas.wallet ? 'st.q.gasWallet' : 'st.q.gasSafe')}`}
           />
+          {gasCost !== undefined && <Row k={t('st.q.totalGas')} v={`~${fmt(plan.total + gasCost, 6)} OKB`} strong />}
         </dl>
       )}
+      {!done && plan.burn.nand + plan.burn.latch === 0n && <div className="banner info small">{t('st.q.refOnly')}</div>}
+      {!done && cpu.remaining === 0n && plan.burn.nand + plan.burn.latch > 0n && <div className="banner info small">{t('st.q.sealed')}</div>}
       {!done && c.existing !== undefined && (
         <div className="banner info small">
           {rich('st.existing', { id: c.existing.toString(), a: (x) => <a href={href('playground', c.existing!)}>{x}</a> })}
@@ -93,6 +103,33 @@ export function TapeoutFlow({ c, cpu, design, mode, label, onRunning }: { c: Com
       )}
     </>
   )
+}
+
+/** Conservative per-call allowance for each NAND / LATCH mint (plan.gas covers the tape-outs only). */
+const MINT_GAS = 150_000n
+
+/**
+ * Gas for the whole run. With a wallet connected and nothing left to mint or tape out first, the
+ * tape-out itself is sent to eth_estimateGas from that wallet (exact, since it would succeed now);
+ * otherwise the netlist-size heuristic plus 25% and a mint allowance (conservative, never low).
+ */
+function useGasQuote(plan: DesignPlan, cpu: CpuState): { gas: bigint; wallet: boolean } {
+  const { chainId, pc } = useNet()
+  const { address } = useConnection()
+  const only = plan.tapeouts.length === 1 && plan.mints.length === 0 ? plan.tapeouts[0] : undefined
+  const q = useQuery({
+    queryKey: ['cerebr', 'tapeoutGas', chainId, cpu.circuits, address, only?.hex],
+    enabled: !!pc && !!address && !!only?.hex,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async () => {
+      const tx = tapeoutTx(cpu.circuits, only!.hex!, only!.netlist.nIn, only!.netlist.nOut, cpu.tapeoutFee)
+      const data = encodeFunctionData({ abi: tx.abi as Abi, functionName: tx.functionName, args: tx.args })
+      return pc!.estimateGas({ account: address!, to: tx.address, data, value: tx.value })
+    },
+  })
+  if (q.data !== undefined && only?.hex) return { gas: q.data, wallet: true }
+  return { gas: (plan.gas * 5n) / 4n + MINT_GAS * BigInt(plan.mints.length), wallet: false }
 }
 
 function NamingStatus({ job: naming, busy, onRetry, onSkip }: { job: NameJob; busy: boolean; onRetry: () => void; onSkip: () => void }) {
