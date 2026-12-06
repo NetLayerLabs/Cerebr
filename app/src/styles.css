@@ -310,6 +310,11 @@ a.built-by:hover { border-color: var(--text); color: var(--text); }
 .nav a:hover .nav-ico { color: var(--text); transform: translateY(-1px); }
 .nav a.on { color: var(--text); border-bottom-color: var(--mint); }
 .nav a.on .nav-ico { color: var(--mint); }
+/* 9 tabs: ~1110px of tabs at the base spacing, so tighten it where that would overflow and keep one line
+   down to ~1000px (still narrower: the horizontal scroll + right-edge fade above). <=560px has its own rule. */
+@media (min-width: 561px) and (max-width: 1200px) {
+  .nav a { padding-right: 16px; margin-right: 16px; font-size: 13.5px; }
+}
 
 /* ---------- shared ---------- */
 .seg.small { margin: 0; padding: 2px; }

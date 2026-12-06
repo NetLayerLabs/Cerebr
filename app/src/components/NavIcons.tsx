@@ -62,6 +62,24 @@ const GLYPHS: Record<View, ReactNode> = {
       <circle cx="14" cy="8" r="1.1" fill="currentColor" />
     </>
   ),
+  // Models: a model card (datasheet page) with its ranking bars
+  models: (
+    <>
+      <rect x="2.5" y="1.5" width="11" height="13" {...P} />
+      <path d="M2.5 5h11" {...P} />
+      <path d="M5 8h6M5 10.5h4M5 13h2" {...P} strokeWidth={0.8} opacity={0.55} />
+      <rect x="4.5" y="2.6" width="2.5" height="1.3" fill="currentColor" />
+    </>
+  ),
+  // Tools: a bench of three trim sliders, knobs at different settings
+  tools: (
+    <>
+      <path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13" {...P} strokeWidth={0.8} opacity={0.55} />
+      <rect x="9" y="2" width="3" height="3" fill="currentColor" />
+      <rect x="3.5" y="6.5" width="3" height="3" {...P} />
+      <rect x="10.5" y="11" width="3" height="3" fill="currentColor" />
+    </>
+  ),
 }
 
 export function NavIcon({ view, size = 16 }: { view: View; size?: number }) {

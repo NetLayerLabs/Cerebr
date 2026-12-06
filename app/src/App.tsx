@@ -12,6 +12,8 @@ import { GalleryView } from './views/GalleryView.tsx'
 import { TrainView } from './views/TrainView.tsx'
 import { ArenaView } from './views/ArenaView.tsx'
 import { AgentView } from './views/AgentView.tsx'
+import { ModelsView } from './views/ModelsView.tsx'
+import { ToolsView } from './views/ToolsView.tsx'
 import { useT } from './i18n/index.tsx'
 
 export function App() {
@@ -78,6 +80,10 @@ export function App() {
           <ArenaView key={route.arg} arg={route.arg} />
         ) : route.view === 'agent' ? (
           <AgentView />
+        ) : route.view === 'models' ? (
+          <ModelsView key={route.arg} arg={route.arg} />
+        ) : route.view === 'tools' ? (
+          <ToolsView key={route.arg} arg={route.arg} />
         ) : route.view === 'gallery' ? (
           <GalleryView />
         ) : (

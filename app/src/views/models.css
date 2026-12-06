@@ -1,0 +1,105 @@
+/* Models tab styles (views/ModelsView.tsx + components/models/**). Shared tokens from styles.css only, so both
+   themes work; every class is prefixed .models-* so nothing leaks into other views. Works down to 390px. */
+
+.models-wrap { min-width: 0; }
+
+/* ---------- sub-navigation: a small pill row, not more top-level tabs ---------- */
+.models-subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.shell main .models-subnav a.btn { font-family: var(--mono); color: var(--muted); }
+.shell main .models-subnav a.btn:hover { color: var(--text); border-color: var(--text); }
+.shell main .models-subnav a.btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.models-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.models-toolbar .seg { margin: 0; flex-wrap: wrap; }
+.models-lede { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+.models-banner { margin: 0 0 14px; padding: 8px 10px; border-left: 2px solid var(--warn); background: var(--warn-dim); color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+.models-nd { max-width: 560px; margin: 24px 0; }
+.models-nd h2 { font-size: 13px; margin: 0 0 8px; }
+.models-back { margin: 0 0 12px; }
+.models-back .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); font: inherit; border-bottom: 1px solid var(--line-2); }
+.models-back .link:hover { color: var(--mint); border-color: var(--mint); }
+
+/* ---------- model cards ---------- */
+.models-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.models-skel { height: 180px; }
+.shell main a.models-card.models-card,
+.models-card { display: grid; gap: 10px; align-content: start; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 16px; min-width: 0; color: var(--text); font: inherit; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.shell main a.models-card.models-card:hover,
+.models-card:hover { border-color: var(--line-2); background: var(--hover); color: var(--text); }
+.models-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.models-card-name { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.models-card-top .pill { margin-left: auto; }
+.models-rank { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; font-size: 11px; color: var(--on-acc); background: var(--acc-fill); border-radius: 2px; }
+.models-card-desc { margin: 0; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.models-kv { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.models-kv > div { padding: 8px 0 0; min-width: 0; }
+.models-kv dt { font: 500 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); }
+.models-kv dd { margin: 4px 0 0; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- model page ---------- */
+.models-head { margin-bottom: 16px; }
+.models-title { margin: 0; font-size: 18px; letter-spacing: -0.01em; text-transform: none; }
+.models-head > p { margin: 10px 0 14px; line-height: 1.55; }
+.models-facts { margin-bottom: 12px; }
+.models-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+.models-col { display: grid; gap: 16px; min-width: 0; }
+.models-sub { margin: 4px 0 8px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.models-calldata { margin: 10px 0 0; overflow-wrap: anywhere; }
+.models-paid { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.models-receipt { margin-top: 12px; padding: 10px 12px; border-left: 2px solid var(--good); background: var(--good-dim); display: grid; gap: 8px; }
+.models-pending { margin: 10px 0 0; padding: 8px 10px; border-left: 2px solid var(--warn); background: var(--warn-dim); }
+.models-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.models-form { display: grid; gap: 10px; margin-top: 12px; }
+.models-form p { margin: 0; line-height: 1.5; }
+.models-label { display: grid; gap: 5px; font: 500 10.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.models-label .input, .models-label .select { text-transform: none; letter-spacing: 0; }
+.models-textarea { resize: vertical; line-height: 1.5; font-family: var(--mono); }
+.models-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.models-errors { margin: 0; padding-left: 16px; line-height: 1.5; }
+
+/* ---------- tables (recent asks, cases, earnings) ---------- */
+.models-table-wrap { overflow-x: auto; max-width: 100%; }
+.models-cases { max-height: 360px; overflow-y: auto; }
+.models-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.models-table th { text-align: left; font: 500 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+.models-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.models-editor tr.off td { opacity: 0.4; }
+.models-bits { display: inline-flex; gap: 3px; }
+.models-bit { width: 22px; height: 22px; border: 1px solid var(--line-2); border-radius: 2px; background: transparent; color: var(--tt-zero); font: 500 12px/1 var(--mono); cursor: pointer; padding: 0; }
+.models-bit.one { color: var(--on-acc); background: var(--acc-fill); border-color: var(--acc-edge); }
+
+/* ---------- bounties ---------- */
+.models-bounty .models-card-name { color: var(--mint); font-family: var(--mono); }
+.models-spec { margin: 0 0 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.models-steps { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; counter-reset: step; }
+.models-steps li { counter-increment: step; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--faint); }
+.models-steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--line-2); border-radius: 50%; font: 500 11px/1 var(--mono); flex: none; }
+.models-steps li.on { color: var(--text); }
+.models-steps li.on::before { border-color: var(--mint); color: var(--mint); }
+.models-steps li.done { color: var(--muted); }
+.models-steps li.done::before { content: '✓'; background: var(--good-dim); border-color: color-mix(in srgb, var(--good) 45%, transparent); color: var(--good); }
+.models-salt { overflow-wrap: anywhere; word-break: break-all; }
+
+/* ---------- earnings ---------- */
+.models-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.models-claim { justify-content: flex-start; margin: 0 0 16px; }
+.models-claimbar { margin: 0 0 16px; max-width: 760px; }
+.models-chart { margin: 0; }
+.models-chart svg { width: 100%; height: 150px; display: block; }
+.models-axis { stroke: var(--line-2); stroke-width: 1; }
+.models-bar { fill: var(--acc-fill); }
+.models-bar.empty { fill: var(--line); }
+.models-tick { fill: var(--faint); font: 10px var(--mono); }
+.models-ticks { display: flex; justify-content: space-between; margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .models-cols { grid-template-columns: 1fr; }
+  .models-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .models-grid { grid-template-columns: 1fr; }
+  .models-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .models-row { grid-template-columns: 1fr 1fr; }
+  .models-table { font-size: 12px; }
+  .models-table td, .models-table th { padding: 6px 5px; }
+}

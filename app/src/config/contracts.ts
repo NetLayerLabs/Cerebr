@@ -30,7 +30,28 @@ export type ContractsConfig = {
   agentBrain: Address
   /** The keeper daemon's hot wallet (calls act() every 10 minutes; act() is permissionless). */
   agentKeeper: Address
+  /** USDT on X Layer (6 decimals): the unit of every price in the Models and Tools tabs. */
+  usdt: Address
+  /** CerebrOracle: pay-per-inference in USDT (src/oracle). Undefined until deployed. */
+  oracle?: Address
+  /** ModelBounty: USDT bounties settled by eval() against test cases (src/bounty). */
+  bounty?: Address
+  /** CerebrSubscriptions: USDT plans (paid signal feed, hosted keeper) (src/subs). */
+  subscriptions?: Address
+  /** AgentLauncher: deploys a PolicyAgent driven by your own policy circuit (src/launcher). */
+  launcher?: Address
+  /** GuardFactory: creates GuardedWallets whose spends a policy circuit approves (src/guard). */
+  guardFactory?: Address
+  /** The CerebrSubscriptions plan id of the paid signal feed. */
+  signalPlanId?: bigint
+  /** The CerebrSubscriptions plan id of the hosted keeper. */
+  keeperPlanId?: bigint
+  /** A taped-out 3-input AND policy circuit (REF-only, sdk guardPolicyNetlist) prefilled in the guard panel. */
+  guardPolicy?: bigint
 }
+
+/** USDT on X Layer (6 decimals). */
+export const XLAYER_USDT: Address = '0x1E4a5963aBFD975d8c9021ce480b42188849D41d'
 
 export const XLAYER_CONTRACTS: ContractsConfig = {
   chainId: XLAYER_ID,
@@ -45,6 +66,17 @@ export const XLAYER_CONTRACTS: ContractsConfig = {
   agentPolicy: 8n,
   agentBrain: '0x550500EF28b4Ebe39a7431E2A86A45f97F6db141',
   agentKeeper: '0x09a00521Ff00407f81963FcE5D4D20917289902A',
+  usdt: XLAYER_USDT,
+  // Not deployed on mainnet yet: set them with VITE_*_196 (see app/.env.local.example) on a local fork.
+  // After the owner's mainnet deploy (scripts/accelerate-mainnet.md), paste the printed ACCEL_* values here.
+  oracle: undefined, // TODO(mainnet deploy): ACCEL_ORACLE
+  bounty: undefined, // TODO(mainnet deploy): ACCEL_BOUNTY
+  subscriptions: undefined, // TODO(mainnet deploy): ACCEL_SUBSCRIPTIONS
+  launcher: undefined, // TODO(mainnet deploy): ACCEL_LAUNCHER
+  guardFactory: undefined, // TODO(mainnet deploy): ACCEL_GUARD_FACTORY
+  signalPlanId: undefined, // TODO(mainnet deploy): ACCEL_SIGNAL_PLAN_ID as a bigint (0n on a fresh deploy)
+  keeperPlanId: undefined, // TODO(mainnet deploy): ACCEL_KEEPER_PLAN_ID as a bigint (1n on a fresh deploy)
+  guardPolicy: undefined, // TODO(mainnet deploy): the circuit id of the REF-only guard policy tape-out
 }
 
 /** Satellite contracts on `chainId` (X Layer mainnet only), with optional overrides. */

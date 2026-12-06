@@ -9,6 +9,8 @@ export const VIEWS = [
   ['arena', 'Arena'],
   ['gallery', 'Gallery'],
   ['agent', 'Agent'],
+  ['models', 'Models'],
+  ['tools', 'Tools'],
 ] as const
 export type View = (typeof VIEWS)[number][0]
 
@@ -20,7 +22,8 @@ function parse(): Route {
   return { view, arg: arg || undefined }
 }
 
-/** Hash routes inside /app: #processor, #studio[/<catalogId>], #train[/<arg>], #playground/<circuitId>, #arena[/<gameId>], #gallery, #agent. */
+/** Hash routes inside /app: #processor, #studio[/<catalogId>], #train[/<arg>], #playground/<circuitId>, #arena[/<gameId>], #gallery, #agent,
+ * #models[/<circuitId>|bounties|earnings], #tools[/risk|spam|compose|embed|dev|guard|launch]. */
 export function useRoute(): Route {
   const [r, setR] = useState(parse)
   useEffect(() => {

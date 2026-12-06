@@ -1,0 +1,80 @@
+/* guard feature styles: components/tools/GuardPanel.tsx and LaunchPanel.tsx. Shared tokens only (both
+   themes); every class is prefixed .guard-*. Safe down to 390px: grids collapse to one column at 900px. */
+
+.guard { display: grid; gap: 16px; min-width: 0; }
+.guard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; }
+.guard-lede { margin: 0 0 12px; line-height: 1.55; }
+.guard-note { margin: 10px 0; line-height: 1.5; }
+.guard-warn { color: var(--amber); margin: 0; line-height: 1.45; }
+.guard-okline { color: var(--mint); }
+.guard-nd .small { margin: 0; line-height: 1.55; }
+
+.guard-pins-key { margin: 0 0 10px; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
+.guard-pins-key .mono { display: inline-block; min-width: 42px; color: var(--amber); }
+
+/* ---------- forms ---------- */
+.guard-form { display: grid; gap: 12px; min-width: 0; }
+.guard-field { display: grid; gap: 5px; min-width: 0; }
+.guard-inline { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.guard-inline .input { flex: 1; }
+.guard-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.guard-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; min-width: 0; }
+.guard-row .input { flex: 1 1 140px; width: auto; }
+.guard-periods { display: grid; gap: 4px; flex: 0 1 150px; }
+.guard-periods .input { width: 100%; }
+
+/* ---------- wallet picker ---------- */
+.guard-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.guard-chip { border: 1px solid var(--line-2); background: transparent; color: var(--muted); border-radius: 2px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+.guard-chip.on { color: var(--on-acc); background: var(--acc-fill); border-color: var(--acc-fill); }
+
+/* ---------- policy check ---------- */
+.guard-policy { display: grid; gap: 8px; }
+.guard-policy-head { display: flex; align-items: center; gap: 10px; }
+.guard-policy-head .pill { margin-left: 0; }
+.guard-tt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 11.5px; }
+.guard-tt span { padding: 4px 6px; border: 1px solid var(--line); border-radius: 2px; color: var(--faint); text-align: center; }
+.guard-tt span.on { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 40%, transparent); }
+
+/* ---------- simulate ---------- */
+.guard-sim-out { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-2); display: grid; gap: 10px; }
+.guard-sim-out.idle .pins { opacity: 0.45; }
+.guard-verdict-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.guard-verdict { display: inline-block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 9px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); white-space: nowrap; }
+.guard-verdict.ok { color: var(--on-acc); background: var(--acc-fill); border-color: var(--acc-fill); }
+.guard-verdict.no { color: var(--red); border-color: color-mix(in srgb, var(--red) 50%, transparent); }
+.guard-verdict.unknown { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, transparent); }
+
+/* ---------- owner tools ---------- */
+.guard-owner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.guard-box { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line); border-radius: 2px; padding: 14px; min-width: 0; }
+.guard-box h3 { margin: 0; font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.guard-box .btn { justify-self: start; }
+.guard-box .guard-row { margin-top: 2px; }
+
+/* ---------- history ---------- */
+.guard-log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.guard-log li { display: grid; grid-template-columns: auto minmax(60px, auto) minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.guard-log-to { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+
+/* ---------- agents ---------- */
+.guard-agents { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.guard-agent { border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; min-width: 0; }
+.guard-agent-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.guard-agent-head .pill { margin-left: 0; }
+.guard-act { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-2); min-width: 0; }
+.guard-act .pins { flex-wrap: wrap; }
+.guard-earn { justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line-2); }
+.guard-subs > .guard-grid { margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .guard-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .guard-2 { grid-template-columns: minmax(0, 1fr); }
+  .guard-tt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guard-owner-grid { grid-template-columns: minmax(0, 1fr); }
+  .guard-log li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; }
+  .guard-log-to { grid-column: 1 / -1; order: 5; }
+  .guard-inline { flex-wrap: wrap; }
+}
